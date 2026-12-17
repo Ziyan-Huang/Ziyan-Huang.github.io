@@ -5,11 +5,19 @@
   <link href="https://ziyan-huang.github.io/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://ziyan-huang.github.io/blog" rel="alternate" type="text/html" />
   <id>https://ziyan-huang.github.io/</id>
-  <updated>2026-08-31T20:54:07+08:00</updated>
+  <updated>2026-12-17T22:20:00+08:00</updated>
   <author>
     <name>Ziyan Huang</name>
     <uri>https://ziyan-huang.github.io/</uri>
   </author>
+  <entry>
+    <title>改变医学的 100 项突破（1996—2026）</title>
+    <link href="https://ziyan-huang.github.io/medical-breakthroughs" />
+    <id>https://ziyan-huang.github.io/medical-breakthroughs</id>
+    <published>2026-12-17T22:20:00+08:00</published>
+    <updated>2026-12-17T22:20:00+08:00</updated>
+    <summary>从 RNA 干扰到癌症免疫治疗，哪些发现改变了患者的生活？附论文和获奖记录。</summary>
+  </entry>
   <entry>
     <title>医学 AI 的下半场：以证据为中心</title>
     <link href="https://ziyan-huang.github.io/medical-ai-second-half" />
