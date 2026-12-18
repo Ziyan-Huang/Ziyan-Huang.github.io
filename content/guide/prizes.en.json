@@ -1,0 +1,782 @@
+[
+  {
+    "source": "https://news.ki.se/the-nobel-prize-to-the-pioneers-of-optogenetics-peter-hegemann-georg-nagel-and-karl-deisseroth",
+    "recipient": "Karl Deisseroth, Peter Hegemann, Georg Nagel",
+    "note": "The three researchers discovered light-gated ion channels and advanced optogenetics. Their work let scientists study neural circuits with light. Restoring vision in patients is a separate application under evaluation."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2025/10/2025_PR_eng.pdf",
+    "recipient": "Mary E. Brunkow, Fred Ramsdell, Shimon Sakaguchi",
+    "note": "Their research revealed how peripheral immune tolerance works. Regulatory T cells and FOXP3 help explain how the immune system restrains attacks on the body’s own tissues."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2024/10/PM_eng_2024.pdf",
+    "recipient": "Victor Ambros, Gary Ruvkun",
+    "note": "The prize recognized the discovery of microRNA and its role in regulating gene expression. The first finding appeared in 1993. This guide covers the later discovery of how widespread the mechanism is."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2024/09/press-medicineprize2023-3.pdf",
+    "recipient": "Katalin Karikó, Drew Weissman",
+    "note": "They discovered how changes to certain nucleosides in mRNA enabled effective mRNA vaccines against COVID-19. The prize covers that key finding and applies to only part of the COVID-19 vaccine field."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2022/10/PR_eng_2022.pdf",
+    "recipient": "Svante Pääbo",
+    "note": "He reconstructed human evolutionary history from the genomes of extinct hominins. Links to disease susceptibility came later."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2021/11/PM_eng_FINAL.pdf",
+    "recipient": "David Julius, Ardem Patapoutian",
+    "note": "They identified receptors for temperature and touch, providing a molecular explanation for the beginnings of sensation."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2022/02/pm_eng_FINAL_2020.pdf",
+    "recipient": "Harvey J. Alter, Michael Houghton, Charles M. Rice",
+    "note": "They received the prize for discovering hepatitis C virus. Identifying the cause enabled development of targeted medicines. The subsequent all-oral regimens fall outside the direct scope of this Nobel Prize."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2019/10/pressm_FINAL_ENG.pdf",
+    "recipient": "William G. Kaelin Jr., Peter J. Ratcliffe, Gregg L. Semenza",
+    "note": "They revealed how cells sense and adapt to oxygen availability. The prize covers the mechanism. Anemia medicines were a later application."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2018/10/press_eng.pdf",
+    "recipient": "James P. Allison, Tasuku Honjo",
+    "note": "They showed that releasing the immune system’s own brakes could treat cancer, laying the groundwork for therapies targeting CTLA-4 and PD-1."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2013/10/press-1.pdf",
+    "recipient": "Yoshinori Ohsumi",
+    "note": "The prize recognized a series of discoveries about autophagy. Early work began in the early 1990s. This guide focuses on the key molecular machinery described in 1998."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2013/10/press.pdf",
+    "recipient": "Youyou Tu",
+    "note": "Youyou Tu received half of that year’s medicine prize for a new malaria therapy. The discovery of artemisinin predates this review. Later trials independently tested combination treatment and care for severe disease."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/wp-content/uploads/2012/10/PR_2012_01.pdf",
+    "recipient": "John B. Gurdon, Shinya Yamanaka",
+    "note": "Their work showed that mature cells can regain pluripotency. This guide includes the induced pluripotent stem cell research published by Yamanaka’s team in 2006."
+  },
+  {
+    "source": "https://www.nobelprizemedicine.org/images/nobelpriset_2011/PRESS_RELEASE_2011.pdf",
+    "recipient": "Bruce A. Beutler, Jules A. Hoffmann",
+    "note": "They shared half the prize for showing how innate immunity begins. The other half recognized Ralph M. Steinman for discovering dendritic cells."
+  },
+  {
+    "source": "https://www.dkfz.de/en/news/press-releases/detail/nobel-prize-for-medicine-awarded-to-harald-zur-hausen",
+    "recipient": "Harald zur Hausen",
+    "note": "He received half of that year’s medicine prize for finding that certain human papillomaviruses cause cervical cancer. Other teams later developed vaccines."
+  },
+  {
+    "source": "https://www.pasteur.fr/en/whats-new/press-area/press-releases-and-press-kits/nobel-prize-medicine-2008-awarded-professors-francoise-barre-sinoussi-and-luc-montagnier",
+    "recipient": "Françoise Barré-Sinoussi, Luc Montagnier",
+    "note": "They shared the other half of that year’s medicine prize for discovering HIV. Later independent clinical trials established the efficacy of combination therapy."
+  },
+  {
+    "source": "https://med.stanford.edu/news/all-news/2006/10/andrew-fire-wins-2006-nobel-prize-in-physiology-or-medicine",
+    "recipient": "Andrew Z. Fire, Craig C. Mello",
+    "note": "They found that double-stranded RNA can selectively silence gene expression. The prize recognized RNA interference as a mechanism. Therapeutic use came later."
+  },
+  {
+    "source": "https://www.uwa.edu.au/research/reputation-governance/prizes",
+    "recipient": "Barry J. Marshall, J. Robin Warren",
+    "note": "The award recognized the discovery of Helicobacter pylori and its role in gastritis and peptic ulcers. Later trials asked whether eradication could prevent stomach cancer."
+  },
+  {
+    "source": "https://www.fredhutch.org/en/news/releases/2001/10/hartwell_nobel.html",
+    "recipient": "Leland H. Hartwell, Tim Hunt, Paul Nurse",
+    "note": "They discovered key regulators of the cell division cycle, providing a foundation for the development of CDK4/6 inhibitors."
+  },
+  {
+    "source": "https://www.kva.se/en/news/the-nobel-prize-in-chemistry-2024/",
+    "recipient": "Demis Hassabis, John M. Jumper",
+    "note": "They shared half the prize for predicting protein structure. David Baker received the other half for computational protein design."
+  },
+  {
+    "source": "https://www.kva.se/en/news/the-nobel-prize-in-chemistry-2022/",
+    "recipient": "Carolyn R. Bertozzi, Morten Meldal, K. Barry Sharpless",
+    "note": "Their work on click chemistry and bioorthogonal chemistry enabled selective linking and labeling of molecules in complex environments."
+  },
+  {
+    "source": "https://www.kva.se/en/news/nobelpriset-i-kemi-2020-2/",
+    "recipient": "Emmanuelle Charpentier, Jennifer A. Doudna",
+    "note": "They won for developing a method of genome editing. CRISPR-Cas9 was the invention recognized. The later product for sickle cell disease has separate clinical evidence."
+  },
+  {
+    "source": "https://www.kva.se/app/uploads/2022/06/nobelposter2017chemistry.pdf",
+    "recipient": "Jacques Dubochet, Joachim Frank, Richard Henderson",
+    "note": "They developed cryo-electron microscopy into a way to study the structure of biological macromolecules in solution at high resolution."
+  },
+  {
+    "source": "https://www.kva.se/en/news/nobelpriset-i-kemi-2014-2/",
+    "recipient": "Eric Betzig, Stefan W. Hell, William E. Moerner",
+    "note": "They developed super-resolution fluorescence microscopy, overcoming conventional limits on the detail visible with light microscopes."
+  },
+  {
+    "source": "https://www.kva.se/en/news/nobelpriset-i-kemi-2004-2/",
+    "recipient": "Aaron Ciechanover, Avram Hershko, Irwin Rose",
+    "note": "They discovered how cells use ubiquitin to mark proteins for degradation. Cancer drugs that harness or block this system were later clinical applications."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/orexin-a-brain-peptide-that-maintains-wakefulness/",
+    "recipient": "Emmanuel Mignot, Masashi Yanagisawa",
+    "note": "Their research explained how orexin maintains wakefulness and how disruption of this system relates to narcolepsy."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/bispecific-antibody-for-treating-hemophilia-a/",
+    "recipient": "Takehisa Kitazawa, Kunihiro Hattori, Tomoyuki Igawa",
+    "note": "They invented an antibody that binds two clotting factors at once, restoring part of the clotting function missing in hemophilia A."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/combined-triple-drug-therapy-for-cystic-fibrosis/",
+    "recipient": "Michael J. Welsh, Jesús González, Paul A. Negulescu",
+    "note": "They played key roles in developing triple therapy for cystic fibrosis. This approach directly improves the processing and function of a faulty protein."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/glp-1-based-therapy-for-obesity/",
+    "recipient": "Joel Habener, Lotte Bjerre Knudsen, Svetlana Mojsov",
+    "note": "From understanding a gut hormone to developing long-acting medicines, their work enabled GLP-1 drugs to treat obesity."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/alphafold-a-technology-for-predicting-protein-structures/",
+    "recipient": "Demis Hassabis, John Jumper",
+    "note": "They developed AlphaFold, substantially improving the accuracy of protein structure predictions from amino acid sequences."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/optical-coherence-tomography/",
+    "recipient": "James G. Fujimoto, David Huang, Eric A. Swanson",
+    "note": "Their invention of optical coherence tomography let ophthalmologists quickly see retinal disease. The initial invention predates this review, which focuses on high-speed imaging."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/noninvasive-prenatal-testing-using-fetal-dna/",
+    "recipient": "Dennis Lo",
+    "note": "He found fetal genetic material in maternal blood and helped bring about noninvasive prenatal screening."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/light-sensitive-microbial-proteins-optogenetics/",
+    "recipient": "Karl Deisseroth, Peter Hegemann, Dieter Oesterhelt",
+    "note": "The award recognized three central contributors to the work from microbial light-sensitive proteins to optogenetics in neuroscience. The recipients differ from the 2026 Nobel laureates."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/modified-mrna-vaccines/",
+    "recipient": "Katalin Karikó, Drew Weissman",
+    "note": "Their work on modified mRNA provided key technology for the rapid development of effective vaccines against COVID-19."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/herceptin-a-targeted-antibody-therapy-for-breast-cancer/",
+    "recipient": "H. Michael Shepard, Dennis J. Slamon, Axel Ullrich",
+    "note": "They helped move trastuzumab from laboratory studies into treatment for people with HER2-positive breast cancer."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/hpv-vaccines-for-cancer-prevention/",
+    "recipient": "Douglas R. Lowy, John T. Schiller",
+    "note": "They developed vaccine technology using virus-like particles to prevent HPV infection. This award directly recognizes vaccine development."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/hepatitis-c-replicon-system-and-drug-development/",
+    "recipient": "Ralf Bartenschlager, Charles M. Rice, Michael J. Sofia",
+    "note": "Their work made it possible to evaluate candidate hepatitis C drugs in the lab and contributed to the development of sofosbuvir and other medicines."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/oxygen-sensing-an-essential-process-for-survival/",
+    "recipient": "William G. Kaelin Jr., Peter J. Ratcliffe, Gregg L. Semenza",
+    "note": "They identified the molecular mechanism that allows cells to sense oxygen levels and adjust gene activity."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/unleashing-the-immune-system-to-combat-cancer/",
+    "recipient": "James P. Allison",
+    "note": "His work on CTLA-4 showed that lifting restraints on the immune response could treat cancer."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/deep-brain-stimulation-for-parkinsons-disease/",
+    "recipient": "Alim Louis Benabid, Mahlon R. DeLong",
+    "note": "They laid the groundwork for deep brain stimulation to relieve motor symptoms in some people with advanced Parkinson’s disease."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/artemisinin-therapy-for-malaria/",
+    "recipient": "Youyou Tu",
+    "note": "The award recognized the discovery of artemisinin and the new approach to malaria treatment it enabled. Later comparative trials tested the specific regimens discussed here."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/anti-vegf-therapy-for-wet-macular-degeneration/",
+    "recipient": "Napoleone Ferrara",
+    "note": "He discovered vascular endothelial growth factor and advanced treatments that inhibit new blood vessels in wet age-related macular degeneration."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/molecularly-targeted-treatments-for-chronic-myeloid-leukemia/",
+    "recipient": "Brian J. Druker, Nicholas B. Lydon, Charles L. Sawyers",
+    "note": "They advanced drugs targeting the molecular cause of chronic myeloid leukemia, including imatinib and later treatments for resistance."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/nuclear-reprogramming-converting-specialized-cells-into-early-stem-cells/",
+    "recipient": "John Gurdon, Shinya Yamanaka",
+    "note": "They showed that specialized cells can be reset to a state in which they have several possible developmental paths."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/anti-tnf-for-treating-rheumatoid-arthritis/",
+    "recipient": "Marc Feldmann, Ravinder N. Maini",
+    "note": "They established that blocking TNF could treat rheumatoid arthritis. Later work extended the approach to other immune diseases."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/vaccine-for-preventing-meningitis-in-children/",
+    "recipient": "Porter W. Anderson Jr., David H. Smith, John B. Robbins, Rachel Schneerson",
+    "note": "The award recognized a conjugate vaccine for preventing Haemophilus influenzae type b infection. Clinical studies in African children were a separate contribution."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/98",
+    "recipient": "Jean Bennett, Katherine A. High, Albert Maguire",
+    "note": "They brought gene therapy for inherited retinal disease to patients. The vision improvements recognized by this prize concern a specific genetic condition."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/98",
+    "recipient": "Stuart H. Orkin, Swee Lay Thein",
+    "note": "They explained how the body switches from fetal to adult hemoglobin production, clarifying why restoring fetal hemoglobin could help treat sickle cell disease."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/98",
+    "recipient": "Rosa Rademakers, Bryan Traynor",
+    "note": "Their teams independently identified a genetic cause shared by some cases of ALS and frontotemporal dementia."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L3978",
+    "recipient": "David R. Liu",
+    "note": "He developed base editing and prime editing. Personalized treatment for the child in this guide was a later application of base editing."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/91",
+    "recipient": "Daniel J. Drucker, Joel Habener, Jens Juul Holst, Lotte Bjerre Knudsen, Svetlana Mojsov",
+    "note": "Their work on GLP-1 physiology and drug development brought new treatment options to people with diabetes and obesity."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/91",
+    "recipient": "Alberto Ascherio, Stephen L. Hauser",
+    "note": "They advanced multiple sclerosis research from different directions. Ascherio investigated links to Epstein–Barr virus infection. Hauser advanced therapies targeting B cells."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/83",
+    "recipient": "Carl June, Michel Sadelain",
+    "note": "They advanced CAR T cell therapy, enabling patients’ own immune cells to recognize specific tumor markers."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/83",
+    "recipient": "Sabine Hadida, Paul Negulescu, Fredrick Van Goor",
+    "note": "They developed medicines that directly improve the function of a faulty protein in some people with cystic fibrosis."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/73",
+    "recipient": "Demis Hassabis, John Jumper",
+    "note": "They led development of AlphaFold, which predicts a protein’s three-dimensional structure from its amino acid sequence."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/73",
+    "recipient": "Emmanuel Mignot, Masashi Yanagisawa",
+    "note": "They revealed the connection between narcolepsy and the orexin signaling system that maintains wakefulness."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/65",
+    "recipient": "Shankar Balasubramanian, David Klenerman, Pascal Mayer",
+    "note": "They advanced next-generation sequencing, allowing many DNA fragments to be read simultaneously and sharply reducing costs."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/65",
+    "recipient": "Katalin Karikó, Drew Weissman",
+    "note": "Their research on modified nucleosides enabled the use of mRNA vaccines to protect against COVID-19."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L3914",
+    "recipient": "Jeffery W. Kelly",
+    "note": "He explained why a protein forms disease-causing deposits and developed a drug that stabilizes it."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L3894",
+    "recipient": "Dennis Lo",
+    "note": "He discovered fetal DNA in maternal blood and helped establish noninvasive prenatal testing."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/L3868",
+    "recipient": "David Julius",
+    "note": "He revealed molecular and cellular mechanisms of pain, including how people sense capsaicin and high temperatures."
+  },
+  {
+    "source": "https://breakthroughprize.org/News/47",
+    "recipient": "C. Frank Bennett, Adrian R. Krainer",
+    "note": "Their work led to nusinersen, a treatment for spinal muscular atrophy that changes how genetic messages are spliced."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L167",
+    "recipient": "Karl Deisseroth",
+    "note": "He applied light-sensitive microbial proteins to the study of neurons and helped make optogenetics a tool for investigating brain function."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L169",
+    "recipient": "Helen Hobbs",
+    "note": "The recognized work traced links between human genetic variants, including PCSK9 variants, blood lipids and liver disease. Later trials established that treatment could reduce cardiovascular events."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/L61",
+    "recipient": "Alim Louis Benabid",
+    "note": "He pioneered high-frequency deep brain stimulation to treat movement disorders including Parkinson’s disease."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L62",
+    "recipient": "Emmanuelle Charpentier, Jennifer A. Doudna",
+    "note": "They developed CRISPR-Cas9 into a programmable gene editing tool."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L37",
+    "recipient": "James P. Allison",
+    "note": "He showed that blocking an immune checkpoint on T cells could treat cancer."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L32",
+    "recipient": "Eric S. Lander",
+    "note": "The prize recognized his general methods for locating genes linked to human disease, including genome mapping. Many teams contributed to the Human Genome Project."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L33",
+    "recipient": "Charles L. Sawyers",
+    "note": "The award covers cancer genes and targeted therapies. His work includes approaches to treatment after resistance arises in chronic myeloid leukemia."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L31",
+    "recipient": "Napoleone Ferrara",
+    "note": "His research on vascular endothelial growth factor advanced treatments for abnormal vessel growth in cancer and retinal disease."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/1/L36",
+    "recipient": "Shinya Yamanaka",
+    "note": "He discovered that a few regulatory factors can restore the ability of adult cells to develop into many cell types."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L29",
+    "recipient": "Hans Clevers",
+    "note": "The prize recognized work on Wnt signaling and tissue stem cells. This line of research laid the foundation for intestinal organoids."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/cgas-enzyme-that-senses-self-and-foreign-dna/",
+    "recipient": "Zhijian Chen",
+    "note": "He discovered cGAS, the enzyme that senses DNA in the cytoplasm. The work also explains why a cell’s own DNA sometimes triggers immunity."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L3848",
+    "recipient": "Zhijian Chen",
+    "note": "The prize recognized his explanation of how DNA activates an immune response from inside the cell."
+  },
+  {
+    "source": "https://www.cas.cn/kj/202512/t20251222_5093228.shtml",
+    "recipient": "Personalized gene editing for a child with a rare disease",
+    "note": "The early case report was a 2025 runner-up. It demonstrated feasibility. Lasting benefit and broader use still need testing. The link is to China Science Daily coverage republished by the Chinese Academy of Sciences."
+  },
+  {
+    "source": "https://www.eurekalert.org/news-releases/1011694",
+    "recipient": "New drugs and research against AIDS",
+    "note": "The year’s top selection covered new drugs and combination treatment. This guide uses the clinical outcome trial published the following year as pivotal evidence."
+  },
+  {
+    "source": "https://www.sciencedaily.com/releases/1997/12/971222043852.htm",
+    "recipient": "Dolly the sheep",
+    "note": "The journal’s top choice was the cloning of a mammal from an adult somatic cell."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/11188701/",
+    "recipient": "Genomics comes of age",
+    "note": "The working draft of the human genome was central to this year’s theme. The draft, paper and announcement of completion came in different years."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12493875/",
+    "recipient": "Small RNAs regulate genes",
+    "note": "The theme covered several ways small RNAs regulate gene activity, including the related discoveries of RNA interference and microRNA."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/18096770/",
+    "recipient": "Human genetic variation",
+    "note": "Genome-wide comparisons of variation across people enabled systematic searches for risk factors in common diseases."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/19095902/",
+    "recipient": "Cell reprogramming",
+    "note": "The selection highlighted advances in changing the fate of differentiated cells, including work on induced pluripotent stem cells."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/22194547/",
+    "recipient": "Treatment to prevent HIV transmission",
+    "note": "The selection highlighted the HPTN 052 trial’s findings on transmission between partners."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24357284/",
+    "recipient": "Cancer immunotherapy",
+    "note": "The top selection covered both releasing immune inhibition and modifying T cells. Both approaches share this annual theme."
+  },
+  {
+    "source": "https://www.eurekalert.org/news-releases/572434",
+    "recipient": "CRISPR gene editing",
+    "note": "The journal highlighted the tool’s rapid spread through many areas of research. Success in sickle cell disease treatment came later."
+  },
+  {
+    "source": "https://sciencesources.eurekalert.org/news-releases/881099",
+    "recipient": "Tracing development cell by cell",
+    "note": "Scientists combined single-cell measurements of gene activity with lineage tracing to reconstruct how organisms develop."
+  },
+  {
+    "source": "https://www.eurekalert.org/news-releases/737893",
+    "recipient": "Effective vaccines against COVID-19",
+    "note": "The year’s top selection covered several vaccine technologies, a wider scope than the later Nobel Prize for foundational mRNA discoveries."
+  },
+  {
+    "source": "https://sciencesources.eurekalert.org/news-releases/937705",
+    "recipient": "Predicting protein structures with AI",
+    "note": "The theme covered AlphaFold, RoseTTAFold and other methods that brought large-scale structural studies within reach."
+  },
+  {
+    "source": "https://www.eurekalert.org/news-releases/1010775",
+    "recipient": "GLP-1 drugs and obesity treatment",
+    "note": "The journal highlighted effects on obesity-related health problems alongside substantial weight loss."
+  },
+  {
+    "source": "https://www.eurekalert.org/news-releases/1067507",
+    "recipient": "Long-acting HIV prevention",
+    "note": "The top choice specifically highlighted twice-yearly injectable lenacapavir. Oral prevention was already supported by earlier evidence."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21163979/",
+    "recipient": "Next-generation sequencing, cell reprogramming and the Neanderthal genome",
+    "note": "Each of these advances was a runner-up. A different advance took the top place that year."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24357288/",
+    "recipient": "Miniature organ models in the lab",
+    "note": "Organoids were among the year’s runners-up for their potential to help study the development and disease of human tissues."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24357293/",
+    "recipient": "Vaccine design based on protein shape",
+    "note": "The runner-up was structural research on an RSV vaccine. Clinical evidence of protection in older adults and infants came years later."
+  },
+  {
+    "source": "https://www.gairdner.org/winner/rino-rappuoli",
+    "recipient": "Rino Rappuoli",
+    "note": "He used genomic information to identify possible vaccine components, advancing development of a vaccine against group B meningococcal infection."
+  },
+  {
+    "source": "https://www.gairdner.org/resource-hub/2026-canada-gairdner-award-winners",
+    "recipient": "Jeffery W. Kelly",
+    "note": "He explained a key step in how transthyretin aggregation causes disease, making protein stabilization a viable treatment."
+  },
+  {
+    "source": "https://www.shawprize.org/en/prizes-laureates/life-science-and-medicine/year-of-laureates/2011-life-science-and-medicine",
+    "recipient": "Jules A. Hoffmann, Ruslan M. Medzhitov, Bruce A. Beutler",
+    "note": "Their work showed how the innate immune system detects external threats and activates defenses."
+  },
+  {
+    "source": "https://www.kavliprize.org/prizes/neuroscience/2020",
+    "recipient": "David Julius, Ardem Patapoutian",
+    "note": "They revealed how skin turns temperature, pressure and other stimuli into nerve signals."
+  },
+  {
+    "source": "https://www.crafoordprize.se/news/the-crafoord-prize-in-polyarthritis-2017/",
+    "recipient": "Shimon Sakaguchi, Fred Ramsdell, Alexander Rudensky",
+    "note": "They clarified how regulatory T cells help prevent the immune system from attacking the body’s own tissues."
+  },
+  {
+    "source": "https://www.crafoordprize.se/news/the-crafoord-prize-2000/",
+    "recipient": "Marc Feldmann, Ravinder N. Maini",
+    "note": "They turned experimental findings on inflammatory signals into antibody therapy for rheumatoid arthritis."
+  },
+  {
+    "source": "https://sabin.org/resources/dr-f-marc-laforce-receives-2012-albert-b-sabin-gold-medal-award/",
+    "recipient": "F. Marc LaForce",
+    "note": "The award recognized his leadership in developing MenAfriVac, a group A meningococcal conjugate vaccine for Africa."
+  },
+  {
+    "source": "https://www.warrenalpert.org/symposium/2015-warren-alpert-foundation-prize-symposium/",
+    "recipient": "Ruth Nussenzweig, Victor Nussenzweig, Youyou Tu",
+    "note": "The prize recognized both malaria vaccine and drug research. The Nussenzweigs laid foundations for vaccines. Youyou Tu contributed to drug therapy."
+  },
+  {
+    "source": "https://www.heart.org/en/news/2020/11/12/stent-retrievers-revolutionize-treatment-for-severe-strokes",
+    "recipient": "Mechanical thrombectomy",
+    "note": "The association included several clinical studies of stent retrievers for ischemic stroke among its ten leading advances of the year."
+  },
+  {
+    "source": "https://gruber.yale.edu/press/2025-gruber-neuroscience-prize-press-release",
+    "recipient": "Edward Chang",
+    "note": "He studies how the brain understands and produces language and how these mechanisms can restore communication. The trial in this guide involved a different team."
+  },
+  {
+    "source": "https://www.gairdner.org/winner/dennis-j-slamon",
+    "recipient": "Dennis J. Slamon",
+    "note": "He helped develop trastuzumab as a treatment for advanced HER2-positive breast cancer."
+  },
+  {
+    "source": "https://www.gairdner.org/winner/joel-francis-habener",
+    "recipient": "Daniel J. Drucker, Joel F. Habener, Jens Juul Holst",
+    "note": "Their work on glucagon-like peptides advanced the development of drugs for diabetes, obesity and intestinal diseases."
+  },
+  {
+    "source": "https://www.gairdner.org/winner/pieter-cullis",
+    "recipient": "Pieter Cullis, Katalin Karikó, Drew Weissman",
+    "note": "The award brought together lipid nanoparticle delivery and modified mRNA. The former helps nucleic acids reach cells and the latter helps cells use the message more effectively."
+  },
+  {
+    "source": "https://laskerfoundation.org/winners/innovations-in-hiv-prevention-treatment-and-advocacy/",
+    "recipient": "Quarraisha Abdool Karim, Salim S. Abdool Karim",
+    "note": "They revealed risks of HIV infection faced by women and advanced prevention methods women could control themselves. The award also covered public health policy and advocacy."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/2/L3793",
+    "recipient": "Yoshinori Ohsumi",
+    "note": "He revealed key mechanisms of autophagy, explaining how cells break down and recycle material inside them."
+  },
+  {
+    "source": "https://breakthroughprize.org/Laureates/1/L38",
+    "recipient": "Mahlon R. DeLong",
+    "note": "He identified abnormal circuit activity in the brains of people with Parkinson’s disease, helping determine targets for electrical stimulation."
+  },
+  {
+    "source": "https://brainprize.org/winners/migraine-2021/michael-a-moskowitz",
+    "recipient": "Lars Edvinsson, Peter Goadsby, Michael A. Moskowitz, Jes Olesen",
+    "note": "The four researchers identified signaling pathways behind migraine and laid the groundwork for therapies targeting CGRP."
+  },
+  {
+    "source": "https://www.futureprize.org/cn/laureates/detail/39.html",
+    "recipient": "Tingdong Zhang, Zhenyi Wang",
+    "note": "Zhang’s team discovered the therapeutic value of arsenic trioxide and Wang’s team advanced all-trans retinoic acid. The two drugs later worked together in combination therapy."
+  },
+  {
+    "source": "https://www.nfcr.org/asg/asg-prize2012-prize-co-recipient-zhen-yi-wang/",
+    "recipient": "Zhenyi Wang, Zhu Chen",
+    "note": "The US National Foundation for Cancer Research recognized their pioneering treatments for acute promyelocytic leukemia."
+  },
+  {
+    "source": "https://www.shawprize.org/en/prizes-laureates/life-science-and-medicine/year-of-laureates/2026-life-science-and-medicine",
+    "recipient": "Anne Dejean, Hugues de Thé, Zhu Chen",
+    "note": "They revealed the molecular and cellular basis of acute promyelocytic leukemia and advanced the combined use of two targeted therapies."
+  },
+  {
+    "source": "https://www.futureprize.org/cn/laureates/detail/1.html",
+    "recipient": "Dennis Lo",
+    "note": "He found fetal genetic information in maternal blood and applied it to noninvasive prenatal genetic testing."
+  },
+  {
+    "source": "https://www.futureprize.org/cn/nav/detail/1585.html",
+    "recipient": "Hongkui Deng",
+    "note": "He developed a chemical approach to inducing pluripotency in somatic cells. The representative paper in this guide used an earlier transcription factor approach."
+  },
+  {
+    "source": "https://www.futureprize.org/cn/laureates/detail/5.html",
+    "recipient": "Yigong Shi",
+    "note": "The recognized research used cryo-electron microscopy to study the molecular complex responsible for RNA splicing, showing how imaging can illuminate biological mechanisms."
+  },
+  {
+    "source": "https://www.futureprize.org/cn/laureates/detail/30.html",
+    "recipient": "Feng Shao",
+    "note": "He discovered how cells recognize bacterial components inside them and trigger inflammation. The representative paper here covers the earlier discovery of the inflammasome."
+  },
+  {
+    "source": "https://www.tang-prize.org/en/media_detail.php?id=1708",
+    "recipient": "James P. Allison, Tasuku Honjo",
+    "note": "They discovered the inhibitory role of immune checkpoints, advancing cancer therapies that use antibodies to lift immune suppression."
+  },
+  {
+    "source": "https://www.tang-prize.org/en/media_detail.php?id=1708",
+    "recipient": "Emmanuelle Charpentier, Jennifer A. Doudna, Feng Zhang",
+    "note": "They helped pioneer CRISPR-Cas9 editing, including its use in mammalian cells. The scope of this award differs from that of the later Nobel Prize."
+  },
+  {
+    "source": "https://www.tang-prize.org/en/media_detail.php?id=1708",
+    "recipient": "Tony Hunter, Brian Druker, John Mendelsohn",
+    "note": "The award covered tyrosine kinase research and targeted cancer therapies. Druker advanced imatinib for chronic myeloid leukemia."
+  },
+  {
+    "source": "https://www.tang-prize.org/en/media_detail.php?id=1708",
+    "recipient": "Katalin Karikó, Drew Weissman, Pieter Cullis",
+    "note": "Their contributions to molecular modification of mRNA and lipid delivery together enabled large-scale use of these vaccines."
+  },
+  {
+    "source": "https://www.tang-prize.org/upload_file/download/download_e4a4aa365a1ec27153adb5133bed5fc4.pdf",
+    "recipient": "Joel Habener, Svetlana Mojsov, Jens Juul Holst",
+    "note": "They identified the active form of GLP-1 and its effect on insulin secretion, laying the foundation for drugs to lower glucose and body weight."
+  },
+  {
+    "source": "https://www.tang-prize.org/media_detail.php?cat=24&id=2664",
+    "recipient": "Steven A. Rosenberg, Michel Sadelain, Carl H. June",
+    "note": "The prize recognized two approaches to cell therapy. Rosenberg pioneered tumor-infiltrating lymphocyte therapy. Sadelain and June advanced CAR T cells."
+  },
+  {
+    "source": "https://hms.harvard.edu/news/2024-warren-alpert-prize-honors-four-pioneers-car-t-cell-therapy",
+    "recipient": "Renier Brentjens, Zelig Eshhar, Carl June, Michel Sadelain",
+    "note": "The four researchers contributed to chimeric antigen receptor design, cell therapy development and clinical validation."
+  },
+  {
+    "source": "https://www.premiosfronterasdelconocimiento.es/wp-content/uploads/sites/2/2017/09/Catalogo_Premios_Fronteras_VIII_edicion_2015.pdf",
+    "recipient": "Edward Boyden, Karl Deisseroth, Gero Miesenböck",
+    "note": "They pioneered the use of light-sensitive proteins to study the role of specific neurons in the brain."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.f.244",
+    "recipient": "Super-resolution fluorescence microscopy",
+    "note": "The technique brought optical imaging to previously hard-to-resolve scales and became a major tool in cell biology."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.f.294",
+    "recipient": "Studying biology with induced pluripotency",
+    "note": "The selection highlighted the use of patient-derived cells to reproduce features of disease and observe drug responses."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.f.321",
+    "recipient": "Optogenetics",
+    "note": "The Method of the Year highlighted precise control over both the cell type studied and the timing of an intervention."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.2801",
+    "recipient": "Single-cell sequencing",
+    "note": "Measuring cells individually lets researchers study differences hidden within a single tissue."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.3730",
+    "recipient": "Single-particle cryo-electron microscopy",
+    "note": "The Method of the Year highlighted advances in resolution and computational imaging that revealed details of macromolecules once difficult to resolve."
+  },
+  {
+    "source": "https://www.nature.com/articles/nmeth.4575",
+    "recipient": "Organoids",
+    "note": "Three-dimensional tissue models derived from stem cells offered a new way to study human development, disease and differences among patients."
+  },
+  {
+    "source": "https://www.nature.com/articles/s41592-020-01042-x",
+    "recipient": "Spatial transcriptomics",
+    "note": "The journal selected a family of technologies that capture both gene activity and location within tissue."
+  },
+  {
+    "source": "https://www.nature.com/articles/s41592-021-01380-4",
+    "recipient": "Protein structure prediction",
+    "note": "The selection highlighted advances in computational prediction of protein structures, with AlphaFold as a leading example."
+  },
+  {
+    "source": "https://www.nature.com/articles/s41592-022-01759-x",
+    "recipient": "Long-read sequencing",
+    "note": "The selection emphasized the value of long reads for resolving complex sequences and assembling complete genomes."
+  },
+  {
+    "source": "https://www.shawprize.org/en/prizes-laureates/life-science-and-medicine/year-of-laureates/2008-life-science-and-medicine",
+    "recipient": "Ian Wilmut, Keith H. S. Campbell, Shinya Yamanaka",
+    "note": "Mammalian cloning by Wilmut, Campbell and colleagues and Yamanaka’s work on induced pluripotent stem cells together changed how researchers understood cell fate."
+  },
+  {
+    "source": "https://www.aacr.org/professionals/research/scientific-achievement-awards-and-lectureships/scientific-award-recipients/aacr-team-science-award-recipients/",
+    "recipient": "Dana-Farber/Harvard Cancer Center thoracic oncology research team",
+    "note": "The award directly recognized the link they found between EGFR mutations in lung cancer and pronounced responses to gefitinib and erlotinib."
+  },
+  {
+    "source": "https://kingfaisalprize.org/en/professor-ronald-levy/",
+    "recipient": "Ronald Levy",
+    "note": "He advanced monoclonal antibodies for lymphoma diagnosis and treatment, including some of the earliest successful antibody immunotherapies."
+  },
+  {
+    "source": "https://www.recoverytrial.net/news/bmj-award",
+    "recipient": "RECOVERY Collaborative Group",
+    "note": "The selected paper covered dexamethasone for hospitalized COVID-19 patients. It showed how quickly a large platform trial can identify an effective treatment."
+  },
+  {
+    "source": "https://www.wehi.edu.au/news/pm-prize-win-cancer-drug-discovery/",
+    "recipient": "David Huang, Guillaume Lessene, Peter Czabotar, Andrew Roberts",
+    "note": "The four scientists helped discover, develop and bring venetoclax into clinical use."
+  },
+  {
+    "source": "https://sabin.org/resources/dr-george-r-siber-receives-2016-albert-b-sabin-gold-medal-award/",
+    "recipient": "George R. Siber",
+    "note": "The award recognized his work on several childhood vaccines, including pneumococcal conjugate vaccines."
+  },
+  {
+    "source": "https://www.gairdner.org/winner/craig-c-mello",
+    "recipient": "Andrew Z. Fire, Craig C. Mello",
+    "note": "Their work on RNA interference gave researchers a new way to study gene function systematically."
+  },
+  {
+    "source": "https://www.siemens-healthineers.com/en-us/molecular-imaging/news/pet-ct-25-anniversary",
+    "recipient": "Combined PET/CT imaging",
+    "note": "The selection focused on combining metabolic and anatomical information in a single scanner. A manufacturer’s retrospective lists the original TIME coverage."
+  },
+  {
+    "source": "https://professional.diabetes.org/awards/banting-medal-scientific-achievement-rury-r-holman",
+    "recipient": "Rury R. Holman",
+    "note": "The medal recognized his sustained contributions to diabetes research. The UK Prospective Diabetes Study was one of the major clinical trials he led."
+  },
+  {
+    "source": "https://kingfaisalprize.org/wp-content/uploads/2024/05/2016-Stephen-Jackson-Science-speech-ENG-.pdf",
+    "recipient": "Stephen P. Jackson",
+    "note": "His research on DNA damage repair laid the groundwork for olaparib. The link leads to his award lecture recounting that research."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=21",
+    "recipient": "SAPIEN transcatheter heart valve",
+    "note": "This valve family received a medical technology award. Separate trials tested whether patients initially ineligible for surgery could benefit."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=20",
+    "recipient": "Ibrutinib (Imbruvica)",
+    "note": "This oral BTK inhibitor won in the pharmaceutical category."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=20",
+    "recipient": "Dupilumab (Dupixent)",
+    "note": "The antibody received a biotechnology product award. Efficacy in each disease is covered by its own studies."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=20",
+    "recipient": "Recombinant shingles vaccine (Shingrix)",
+    "note": "The vaccine category recognized this product combining a viral protein with an adjuvant."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=21",
+    "recipient": "Eculizumab (Soliris)",
+    "note": "This antibody targeting complement won in the biotechnology product category."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=21",
+    "recipient": "Lenalidomide (Revlimid)",
+    "note": "The award recognized lenalidomide, a derivative of thalidomide. Separate evidence supports the long-term maintenance treatment discussed here."
+  },
+  {
+    "source": "https://www.galienfoundation.org/prix-galien-usa",
+    "recipient": "Lutetium-177 PSMA-targeted radiopharmaceutical (Pluvicto)",
+    "note": "This radiopharmaceutical for prostate cancer won in the pharmaceutical category."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=20",
+    "recipient": "Trastuzumab deruxtecan (Enhertu)",
+    "note": "This antibody–drug conjugate received a biotechnology product award. The award recognizes the product. The corresponding trial reports outcomes in HER2-low breast cancer."
+  },
+  {
+    "source": "https://www.galienfoundation.org/laureates-worldwide",
+    "recipient": "MiniMed 780G hybrid closed-loop system",
+    "note": "This automated insulin delivery system received a medical technology award. The representative trial studied a different device in the same class."
+  },
+  {
+    "source": "https://www.galienfoundation.org/laureates-worldwide",
+    "recipient": "Dapagliflozin (Forxiga)",
+    "note": "The foundation lists dapagliflozin among its cardiovascular award recipients. It illustrates the expansion of this drug class from glucose control to heart and kidney care."
+  },
+  {
+    "source": "https://www.galienfoundation.org/laureates-worldwide",
+    "recipient": "Dabigatran etexilate (Pradaxa)",
+    "note": "This direct oral anticoagulant won in the pharmaceutical category."
+  },
+  {
+    "source": "https://www.galienfoundation.org/laureates-worldwide",
+    "recipient": "Blinatumomab (Blincyto)",
+    "note": "The rare disease product category recognized this bispecific antibody that directs T cells to leukemia cells."
+  },
+  {
+    "source": "https://www.galienfoundation.org/laureates-worldwide",
+    "recipient": "Strimvelis gene therapy",
+    "note": "The product treats severe combined immunodeficiency due to adenosine deaminase deficiency. The long-term follow-up here concerns a different gene therapy for the same condition. Their results cannot be interchanged."
+  },
+  {
+    "source": "https://www.galienfoundation.org/hubfs/Galien_Foundation_Mediakit_2026_Data.pdf#page=20",
+    "recipient": "Lenacapavir (Yeztugo)",
+    "note": "This long-acting injectable medicine for HIV pre-exposure prophylaxis won in the pharmaceutical category."
+  }
+]

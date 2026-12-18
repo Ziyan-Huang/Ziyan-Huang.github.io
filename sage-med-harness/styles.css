@@ -305,7 +305,7 @@
 }
 
 .seg-norisk { background: #2c6e58; }
-.seg-confirm { background: #c58b32; }
+.seg-confirm { background: #c58b32; color: #201808; }
 .seg-notrec { background: #bd5338; }
 
 .verdict-legend {
@@ -608,7 +608,7 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
-  opacity: 0.7;
+  opacity: 0.85;
   padding-top: 2px;
 }
 
@@ -716,7 +716,7 @@
 .case-tab-num {
   font-family: var(--font-mono);
   font-size: 0.71rem;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .case-tab-name {

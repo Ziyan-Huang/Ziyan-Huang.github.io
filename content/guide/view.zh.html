@@ -1,0 +1,178 @@
+<div id="web" hidden>
+<div id="head">
+ <div class="wrap bar">
+ <nav aria-label="医学突破专题" id="nav">
+  <a href="#main" data-go="main" aria-label="百项突破"><span class="nav-full">百项突破</span><span class="nav-short">百项</span></a>
+  <a href="#honors" data-go="honors" aria-label="获奖记录"><span class="nav-full">获奖记录</span><span class="nav-short">奖项</span></a>
+  <a href="#compare" data-go="compare" aria-label="换个标准"><span class="nav-full">换个标准</span><span class="nav-short">比较</span></a>
+  <a href="#pool" data-go="pool" aria-label="全部候选"><span class="nav-full">全部候选</span><span class="nav-short">候选</span></a>
+  <a href="#method" data-go="method" aria-label="如何评选"><span class="nav-full">如何评选</span><span class="nav-short">方法</span></a>
+ </nav>
+ <div class="tools">
+ <a href="#saved" data-go="saved" id="saveNav" aria-label="查看收藏"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg><span class="save-label">收藏</span><span id="howMany">0</span></a>
+ <button type="button" id="exports" aria-label="导出与打印" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="export-label">导出</span></button>
+ </div>
+ </div>
+ <div id="track"></div>
+</div>
+<div id="content" tabindex="-1">
+ <div class="hero" id="hero">
+  <div class="wrap heroBody">
+   <div class="lead">
+    <div class="date"><span>1996 年 12 月 17 日</span><i></i><span>2026 年 12 月 17 日</span></div>
+    <h1>改变医学的 <span>100</span> 项突破</h1>
+    <p>哪些发现改变了我们认识疾病的方式，又给患者带来了什么？从全球 442 条候选中选出 100 项，按影响分为四档。</p>
+    <div class="heroNav"><a data-go="method" href="#method" class="whyLink">为什么选这 100 项<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="whyLink" href="#pool-common" data-goto="pool" data-scope="common">三套标准都入选的 40 项<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   </div>
+   <figure id="chronology" aria-labelledby="chartHead">
+    <figcaption><label class="yearMenu"><span id="chartHead">按关键年份查看</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><select aria-label="按关键年份查看，以下每一年都可选择" id="pickYear"></select></label><span class="legend" id="chartCaption">每点 1 项 · 颜色对应分档</span></figcaption>
+    <div id="years" aria-label="按关键年份筛选" role="group"></div><div id="tickYears" aria-hidden="true"></div>
+   </figure>
+  </div>
+ </div>
+ <div id="intro" class="wrap" hidden></div>
+ <div class="wrap layout" id="listView">
+  <aside class="rail" id="rail" aria-label="筛选条件"></aside>
+  <div id="listBody">
+   <div id="toolbar">
+    <div class="actions">
+     <label class="search">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="find" autocomplete="off" placeholder="搜索疾病、疗法、获奖人或论文" aria-label="搜索疾病、疗法、年份、获奖人、论文或 DOI">
+      <kbd>/</kbd>
+     </label>
+     <label class="simpleSelect prizeSelect"><select id="selectAward" aria-label="按奖项与年度评选筛选"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+     <label class="selectsort">
+     <svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>
+     <select id="sort" aria-label="排列顺序"><option value="rank">按排名</option><option value="late">从新到旧</option><option value="early">从旧到新</option><option value="field">按领域</option></select>
+     <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+     </label>
+     <button id="expand" aria-label="展开全部" type="button"></button>
+    </div>
+    <div id="mobileFilters"></div>
+    <div id="credit" hidden></div>
+   </div>
+   <div id="info" aria-live="polite" role="status" class="sr"></div>
+   <div id="results"></div>
+   <div id="tail"></div>
+  </div>
+ </div>
+ <article id="awPage" class="wrap" hidden>
+ <div class="methodHead">
+  <p class="kicker">1996 — 2026　/　科学奖项与年度评选</p>
+  <h1>哪些突破得到了认可？</h1>
+  <p>主榜有 <b>78 项</b>附获奖或年度评选记录。其中 <b>16 项</b>直接对应诺奖表彰的工作，另有 <b>7 项</b>的奠基发现获过诺奖。<b>16 项</b>与《Science》历年选出的 <b>14 个</b>年度突破主题有关。</p>
+ </div>
+ <div class="awGuide"><p>奖项通常表彰一条研究路线中的特定贡献。《Science》评选的是年度进展。同一主题可能涉及多项突破，这里把同一次评选合在一起。<a href="#m-honors" data-section="honors">怎么看这些记录</a></p></div>
+ <div class="awBar">
+  <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="honorQuery" autocomplete="off" aria-label="按获奖人、年份、成果搜索" placeholder="搜索获奖人、年份或成果"></label>
+  <label class="simpleSelect"><select id="awardType" aria-label="选择奖项"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+  <label class="simpleSelect"><select id="honorScope" aria-label="获奖记录范围"><option value="main">主榜 100 项</option><option value="all">全部 442 条</option></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+ </div>
+ <div class="awLinks">
+  <button type="button" data-honorkey="">全部</button><button type="button" data-honorkey="nd">诺奖直接表彰</button><button type="button" data-honorkey="nf">诺奖奠基发现</button><button type="button" data-honorkey="l">拉斯克奖</button><button type="button" data-honorkey="b">生命科学突破奖</button><button type="button" data-honorkey="s">《Science》年度首选</button><button type="button" data-honorkey="r">年度入围</button><button type="button" data-honorkey="m">年度方法</button><button type="button" data-honorkey="p">产品奖</button>
+ </div>
+ <p id="honorCount" role="status"></p><div id="honorContent"></div>
+ </article>
+ <article id="method" class="wrap" hidden><div class="methodHead">
+ <p class="kicker">评选说明　/　1996.12.17 — 2026.12.17</p>
+ <h1>为什么是这 100 项？</h1>
+ <p>医学史没有一份公认、唯一的百强名单。这次把一半权重给了科学上的改变和后续影响，也保留了患者实际获益、应用范围和证据强度。换个标准，<a href="#pool-common" data-goto="pool" data-scope="common">仍有 40 项</a>在三套名单里都能找到。</p>
+</div>
+<div class="storyGrid">
+ <nav class="contents" aria-label="评选说明目录">
+  <a href="#m-pick" data-section="pick">01　候选从哪里来</a>
+  <a href="#m-points" data-section="points">02　如何判断重大</a>
+  <a href="#m-honors" data-section="honors">03　如何看待获奖</a>
+  <a href="#m-ties" data-section="ties">04　第 100 项的边界</a>
+  <a href="#m-stable" data-section="stable">05　换个标准会怎样</a>
+  <a href="#m-blind" data-section="blind">06　哪些成果容易遗漏</a>
+  <a href="#m-source" data-section="source">07　证据与数据</a>
+  <a href="#main" data-go="main" class="return">← 回到百项突破</a>
+ </nav>
+ <div class="story">
+ <section id="m-pick">
+  <h2><i>01</i>先界定什么算一项突破</h2>
+  <p>统计单位是能被单独检验的一项进展。每项选一篇代表论文，另列关键发现、验证、长期随访或公共卫生资料。例如，<a href="#item-89" data-open="89">RNA 干扰</a>从线虫走到患者，发现原理和证明药物有效是两件事，这里沿同一条路线讲清。</p>
+  <div class="process"><div><strong>442</strong><span>条候选记录</span></div><i>→</i><div><strong>409</strong><span>项独立参评</span></div><i>→</i><div><strong>100</strong><span>项入选</span></div></div>
+  <p>从全球疾病负担较重的领域、重要临床试验、公共卫生实践和基础研究工具入手。再查诺贝尔奖、拉斯克奖、生命科学突破奖、未来科学大奖等历年资料，以及《Science》的年度评选，补查可能被临床视角漏掉的发现。</p>
+  <p><a href="#pool-merged" data-goto="pool" data-scope="merged">22 条记录合并讨论</a>，包括同一用途的技术变体、重复验证和同一路线的进展。<a href="#pool-watch" data-goto="pool" data-scope="watch">11 条保留观察</a>，包括证据还局限于个案或短期研究的工作。其余条目用同一套权重排序，不给年份、学科或国家预留名额。</p>
+  <h3>同一技术什么时候可以分开算？</h3>
+  <p>看它是否回答了独立的问题。<a href="#item-1" data-open="1">HIV 多药治疗</a>回答感染者能否活得更久，<a href="#item-3" data-open="3">治疗预防传播</a>检验伴侣是否得到保护。对象、结局和决定性证据都不同。相反，针对同一疫情、同一防护目标的多种新冠疫苗合为一项。</p>
+  <h3>“关键年”是什么年份？</h3>
+  <p>取本时段内改变认识的发现、决定性试验或推广节点。时间轴的点只按这个年份放一次。代表论文可能早于或晚于关键年，获奖年份也可能相隔很久。<a href="#item-112" data-open="112">乙肝疫苗</a>更早便已问世，入选依据是 1997 年发表的儿童肝癌减少研究。单凭后来得奖，不能把旧发明算成近 30 年的新发现。</p>
+ </section>
+ <section id="m-points">
+  <h2><i>02</i>什么算得上范式突破？</h2>
+  <p>先追问一件具体的事。它改变的是医生选择治疗的依据、研究者能够回答的问题，还是原有方法的实施效率？例如，按肿瘤的特定突变选择肺癌药物，就改变了临床决策的出发点。</p>
+  <table class="weightsOverview">
+   <caption>每个维度打 0 到 5 级。单项得分等于等级除以 5，再乘该项权重。</caption>
+   <thead><tr><th>维度</th><th>主榜</th><th>患者优先</th><th>科学优先</th></tr></thead>
+   <tbody>
+   <tr><td>实际改变</td><td>25%</td><td>45%</td><td>10%</td></tr>
+   <tr><td>应用范围</td><td>15%</td><td>25%</td><td>10%</td></tr>
+   <tr><td>范式变化</td><td>30%</td><td>10%</td><td>40%</td></tr>
+   <tr><td>后续影响</td><td>20%</td><td>10%</td><td>30%</td></tr>
+   <tr><td>证据强度</td><td>10%</td><td>10%</td><td>10%</td></tr>
+   </tbody>
+  </table>
+  <h3>治疗和基础研究，怎样放在一张表里？</h3>
+  <p>主榜和科学优先榜都按成果本身的目标评价实际改变。治疗和预防看患者有没有少生病、少受损伤或活得更久。基础发现和测量方法看人们能否可靠地解释、看见、预测或干预过去很难处理的问题。每项只采用一种口径，避免把科学能力和下游疗效相加。</p>
+  <p>患者优先时，第一项只看已观察到的患者收益和诊疗决策。没有直接患者证据的基础成果，在这一项可得 0 级。对既有实验工具又有治疗应用的 CRISPR 和 RNA 干扰，另按临床应用范围评分。纯基础发现的覆盖和证据仍评价其科研用途。</p>
+  <p>例如，<a href="#item-88" data-open="88">CRISPR</a>作为通用编辑工具，五项都是 5 级。谈到已有治疗，它的临床覆盖范围为 2 级，证据为 4 级。患者优先榜得到 45 + 10 + 10 + 10 + 8 = 83 分，列第 24 位。<a href="#compare-1" data-go="compare" data-standard="1">试着换一套权重</a>。</p>
+  <h3>五个维度分别怎样定级？</h3>
+  <div class="rubric" id="rubric"><div><h4>实际改变 · 患者或研究者得到了什么？</h4><p><em>0</em> 未显示效果　<em>1</em> 仅初步信号　<em>2</em> 有限条件下有效或改善判断　<em>3</em> 改善功能、症状或获得特定研究能力　<em>4</em> 减少重大事件或可靠地测量与检验　<em>5</em> 根本改变重大疾病结局或建立普遍可用的关键能力</p></div><div><h4>应用范围 · 已经在哪里用起来？</h4><p><em>0</em> 单次演示　<em>1</em> 少数验证　<em>2</em> 少数中心或地区　<em>3</em> 多国专科应用或地区规模实践　<em>4</em> 多地区常规使用　<em>5</em> 大规模覆盖或通用研究设施</p></div><div><h4>范式变化 · 从前做不到的事现在能做了吗？</h4><p><em>0</em> 缺少新意　<em>1</em> 改进局部流程　<em>2</em> 扩展已有用途　<em>3</em> 用新方法解决老难题　<em>4</em> 开辟类别或推翻重要旧认识　<em>5</em> 建立可推广的新原理或可重复的新能力</p></div><div><h4>后续影响 · 还改变了哪些工作？</h4><p><em>0</em> 设想　<em>1</em> 单一结果　<em>2</em> 一项疾病决策　<em>3</em> 同一领域多种决策　<em>4</em> 被不同疾病或专科复用　<em>5</em> 跨学科平台带来多种独立应用</p></div><div><h4>证据强度 · 核心主张经得起怎样的检验？</h4><p><em>0</em> 设想　<em>1</em> 个案或初报　<em>2</em> 初步系列或重大冲突　<em>3</em> 一项关键验证或重要限制仍在　<em>4</em> 强试验或多来源验证　<em>5</em> 跨研究或不同方法重复确认</p></div></div>
+  <h3>四档有多大差别？</h3>
+  <p><b>S 档 24 项</b>，至少 92 分。<b>A 档 16 项</b>，84 至 91 分。<b>B 档 45 项</b>，78 至 83 分。<b>C 档 15 项</b>，低于 78 分且进入百项，本次是 76 和 77 分。档名只是阅读提示。相邻项目差一分，不意味着真实价值有可测量的差距。</p>
+ </section>
+ <section id="m-honors">
+  <h2><i>03</i>奖项说明了什么？</h2>
+  <p>获奖说明特定贡献得到一种外部认可，奖项数量不参与评分。一个发现可能因为太新、由大型协作组完成，或涉及很难归功于个人的公共卫生措施，较少出现在个人奖项中。未列记录只能说明这里没有收录。</p>
+  <p><b>直接对应</b>指获奖工作正是本项的核心发现、技术或疗法。例如 2018 年医学诺奖表彰<a href="#item-28" data-open="28">解除免疫抑制的抗癌原理</a>。获奖人不一定是这里所列代表论文的作者。</p>
+  <p><b>奠基工作</b>指获奖的是直接促成这项应用的早期发现。比如 2008 年医学诺奖的一半表彰揭示 HPV 与宫颈癌的关系，<a href="#item-14" data-open="14">疫苗开发</a>则另有直接的拉斯克奖记录。</p>
+  <p><b>相关方向</b>包括同一原理的重要应用或不同研究路线。只因同一位作者得过奖，不足以建立关联。《Science》是编辑部的年度评选，年度首选与入围项目分别标记。</p><p><b>期刊评选和产品奖</b>单列。《Nature Methods》每年选出值得关注的研究方法。盖伦奖记录标明具体国家或国际奖以及产品名称，同类产品的研究结果不能直接互换。这里只选取有代表性的记录，未收录不表示未获奖。药物和器械的获奖记录不构成推荐，疗效与风险应查临床证据。按年份查看<a href="#honors" data-go="honors" aria-label="全部获奖和评选记录"><span class="nav-full">全部获奖和评选记录</span><span class="nav-short">奖项</span></a>。</p>
+ </section>
+ <section id="m-ties">
+  <h2><i>04</i>为什么第 101 项也值得读？</h2>
+  <p>总分相同，依次比较范式变化、后续影响、证据强度、实际改变、应用范围。仍相同就按关键年从早到晚，再按代表论文的 PubMed 编号从小到大排列。最后两步只为了得到可以复现的次序，不代表学术上的高低。</p>
+  <p>主榜前六项都是 100 分。榜尾有 <a href="#pool-tie" data-goto="pool" data-scope="tie">13 项同得 76 分</a>，只能取其中三项。第 100 项<a href="#item-165" data-open="165">血管内治疗破裂动脉瘤</a>和第 101 项<a href="#item-231" data-open="231">新生儿代谢病筛查</a>的五项等级完全一样，仅因前者的关键年早一年而排在前面。读到这条边界，应该把同分项目一起看。</p>
+ </section>
+ <section id="m-stable">
+  <h2><i>05</i>把判断改一点，名单会变多少？</h2>
+  <p>更看重患者获益，主榜有 <b>47 项</b>保留。更看重科学突破，有 <b>93 项</b>保留。三套标准都选中的有 <a href="#pool-common" data-goto="pool" data-scope="common">40 项</a>。比如<a href="#item-10" data-open="10">药浸蚊帐的推广</a>在患者优先时从第 122 位升到第 31 位，而<a href="#item-100" data-open="100">蛋白质结构预测</a>在科学优先时排在前列。</p>
+  <div class="checkList">
+   <a href="#pool-grid" data-goto="pool" data-scope="grid"><b>75 项</b><span><strong>微调权重仍入选</strong>在 46 组接近主榜的权重下，一次也没有掉出前 100。</span></a>
+   <a href="#pool-robust" data-goto="pool" data-scope="robust"><b>42 项</b><span><strong>改变一项等级仍入选</strong>按主榜标准，给其中任一维度加一级或减一级，其余项目不动。</span></a>
+   <a href="#pool-strict" data-goto="pool" data-scope="strict"><b>9 项</b><span><strong>再把同分项排在它前面</strong>轮流下调一项等级，遍历 48 组权重，同分排在最后，仍能入选。</span></a>
+  </div>
+  <p>46 组权重依次取 20–30、10–20、25–35、15–25、5–15，每次增减 5 个百分点，合计为 100，且范式和后续影响合计不低于实际改变和应用范围。加入患者优先和科学优先两组，得到 48 组。调整等级时仍受 0 至 5 级和证据门槛约束。</p>
+  <p>这些次数反映名单对人为设置的敏感程度，不能解释成统计概率。最严格的检验包括患者优先，纯基础科学在这一项检验中很吃亏。它也没有模拟几个评审者同时对多项打出不同分数的情形。</p>
+ </section>
+ <section id="m-blind">
+  <h2><i>06</i>哪些重要工作可能被低估？</h2>
+  <p>随访时间长、有大型试验、容易查到英文论文的成果更容易得到高分。基层照护、卫生系统建设、缺少商业支持的干预、低资源地区的推广工作，可能在这套规则下被低估。选入名单也不表示全世界患者已经同等受益。</p>
+  <p>时间也会影响结果。<a href="#pool-recent" data-goto="pool" data-scope="recent">2024 至 2026 年的 24 条候选</a>都没有独立进入本次主榜。例如，<a href="#item-216" data-open="216">为单个患儿定制的基因编辑疗法</a>进入了《Science》2025 年度突破的入围名单，目前只有个案证据。<a href="#item-4" data-open="4">每半年注射一次的来那卡帕</a>则和早先的 HIV 暴露前预防合并讨论。图上最后三年为空，不能推出这几年没有重大进展。</p>
+  <div class="tightTable" id="sectors"></div>
+  <p>每项只归入一个主要领域，真实影响常跨多个学科。比如将高通量测序列入技术，不代表它没有改变遗传病和癌症诊断。这里按主要用途归类，不按论文通讯作者所在国分配贡献。</p>
+ </section>
+ <section id="m-source">
+  <h2><i>07</i>怎样复核这份清单？</h2>
+  <p>每项正文的方括号直接链接结果出处。文末标出代表论文、补充研究、机构报告和奖项说明。<b>关键年、代表论文的年份和获奖年可以不同。</b>百分比的比较只适用于相应研究人群和随访期。相对风险下降 20% 可能只是发生率从 10% 降到 8%，两者相差 2 个百分点。</p>
+  <p>这份资料由人工智能辅助检索和整理，评分包含编辑判断。检索未能覆盖所有国家、语言和研究，名单也没有经过独立专家投票。链接对应发表时或评选时的证据，诊疗规范和疗法可及性会继续变化。</p>
+  <p><button type="button" class="txt" data-download="ris">下载 100 篇代表论文的 RIS 书目</button>　<button type="button" class="txt" data-download="data">下载全部候选、奖项和评分数据</button></p>
+  <p><a href="#main" data-go="main" aria-label="回到百项突破">回到百项突破</a>　·　<a href="/zh/">返回黄子炎的主页</a></p>
+ </section>
+ </div>
+</div></article>
+</div>
+<div class="guide-credit"><div class="wrap"><span>2026 年 12 月 17 日　·　AI 辅助整理，供医学史阅读，不能代替个人诊疗建议。</span><button type="button" data-top>回到顶部 ↑</button></div></div>
+<button type="button" class="toTop" id="rise" data-top hidden aria-label="回到顶部"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div role="status" id="toast" hidden></div>
+<dialog id="outPanel" aria-labelledby="outTitle">
+ <div class="popHead"><h2 id="outTitle">导出与打印</h2><button type="button" data-dismiss aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg></button></div>
+ <p>本页包含全部正文和书目信息。导出文件由当前浏览器直接生成。</p>
+ <button type="button" data-download="ris"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span><b>100 篇代表论文</b><small>主榜 · RIS 格式，可导入 Zotero 或 EndNote</small></span></button>
+ <button type="button" data-download="data"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span><b>442 条候选与完整评分</b><small>JSON 格式，含各维度分值、文献、奖项与权重</small></span></button>
+ <button type="button" data-download="print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span><b>打印当前内容或另存为 PDF</b><small id="printNote"></small></span></button>
+</dialog>
+</div>

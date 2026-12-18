@@ -91,7 +91,7 @@ button, summary { cursor: pointer; }
 .back, .more, .section-heading a, .item-links { font-weight: 540; font-size: .93rem; }
 .item-links { display: flex; gap: 4px 22px; flex-wrap: wrap; }
 .item-links > a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
-.kicker, .meta, .byline, .writing-meta { color: var(--secondary); font-size: .88rem; line-height: 1.55; }
+.site-page .kicker, .site-page .meta, .byline, .writing-meta { color: var(--secondary); font-size: .88rem; line-height: 1.55; }
 .byline { margin-top: 17px; }
 .profile {
   display: grid;
@@ -103,9 +103,9 @@ button, summary { cursor: pointer; }
 .portrait { grid-area: 1 / 2 / span 3; margin-top: 10px; }
 .portrait img { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--wash); }
 .intro h1 { margin-top: 3px; font-size: clamp(2.25rem, 4vw, 2.95rem); }
-.kicker { color: var(--link); font-weight: 580; letter-spacing: .01em; }
-.lead { color: var(--title); font-size: clamp(1.08rem, 1.8vw, 1.23rem); line-height: 1.58; text-wrap: pretty; }
-.lead:lang(zh) { line-height: 1.8; text-wrap: balance; }
+.site-page .kicker { color: var(--link); font-weight: 580; letter-spacing: .01em; }
+.profile .lead { color: var(--title); font-size: clamp(1.08rem, 1.8vw, 1.23rem); line-height: 1.58; text-wrap: pretty; }
+.profile .lead:lang(zh) { line-height: 1.8; text-wrap: balance; }
 .bio p { text-wrap: pretty; }
 .bio p + p { margin-top: 13px; }
 .bio a, .article-body p a:not(.citation), .article-body li a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 36%, transparent); }
@@ -227,9 +227,9 @@ button, summary { cursor: pointer; }
   .intro { align-self: center; }
   .intro h1 { font-size: clamp(1.67rem,7.65vw,2.225rem); }
   .intro h1:lang(zh) { font-size: 2.08rem; }
-  .kicker { font-size: .81rem; }
+  .site-page .kicker { font-size: .81rem; }
   .portrait { grid-row: 1; }
-  .lead { grid-column: 1 / -1; }
+  .profile .lead { grid-column: 1 / -1; }
   .contact .item-links { row-gap: 5px; }
   .contact address { font-size: .82rem; }
   .writing-item :is(h2,h3), .year-group h3 { font-size: 1.065rem; }

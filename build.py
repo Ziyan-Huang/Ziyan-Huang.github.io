@@ -10,6 +10,7 @@ from itertools import groupby
 from pathlib import Path
 from string import Template
 
+from guide import render_guide
 from sage import render_sage
 
 ROOT = Path(__file__).resolve().parent
@@ -25,7 +26,8 @@ EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.
 ORIGINAL = {'': 'en', 'publications': 'en', 'talks': 'en', 'blog': 'zh',
-            SAGE: 'en', EVIDENCE: 'zh', SEGMENTATION: 'zh', '404': 'en'}
+            SAGE: 'en', GUIDE: 'zh', EVIDENCE: 'zh', SEGMENTATION: 'zh', '404': 'en'}
+
 
 def read_json(filename):
     return json.loads((CONTENT / filename).read_text(encoding='utf-8'))
@@ -38,7 +40,7 @@ NAV = {'publications': ('Publications', '论文'), 'blog': ('Writing', '文章')
 LINKS = {'Paper': '论文', 'Code': '代码', 'Zhihu': '知乎解读', 'Website': '项目主页', 'Watch video': '观看录像'}
 PAPER_LABELS = {'First author': '第一作者', 'Corresponding author': '通讯作者', 'Preprint': '预印本'}
 STATIC = ['favicon.ico', 'favicon.svg', 'photo.jpg', '.nojekyll', 'robots.txt', 'main.css', 'language.js']
-STATIC.append(GUIDE + '.html')
+GUIDE_ASSETS = {'reader.css': 'guide.css', 'script.js': 'guide.js'}
 
 
 def output(path, text):
@@ -52,7 +54,7 @@ def template(filename, **values):
 
 
 def url(lang, page=''):
-    return '/' + page if page == GUIDE else f'/{lang}/{page}'
+    return f'/{lang}/{page}'
 
 
 def stamp(iso, lang):
@@ -125,8 +127,6 @@ def writing(note, lang):
     source = ('知乎 · GMAI 团队成果' if lang == 'zh' else 'Zhihu · GMAI · Chinese') if outside else (
         ('交互专题' if lang == 'zh' else 'Interactive guide') if note['url'] in (GUIDE, SAGE)
         else ('研究随笔' if lang == 'zh' else 'Essay'))
-    if note['url'] == GUIDE and lang == 'en':
-        source += ' · Chinese'
     link = note['url'] if outside else url(lang, note['url'])
     attr = ' target="_blank" rel="noreferrer" hreflang="zh-CN"' if outside else ''
     return f"""<article class="writing-item">
@@ -304,9 +304,11 @@ def metadata(page, lang, title, description):
         schema.update({'@type': 'ProfilePage', 'mainEntity': author})
     if article:
         attrs.extend([f'<meta property="article:published_time" content="{article["published"]}">',
+                      f'<meta property="article:modified_time" content="{article["updated"]}">',
                       f'<meta property="article:author" content="{author["url"]}">'])
         schema.update({'@type': 'Article' if page == GUIDE else 'BlogPosting', 'headline': article[lang]['title'],
-                       'author': author, 'datePublished': article['published'], 'mainEntityOfPage': link, 'image': image})
+                       'author': author, 'datePublished': article['published'], 'dateModified': article['updated'],
+                       'mainEntityOfPage': link, 'image': image})
     attrs.append('<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c') + '</script>')
     return '\n    '.join(attrs)
 
@@ -337,7 +339,9 @@ def page_html(page, lang, version):
     elif page in NOTES:
         title = NOTES[page][lang]['title'] + ' | ' + name
         description = NOTES[page][lang]['summary']
-        if page == SAGE:
+        if page == GUIDE:
+            content = render_guide(lang, version)
+        elif page == SAGE:
             content = render_sage(lang, NOTES[page][lang]['title'], version)
         else:
             content = essay(page, lang)
@@ -391,12 +395,12 @@ def atom(lang, legacy=False):
     entries = []
     for n in WRITING:
         external_post = n['url'].startswith('https://')
-        href = n['url'] if external_post else (BASE + '/' if n['url'] == GUIDE else base) + n['url']
+        href = n['url'] if external_post else base + n['url']
         item_id = n['id'] if legacy or external_post else href
         summary = n[lang]['summary']
         if external_post and not zh:
             summary += ' (In Chinese on Zhihu.)'
-        entry_lang = 'zh-CN' if external_post or n['url'] == GUIDE else LOCALES[lang]
+        entry_lang = 'zh-CN' if external_post else LOCALES[lang]
         entries.append(f"""  <entry>
     <title>{escape(n[lang]['title'])}</title>
     <link href="{escape(href)}" hreflang="{entry_lang}" />
@@ -429,7 +433,6 @@ def sitemap():
         for loc in LOCALES:
             lines.extend(['  <url>', f'    <loc>{BASE + url(loc, page)}</loc>',
                           f'    <lastmod>{UPDATED}</lastmod>', *alternates, '  </url>'])
-    lines.append(f'  <url><loc>{BASE}/{GUIDE}</loc></url>')
     return '\n'.join(lines + ['</urlset>'])
 
 
@@ -439,6 +442,8 @@ def build():
     shutil.copytree(ROOT / SAGE / 'assets', OUT / SAGE / 'assets', dirs_exist_ok=True)
     for filename in (SAGE + 'app.js', SAGE + 'styles.css', *STATIC):
         shutil.copyfile(ROOT / filename, OUT / filename)
+    for filename, dest in GUIDE_ASSETS.items():
+        shutil.copyfile(CONTENT / 'guide' / filename, OUT / dest)
     digest = hashlib.sha256()
     for file in sorted([*OUT.rglob('*.css'), *OUT.rglob('*.js')]):
         digest.update(file.read_bytes())

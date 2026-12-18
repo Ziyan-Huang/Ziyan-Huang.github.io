@@ -1,0 +1,185 @@
+<div id="web" hidden>
+<div id="head">
+ <div class="wrap bar">
+ <nav aria-label="Medical breakthroughs" id="nav">
+  <a href="#main" data-go="main" aria-label="Top 100"><span class="nav-full">Top 100</span><span class="nav-short"><span class="nav-extra">Top </span>100</span></a>
+  <a href="#honors" data-go="honors" aria-label="Awards"><span class="nav-full">Awards</span><span class="nav-short">Awards</span></a>
+  <a href="#compare" data-go="compare" aria-label="Compare"><span class="nav-full">Compare</span><span class="nav-short">Compare</span></a>
+  <a href="#pool" data-go="pool" aria-label="Candidates"><span class="nav-full">Candidates</span><span class="nav-short">All<span class="nav-extra"> 442</span></span></a>
+  <a href="#method" data-go="method" aria-label="Methods"><span class="nav-full">Methods</span><span class="nav-short">Methods</span></a>
+ </nav>
+ <div class="tools">
+ <a href="#saved" data-go="saved" id="saveNav" aria-label="View saved entries"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg><span class="save-label">Saved</span><span id="howMany">0</span></a>
+ <button type="button" id="exports" aria-label="Export and print" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="export-label">Export</span></button>
+ </div>
+ </div>
+ <div id="track"></div>
+</div>
+<div id="content" tabindex="-1">
+ <div class="hero" id="hero">
+  <div class="wrap heroBody">
+   <div class="lead">
+    <div class="date"><span>17 Dec 1996</span><i></i><span>17 Dec 2026</span></div>
+    <h1><span>100</span> breakthroughs that changed medicine</h1>
+    <p>Which discoveries changed how we understand disease? How have patients benefited? Explore 100 advances in four tiers, drawn from 442 candidates worldwide.</p>
+    <div class="heroNav"><a data-go="method" href="#method" class="whyLink">How we chose the 100<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="whyLink" href="#pool-common" data-goto="pool" data-scope="common">40 picks on all three lists<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   </div>
+   <figure id="chronology" aria-labelledby="chartHead">
+    <figcaption><label class="yearMenu"><span id="chartHead">Milestone year</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><select aria-label="Choose any milestone year" id="pickYear"></select></label><span class="legend" id="chartCaption">One dot per entry · Color by tier</span></figcaption>
+    <div id="years" aria-label="Filter by milestone year" role="group"></div><div id="tickYears" aria-hidden="true"></div>
+   </figure>
+  </div>
+ </div>
+ <div id="intro" class="wrap" hidden></div>
+ <div class="wrap layout" id="listView">
+  <aside class="rail" id="rail" aria-label="Filters"></aside>
+  <div id="listBody">
+   <div id="toolbar">
+    <div class="actions">
+     <label class="search">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="find" autocomplete="off" placeholder="Search by disease, therapy, name or paper" aria-label="Search by disease, treatment, year, recipient, paper or DOI">
+      <kbd>/</kbd>
+     </label>
+     <label class="simpleSelect prizeSelect"><select id="selectAward" aria-label="Filter by award or annual selection"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+     <label class="selectsort">
+     <svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>
+     <select id="sort" aria-label="Sort order"><option value="rank">Rank</option><option value="late">Newest</option><option value="early">Oldest</option><option value="field">Field</option></select>
+     <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+     </label>
+     <button id="expand" aria-label="Expand all" type="button"></button>
+    </div>
+    <div id="mobileFilters"></div>
+    <div id="credit" hidden></div>
+   </div>
+   <div id="info" aria-live="polite" role="status" class="sr"></div>
+   <div id="results"></div>
+   <div id="tail"></div>
+  </div>
+ </div>
+ <article id="awPage" class="wrap" hidden>
+ <div class="methodHead">
+  <p class="kicker">1996 — 2026　/　Awards and annual selections</p>
+  <h1>Which advances received recognition?</h1>
+  <p><b>78 of the top 100</b> have a recorded award or annual selection. Nobel Prizes directly recognized <b>16 advances</b> and honored foundational discoveries behind <b>7 others</b>. Another set of <b>16 entries</b> relates to <b>14 themes</b> chosen by Science as Breakthrough of the Year.</p>
+ </div>
+ <div class="awGuide"><p>Awards often recognize one contribution to a longer line of research. Science selects advances each year. A single selection can cover several entries, which appear together here. <a href="#m-honors" data-section="honors">How to read these records</a></p></div>
+ <div class="awBar">
+  <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="honorQuery" autocomplete="off" aria-label="Search by recipient, year or contribution" placeholder="Search names, years or discoveries"></label>
+  <label class="simpleSelect"><select id="awardType" aria-label="Choose an award"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+  <label class="simpleSelect"><select id="honorScope" aria-label="Award coverage"><option value="main">Top 100</option><option value="all">All 442</option></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></label>
+ </div>
+ <div class="awLinks">
+  <button type="button" data-honorkey="">All</button><button type="button" data-honorkey="nd">Nobel · Direct</button><button type="button" data-honorkey="nf">Nobel · Foundations</button><button type="button" data-honorkey="l">Lasker</button><button type="button" data-honorkey="b">Breakthrough Prize</button><button type="button" data-honorkey="s">Science · Winner</button><button type="button" data-honorkey="r">Runners-up</button><button type="button" data-honorkey="m">Method of the Year</button><button type="button" data-honorkey="p">Product awards</button>
+ </div>
+ <p id="honorCount" role="status"></p><div id="honorContent"></div>
+ </article>
+ <article id="method" class="wrap" hidden><div class="methodHead">
+ <p class="kicker">Methods　/　17 Dec 1996 – 17 Dec 2026</p>
+ <h1>Why these 100?</h1>
+ <p>There is no definitive top 100 in medical history. Half the weight here goes to changes in scientific thinking and their influence on later work. The rest reflects impact, reach and strength of evidence. Even when priorities change, <a href="#pool-common" data-goto="pool" data-scope="common">40 entries</a> appear on all three lists.</p>
+</div>
+<div class="storyGrid">
+ <nav class="contents" aria-label="Methods contents">
+  <a href="#m-pick" data-section="pick">01　Selection</a>
+  <a href="#m-points" data-section="points">02　Scoring</a>
+  <a href="#m-honors" data-section="honors">03　Recognition</a>
+  <a href="#m-ties" data-section="ties">04　The cutoff</a>
+  <a href="#m-stable" data-section="stable">05　Sensitivity</a>
+  <a href="#m-blind" data-section="blind">06　Blind spots</a>
+  <a href="#m-source" data-section="source">07　Sources</a>
+  <a href="#main" data-go="main" class="return">← Back to the top 100</a>
+ </nav>
+ <div class="story">
+ <section id="m-pick">
+  <h2><i>01</i>What counts as one breakthrough?</h2>
+  <p>Each entry covers one advance that can be tested independently. A representative paper anchors the story, with additional sources for the discovery, validation, long-term follow-up or public health results. In the journey of <a href="#item-89" data-open="89">RNA interference</a> from worms to patients, discovering the principle and showing a medicine works were separate steps. We follow them together.</p>
+  <div class="process"><div><strong>442</strong><span>candidates</span></div><i>→</i><div><strong>409</strong><span>ranked</span></div><i>→</i><div><strong>100</strong><span>selected</span></div></div>
+  <p>The search began with high-burden diseases worldwide, major clinical trials, public health practice and tools for basic science. To catch discoveries that a clinical perspective might miss, we also reviewed Nobel Prizes, Lasker Awards, Breakthrough Prizes in Life Sciences, Future Science Prizes and annual selections by Science, among others.</p>
+  <p><a href="#pool-merged" data-goto="pool" data-scope="merged">22 records were grouped with related entries</a> covering variants of a technology for the same use, repeat validation or steps along a common path. <a href="#pool-watch" data-goto="pool" data-scope="watch">11 remain on the watchlist</a>, some supported only by case reports or short studies. The rest share one set of weights, with no quotas by year, discipline or country.</p>
+  <h3>When can the same technology count twice?</h3>
+  <p>It depends on the question. <a href="#item-1" data-open="1">Combination therapy for HIV</a> asked whether people living with HIV could live longer. <a href="#item-3" data-open="3">Treatment as prevention</a> asked whether partners were protected. The populations, outcomes and decisive evidence differed. COVID-19 vaccines for the same pandemic and protective goal share one entry.</p>
+  <h3>What is a milestone year?</h3>
+  <p>We use the year of a discovery, pivotal trial or rollout within the review period that changed understanding. Each entry appears once on the timeline. Its representative paper may come earlier or later and its award can be decades away. The <a href="#item-112" data-open="112">hepatitis B vaccine</a> already existed. Its inclusion rests on the 1997 report of fewer childhood liver cancers. A later prize alone cannot bring an older invention into this 30-year window.</p>
+ </section>
+ <section id="m-points">
+  <h2><i>02</i>What makes a paradigm shift?</h2>
+  <p>Start with what changed. Did clinicians gain a new basis for choosing treatment? Can researchers answer a new question? Did an existing process become more efficient? Choosing a lung cancer drug by a specific tumor mutation, for example, changed the starting point for clinical decisions.</p>
+  <table class="weightsOverview">
+   <caption>Rate each dimension from 0 to 5. Divide the rating by 5, then multiply by the weight.</caption>
+   <thead><tr><th>Dimension</th><th>Main</th><th>Patient-first</th><th>Science-first</th></tr></thead>
+   <tbody>
+   <tr><td>Impact</td><td>25%</td><td>45%</td><td>10%</td></tr>
+   <tr><td>Reach</td><td>15%</td><td>25%</td><td>10%</td></tr>
+   <tr><td>Paradigm shift</td><td>30%</td><td>10%</td><td>40%</td></tr>
+   <tr><td>Further influence</td><td>20%</td><td>10%</td><td>30%</td></tr>
+   <tr><td>Evidence</td><td>10%</td><td>10%</td><td>10%</td></tr>
+   </tbody>
+  </table>
+  <h3>How can treatments and basic research share a ranking?</h3>
+  <p>The main and science-first lists evaluate impact against the aim of the work. For treatment and prevention, did people experience less illness or harm, or live longer? For discoveries and measurement methods, can researchers reliably explain, observe, predict or influence something previously beyond reach? Each entry uses one standard to avoid adding research capabilities to downstream clinical benefits.</p>
+  <p>In the patient-first list, the first dimension counts only observed patient benefits and changes in care decisions. Basic research with no direct patient evidence can score 0 here. For CRISPR and RNA interference, which have both laboratory and therapeutic uses, clinical reach is rated separately. Reach and evidence for purely basic discoveries still refer to their scientific use.</p>
+  <p>For example, <a href="#item-88" data-open="88">CRISPR</a> scores 5 in every dimension as a general editing tool. For current treatments its clinical reach is 2 and evidence is 4. The patient-first total is 45 + 10 + 10 + 10 + 8 = 83, placing it 24th. <a href="#compare-1" data-go="compare" data-standard="1">Try different weights</a>.</p>
+  <h3>How are the five dimensions rated?</h3>
+  <div class="rubric" id="rubric">
+   <div><h4>Impact · What did patients or researchers gain?</h4><p><em>0</em> No demonstrated effect　<em>1</em> Early signal　<em>2</em> Benefit in limited settings or improved judgment　<em>3</em> Better function or symptoms, or a specific research capability　<em>4</em> Fewer major events or reliable new measurement and testing　<em>5</em> Transformed outcomes in a major disease or a key capability widely available</p></div>
+   <div><h4>Reach · Where is it in use?</h4><p><em>0</em> One demonstration　<em>1</em> A few validations　<em>2</em> A few centers or regions　<em>3</em> Specialist use in several countries or regional implementation　<em>4</em> Routine use in multiple regions　<em>5</em> Large-scale use or shared infrastructure</p></div>
+   <div><h4>Paradigm shift · What is possible today?</h4><p><em>0</em> Little novelty　<em>1</em> Local improvement　<em>2</em> Extended use　<em>3</em> A new solution to an old problem　<em>4</em> A new category or an overturned assumption　<em>5</em> A transferable principle or a reproducible new capability</p></div>
+   <div><h4>Further influence · What else changed?</h4><p><em>0</em> Proposal　<em>1</em> Isolated result　<em>2</em> One decision in one disease　<em>3</em> Several decisions within one field　<em>4</em> Reuse across diseases or specialties　<em>5</em> Multiple independent applications across disciplines</p></div>
+   <div><h4>Evidence · How well has the core claim held up?</h4><p><em>0</em> Proposal　<em>1</em> A case or initial report　<em>2</em> Preliminary series or major conflicts　<em>3</em> One pivotal validation or important limitations remaining　<em>4</em> Strong trials or multiple sources　<em>5</em> Repeated confirmation across studies or methods</p></div>
+  </div>
+  <h3>How far apart are the four tiers?</h3>
+  <p><b>Tier S has 24 entries</b> at 92 points or above. <b>Tier A has 16</b> at 84 to 91, <b>tier B has 45</b> at 78 to 83, and <b>tier C has 15</b> below 78 that made the top 100, here at 76 and 77. The tier names guide reading. A one-point difference between neighbors need not reflect a measurable difference in value.</p>
+ </section>
+ <section id="m-honors">
+  <h2><i>03</i>What does recognition tell us?</h2>
+  <p>Prizes document external recognition of a contribution. They carry no points. Recent work, large collaborations and public health measures that are hard to credit to individuals may rarely appear in individual prizes. Missing records reflect the limits of this collection.</p>
+  <p><b>Direct recognition</b> covers the central discovery, technology or therapy. For example, the 2018 Nobel Prize in Physiology or Medicine honored <a href="#item-28" data-open="28">a principle for treating cancer by lifting immune inhibition</a>. Recipients may differ from the authors of the representative paper.</p>
+  <p><b>Foundational work</b> refers to an earlier discovery that directly enabled the application. Half of the 2008 medicine Nobel recognized the link between HPV and cervical cancer. <a href="#item-14" data-open="14">Vaccine development</a> has its own direct Lasker recognition.</p>
+  <p><b>Related work</b> covers other important applications or research paths that share a principle. An author’s name alone cannot establish the connection. Science makes editorial selections each year. Its top choice and runners-up are labeled separately.</p>
+  <p><b>Journal selections and product awards</b> appear separately. Nature Methods selects a research method each year. Prix Galien records identify the national or international award and the product. Results for similar products cannot be interchanged. This is a selection of records. Product awards imply no endorsement of a drug or device. Clinical evidence is the source for benefits and risks. <a href="#honors" data-go="honors" aria-label="Browse awards by year"><span class="nav-full">Browse awards by year</span><span class="nav-short">Awards</span></a>.</p>
+ </section>
+ <section id="m-ties">
+  <h2><i>04</i>Why read number 101?</h2>
+  <p>We break ties by paradigm shift, further influence, evidence, impact and reach, in that order. Remaining ties go to the earlier milestone year and then the lower PubMed ID of the representative paper. These last two steps make the order reproducible and say nothing about academic merit.</p>
+  <p>The top six all scored 100. At the cutoff, <a href="#pool-tie" data-goto="pool" data-scope="tie">13 entries scored 76</a> and only three fit. At number 100, <a href="#item-165" data-open="165">endovascular treatment of ruptured aneurysms</a> has exactly the same five ratings as <a href="#item-231" data-open="231">newborn metabolic screening</a> at 101. One year separates their milestones and decides their order. It is worth reading the tied group together.</p>
+ </section>
+ <section id="m-stable">
+  <h2><i>05</i>How sensitive is the list to small changes?</h2>
+  <p>Prioritizing patient benefits retains <b>47 entries</b> from the main list. Prioritizing scientific advances retains <b>93</b>. <a href="#pool-common" data-goto="pool" data-scope="common">40 entries</a> make all three lists. For example, <a href="#item-10" data-open="10">insecticide-treated bed nets</a> rise from 122nd to 31st when patients come first, while <a href="#item-100" data-open="100">protein structure prediction</a> ranks near the top when science comes first.</p>
+  <div class="checkList">
+   <a href="#pool-grid" data-goto="pool" data-scope="grid"><b>75</b><span><strong>Small changes to weights</strong>These entries stayed in the top 100 under all 46 combinations close to the main weights.</span></a>
+   <a href="#pool-robust" data-goto="pool" data-scope="robust"><b>42</b><span><strong>One rating changes</strong>These entries stayed in the main list when any single rating rose or fell one level and other entries stayed fixed.</span></a>
+   <a href="#pool-strict" data-goto="pool" data-scope="strict"><b>9</b><span><strong>Last place in every tie</strong>Even after lowering one rating at a time and losing every tie, these entries survived all 48 weight combinations.</span></a>
+  </div>
+  <p>The 46 combinations cover the five dimensions in order at 20–30, 10–20, 25–35, 15–25 and 5–15, in steps of 5 percentage points. Weights sum to 100 and paradigm shift plus further influence must weigh at least as much as impact plus reach. Adding the patient-first and science-first sets gives 48. Ratings remain within 0 to 5 and the evidence threshold still applies.</p>
+  <p>These counts measure sensitivity to chosen settings. They have no interpretation as statistical probabilities. The strictest test includes patient-first weights, putting pure basic science at a disadvantage. It also leaves out scenarios where several reviewers change ratings across many entries at once.</p>
+ </section>
+ <section id="m-blind">
+  <h2><i>06</i>Which advances might be undervalued?</h2>
+  <p>Long follow-up, large trials and easy access to English-language papers tend to favor higher scores. Primary care, health systems, interventions with little commercial support and implementation in low-resource regions may be undervalued. Inclusion does not mean that patients worldwide have benefited equally.</p>
+  <p>Timing matters too. None of the <a href="#pool-recent" data-goto="pool" data-scope="recent">24 candidates from 2024 to 2026</a> made the main list as independent entries. For example, <a href="#item-216" data-open="216">a gene editing treatment designed for one child</a> was a 2025 Science runner-up with case-level evidence. <a href="#item-4" data-open="4">Twice-yearly lenacapavir</a> is discussed with earlier HIV pre-exposure prevention. The empty last three years on the chart reflect these choices. Important advances still occurred.</p>
+  <div class="tightTable" id="sectors"></div>
+  <p>Each entry has one primary field even when it affects many. High-throughput sequencing, for example, appears under technology and also changed the diagnosis of inherited disorders and cancer. Classification follows the main use. The corresponding author’s country plays no role in assigning credit.</p>
+ </section>
+ <section id="m-source">
+  <h2><i>07</i>How can I check the list?</h2>
+  <p>Bracketed numbers in each entry link directly to the sources for the results. The bibliography identifies representative papers, supporting studies, institutional reports and records of recognition. <b>The milestone year, publication year and award year can all differ.</b> Percentages apply to the study population and follow-up period. A 20% relative risk reduction could mean a fall from 10% to 8%, a difference of 2 percentage points.</p>
+  <p>AI assisted with the search and organization of this material. Scoring involved editorial judgment. The search could not cover every country, language or study. There was no independent expert vote. Links reflect evidence available at publication or selection. Care standards and treatment access continue to change.</p>
+  <p><button type="button" class="txt" data-download="ris">Download the 100 representative papers as RIS</button>　<button type="button" class="txt" data-download="data">Download all candidates, awards and scores</button></p>
+  <p><a href="#main" data-go="main" aria-label="Back to the top 100">Back to the top 100</a>　·　<a href="/en/">Ziyan Huang’s homepage</a></p>
+ </section>
+ </div>
+</div></article>
+</div>
+<div class="guide-credit"><div class="wrap"><span>17 Dec 2026 · This AI-assisted guide to medical history cannot replace personal medical advice.</span><button type="button" data-top>Back to top ↑</button></div></div>
+<button type="button" class="toTop" id="rise" data-top hidden aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div role="status" id="toast" hidden></div>
+<dialog id="outPanel" aria-labelledby="outTitle">
+ <div class="popHead"><h2 id="outTitle">Export and print</h2><button type="button" data-dismiss aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg></button></div>
+ <p>This page includes the full text and bibliography. Your browser creates the files locally.</p>
+ <button type="button" data-download="ris"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span><b>100 representative papers</b><small>Top 100 · RIS for Zotero or EndNote</small></span></button>
+ <button type="button" data-download="data"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span><b>All 442 candidates and scores</b><small>JSON with ratings, references, awards and weights</small></span></button>
+ <button type="button" data-download="print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span><b>Print this view or save it as a PDF</b><small id="printNote"></small></span></button>
+</dialog>
+</div>
