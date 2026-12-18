@@ -1,0 +1,142 @@
+<h2 id="medicine-first">Medical AI has to follow the rules of medicine</h2>
+<p class="article-lead">Medicine has its own ways of understanding patients, generating and testing evidence, deciding what to do and observing the outcome. Once AI enters care or research, the same constraints apply. That is what I mean by the second half of medical AI. AI should follow the evidence in clinical practice and help us do research where the evidence runs out.</p>
+<p>Much of the past decade in medical AI has followed a familiar pattern of training and prediction. Imaging models locate lesions on CT scans. Signal models detect abnormalities and risks in ECGs and EEGs. Models trained on medical records predict diagnoses, prognoses or readmissions. Large language models answer questions using medical knowledge encoded in their weights. The inputs and tasks differ, but each approach compresses patterns, knowledge and experience into parameters and uses those parameters to predict.</p>
+<p>We have made considerable progress this way. Models, data and training will remain fundamental. One difficulty with relying on weights alone is that the basis for a judgment gets compressed into the parameters, too. A model can get the answer right and still struggle to say which study supports it, whom the researchers studied, which outcomes they observed, whether the evidence still holds or how well it applies to the patient in front of us.</p>
+<p>What a model says can influence tests and treatment and sometimes a person’s long-term health. To judge whether to trust its answer, we need to check what the model knows about the patient, which external evidence it used, how strong and relevant that evidence is and what happens after someone acts on the answer.</p>
+<p>I think of the first half as prediction from weights and the second as building a system around evidence. In the first half we asked whether a model could get from input to correct prediction. In the second, models still perceive, extract, retrieve and reason. The system also keeps the patient’s facts, published research, assessments of applicability and checks on outcomes available for review. We can follow a decision from the patient’s condition through the evidence to the action and its outcome.</p>
+<figure class="article-figure">
+  <div class="article-diagram">
+    <h3>What can a clinician inspect?</h3>
+    <div class="pair">
+      <div>
+        <strong>Prediction from weights</strong>
+        <ol>
+          <li>Train on images, text and signals.</li>
+          <li>Encode patterns in model weights.</li>
+          <li>Make a prediction and test it on a benchmark or retrospective cases.</li>
+        </ol>
+        <p>Reconstructing the source of a judgment or updating it when evidence changes can be difficult.</p>
+      </div>
+      <div>
+        <strong>A system built around evidence</strong>
+        <ol>
+          <li>Reconstruct the patient’s history and findings.</li>
+          <li>Retrieve studies and check their strength, conflicts and timeliness.</li>
+          <li>Assess relevance, benefits, risks and preferences.</li>
+          <li>Choose an action and observe benefits, harms and costs.</li>
+          <li>Investigate gaps and revise the evidence.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <figcaption>Figure 1. Models still do the work of extraction, retrieval and reasoning. The second approach makes it possible to check the facts, evidence and outcomes behind a decision. <a href="/assets/medical-ai-second-half-figure-1.png" target="_blank" rel="noopener" hreflang="zh-CN">Original figure in Chinese</a></figcaption>
+</figure>
+<p>This distinction comes from how medicine works. Let’s start where a doctor starts. What is going on with this patient?</p>
+<h2 id="patient-state">Care begins with understanding the patient’s condition</h2>
+<p>In the long run, medicine aims to extend healthy life and relieve as much suffering and loss of function as possible. At a particular visit we need to understand the patient’s condition before we act, then choose a test, treatment or management plan that we hope will leave the patient better off.</p>
+<p>We cannot read a person’s true state of health directly. Both doctors and AI see partial views, taken at different times and at different scales.</p>
+<p>One dimension is time. An outpatient appointment gives us a snapshot. A medical history gives us a trajectory. Zoom out further and we can follow a person from health through early changes, illness and treatment to recovery or long-term management. What a hospital calls a history corresponds to long-term memory and personalization in an AI system and to a continually updated health record for the individual. The same lab value or imaging finding can take on an entirely different meaning once we put it on that timeline.</p>
+<p>Another dimension is the range of information we collect. In addition to age, sex, lifestyle and symptoms the patient describes, we observe physical signs, appearance, physiological signals, CT scans and X-rays, pathology, blood and other body fluid measurements and, increasingly, molecular profiles. Each tells us something different about the same person.</p>
+<p>A great deal of early medical AI extracted information from these partial views. Models detected lesions on CT scans and abnormalities in retinal images, recognized patterns in EEGs and ECGs, and predicted risks from pathology slides or laboratory values. They turned raw signals into findings that clinicians could use.</p>
+<p>Deciding what to do about a finding takes another judgment.</p>
+<h2 id="evidence-to-action">How evidence informs action</h2>
+<p>After finding an abnormality, we need to work out which tests and treatments suit a person in this condition, what benefits and risks to expect, when to watch and when to stop.</p>
+<p>That takes evidence from clinical studies, systematic reviews, guidelines and expert consensus. Sometimes those sources disagree or leave the question open.</p>
+<p>A clinician first establishes the patient’s history, current condition and what information is still missing. Then come the benefits, harms and costs observed in similar people who received an intervention. The clinician needs to assess how well the research applies to this patient, compare possible actions and follow up on the outcome.</p>
+<p>Evidence-based medicine brings together clinical expertise, the best available research and the circumstances of the individual patient.{{ref-4}} Guidelines can fall behind or disagree. A study may have excluded people with several coexisting conditions. The same relative benefit translates into different absolute benefits at different baseline risks. Once we find a paper, we still have to check its population, effect size, sources of bias and uncertainty, conflicting findings and relevance to the person we are treating.{{ref-5}}</p>
+<p>Here the limits of relying on weights become apparent. Med-PaLM showed how much clinical knowledge a large language model could encode. The authors also pointed out the need to connect real-world applications to authoritative sources and account for changes in medical consensus.{{ref-1}} Search or retrieval-augmented generation (RAG) can supply recent material and citations. Before acting on them, we need to assess study quality, how far the claims extend, what evidence cuts the other way and whether the findings apply to the individual.</p>
+<p>OpenEvidence, Ant Afu, Bai Xiaoyi and Qinglizi take a similar approach to medical questions. They search guidelines, papers and other medical sources and try to give users references they can check for themselves.{{ref-15}}{{ref-16}}{{ref-17}}{{ref-18}} OpenEvidence and Qinglizi primarily serve clinicians. Ant Afu and Bai Xiaoyi focus more on the public and family health.</p>
+<p>Even with a citation in hand, we have to ask whether the source supports that particular sentence. Is the study reliable? Do other findings conflict with it? How closely do the participants resemble this patient? Did acting on the information actually improve the outcome? Evidence-based care has to address all of these questions.</p>
+<p>The idea behind a medical world model is to represent the patient’s current condition and predict how it might change after different actions, so we can compare them. A difficulty here is that predicting the natural history of disease doesn’t tell us what would have happened under a different treatment. Delphi-2M can learn disease histories from longitudinal records, but it mainly models sequences of diagnoses and does not represent treatment as an intervention. It cannot yet tell us how giving a drug would compare with withholding it.{{ref-9}}</p>
+<p>For now, world models can organize information about a patient, identify gaps, suggest hypotheses and compare possible paths. Actions affecting patients still have to follow the best available evidence. A system needs to find the key facts about this patient, retrieve relevant medical studies, judge how well the two fit and use that judgment to select an action.</p>
+<p>At this point, the loop of clinical care seems complete.</p>
+<p>Is it?</p>
+<p>Only if the evidence we rely on is sound and actually covers the person in front of us.</p>
+<h2 id="evidence-generation">Where medical evidence comes from</h2>
+<p>The starting point can be a biological or chemical mechanism, something unusual in the clinic or a chance observation that someone follows up, as happened with penicillin. Artemisinin came from a systematic study of traditional medical texts and candidate remedies. Experiments, cohort studies and successive phases of clinical trials then address questions about safety, dose, early signs of efficacy and clinical benefit. The paths vary. When a medical claim is ready for widespread clinical use, we still need to test it against actual outcomes in comparable groups of people.</p>
+<p>That is why, in a clinical trial, we define intervention and control groups, take care over randomization, specify endpoints and follow-up in advance and plan the appropriate statistical analyses. Chance plays a large part in any one patient’s course. A credible comparison, reliable measurements and an adequate sample help us estimate the size of an effect, its uncertainty and possible reasons for the difference we see.</p>
+<p>Statistics are indispensable for estimating effects and uncertainty. The quality of evidence also depends on enrollment, measurement, the choice of comparator and where we start the clock. Neither a large sample nor <code>P &lt; 0.05</code> can repair flaws in that design. A statistically significant effect may still be too small to matter clinically.{{ref-6}}</p>
+<p>When assessing a study, I first ask whether the question is clear, the comparison makes sense, the measurements and analysis are reliable and the result can be reproduced in another dataset or population. Guidelines and systematic reviews synthesize these studies into the best medical knowledge we have at the time. That knowledge can change.</p>
+<p>Clinical research usually gives us an estimate for a study population first. A doctor then has to judge what it means for an individual. People differ in baseline risk, age, coexisting conditions, genetics, living environment and preferences. A drug that helps most people may do nothing for some and harm others.</p>
+<p>Individualized neoantigen mRNA therapy makes this distinction easy to see. Moderna and Merck’s V940 (intismeran autogene) uses sequencing information from the individual’s tumor and blood samples. An algorithm selects candidate neoantigens, and the resulting mRNA therapy varies from person to person.</p>
+<p>To assess the strategy, we still rely on randomized comparisons among eligible participants to estimate recurrence, distant metastasis, survival and safety. The randomized phase IIb study had been published in a peer-reviewed journal when I wrote this. The phase III results announced on August 19, 2026 were company-reported top-line findings. The companies said the prespecified interim analysis met the recurrence-free and distant metastasis-free survival endpoints. Full effect sizes, absolute benefits, subgroup analyses, overall survival and regulatory conclusions were still pending. The therapy remained investigational.{{ref-7}}{{ref-8}}</p>
+<figure class="article-figure">
+  <div class="article-diagram">
+    <h3>Personalized treatment and population evidence</h3>
+    <div class="pair">
+      <div>
+        <strong>What does one person receive?</strong>
+        <ol>
+          <li>Tumor and normal samples from the individual</li>
+          <li>Sequencing and selection of candidate neoantigens</li>
+          <li>An individualized mRNA therapy, V940 (mRNA-4157)</li>
+        </ol>
+      </div>
+      <div>
+        <strong>How well does the strategy work?</strong>
+        <ol>
+          <li>Enroll people under the same eligibility criteria.</li>
+          <li>Randomly assign V940 plus pembrolizumab or pembrolizumab alone.</li>
+          <li>Compare recurrence, distant metastasis, survival and safety over the same follow-up period.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <figcaption>Figure 2. Manufacturing determines what each participant receives. A randomized comparison estimates benefits and harms for the study population over the period observed. <a href="/assets/medical-ai-second-half-figure-2.png" target="_blank" rel="noopener" hreflang="zh-CN">Original figure in Chinese</a></figcaption>
+</figure>
+<p>Individual data determine the content of V940. Population studies evaluate whether the strategy works. When we apply a population average to an individual, there are still gaps. There will always be people and questions that medical evidence has yet to cover.</p>
+<h2 id="ai-evidence-generation">How AI can help generate new evidence</h2>
+<p>Many patients fall into the long tail of existing research. The possible combinations of individual characteristics far exceed what any one study can include. Rare diseases, complex comorbidities, minority populations and unusual settings have long lacked evidence. Even for a treatment that works overall, we may have yet to identify groups who respond, groups who do not and groups at particular risk.</p>
+<p>Matching a patient to a guideline is one way to apply existing evidence. Medicine also advances by correcting old evidence, discovering mechanisms and testing new interventions. AI can help us ask questions and reduce the cost of generating new evidence.</p>
+<p>AI can look for unusual patterns and gaps in clinical records, images, molecular data and the literature. It can propose competing hypotheses that an experiment could distinguish. It can help construct cohorts, match participants, extract endpoints, emulate target trials and contribute to the design of molecules, proteins and experiments. Experimental and clinical research then put those proposals to the test.</p>
+<p>We have seen early examples. The Virtual Lab multi-agent system designed 92 nanobodies against SARS-CoV-2 that researchers then screened in the lab. Rentosertib, a TNIK inhibitor discovered with the help of generative AI, reached a randomized phase IIa trial with 71 participants. That small study had safety as its primary endpoint and came early in the evidence process.{{ref-10}}{{ref-11}} Scientific conclusions still depend on confirmation in experiments and clinical studies.</p>
+<p>The scale of a medical database tells us little about the quality of the evidence it will yield. Observational records can describe what happened. To estimate the effect of an intervention, we have to define the population, intervention, comparator, time zero, follow-up and outcomes, and address confounding and selection bias.{{ref-12}}</p>
+<p>One particular loop worries me. An AI recommendation changes which tests and treatments people receive. We then treat the new records as ground truth and train the system on them. In effect, the model starts citing the consequences of its own recommendations as evidence that it was right.</p>
+<p>Clinical feedback primarily gives us leads for research. Turning a lead into evidence takes a prespecified study design, comparisons and statistical inference, external or independent validation, and a process for approving changes and managing versions. Only then might the evidence support an update to medical knowledge or a change in what the system is allowed to do.</p>
+<figure class="article-figure">
+  <div class="article-diagram">
+    <h3>How observations can become evidence</h3>
+    <ol class="steps">
+      <li><strong>Patient evidence</strong><span>A longitudinal record of history, medication, treatment, behavior, images, physiology, tests and outcomes.</span></li>
+      <li><strong>Research evidence</strong><span>Guidelines, trials and papers linking a claim to its source, population, intervention and outcome.</span></li>
+      <li><strong>Decision</strong><span>Assess bias, uncertainty, conflicting results, benefits, harms and preferences. Does the evidence apply?</span></li>
+      <li><strong>Action and outcome</strong><span>Record decisions to act, defer, seek review or escalate. Observe benefits, harms, costs and fairness.</span></li>
+      <li><strong>Research safeguards</strong><span>Investigate signals using a prespecified design, comparisons, statistical inference and independent checks. Review and document any change before it enters care.</span></li>
+    </ol>
+  </div>
+  <figcaption>Figure 3. A clinical log can reveal a question. Study design, comparison, independent validation and oversight determine whether the answer warrants updating the system. <a href="/assets/medical-ai-second-half-figure-3.png" target="_blank" rel="noopener" hreflang="zh-CN">Original figure in Chinese</a></figcaption>
+</figure>
+<p>AI can help identify unexplained observations, propose falsifiable hypotheses and turn them into studies we can carry out and check in the real world. The resulting evidence still needs synthesis, appraisal and oversight before it can inform future care.</p>
+<h2 id="personal-health-record">Personal health records and the evidence cycle</h2>
+<p>For each of us, a continuous record of health over time matters.</p>
+<p>Today, health data often sit in different hospitals, on different devices and in the records of brief visits. A clinician sees fragments. Researchers struggle to see changes that began years before a disease appeared. With AI, each person might maintain a health record they control, connecting medical history, imaging, physiological signals, tests, medication, lifestyle and actual outcomes. That long memory could help the next clinician understand the person more fully. It might also allow us to study transitions into disease that we could never observe before.</p>
+<p>AI running on personal devices can organize, retrieve and do some initial analysis of sensitive data locally. Privacy and security also depend on explicit authorization, encryption, access controls, audit trails and a way to withdraw permission.</p>
+<p>In the future, people and institutions could collaborate on research while keeping data distributed. Common standards, informed consent and oversight that can be audited would let individuals, hospitals and research centers work within agreed boundaries. Researchers pose a precise question. The system looks for eligible groups and gaps in the evidence. The original data remain under the control of the person or institution that holds them.</p>
+<p>A person’s record over time may suggest a question we cannot yet explain. Governed collaboration makes it possible to investigate. Evidence from the study then informs the care of the next patient. That gives long-term health records a role in updating medical knowledge.</p>
+<p>Our evaluations have to cover this process, too. MedQA, MedXpertQA, HealthBench and imaging and signal benchmarks test what components can do on controlled tasks.{{ref-2}} Their scores tell us little by themselves about how people and AI will work together in practice. In a randomized trial using clinical cases, an advantage the model showed on its own did not translate into a comparable improvement for physicians using it.{{ref-3}} Clinical evaluation also needs to ask whether we can trace the evidence, how well it applies to the individual and what the system is authorized to do. We need external validation, prospective assessment and measures of safety, patient outcomes, cost and equity in real workflows.{{ref-13}}{{ref-14}}</p>
+<p>Weights will continue to carry the model’s capabilities. The facts about a patient, medical research and judgments about applicability need an explicit place in decisions. Models can also help people ask questions that lead to new evidence in experiments, clinical trials and real-world studies.</p>
+<p>We will keep training models. In the second half, I am more interested in how the results of training enter care and how new medical evidence makes its way back into the next consultation.</p>
+<p>That is how I see the second half of medical AI. Evidence takes center stage.</p>
+<p>A note on terminology. I borrowed “the second half” from Shunyu Yao’s <a href="https://ysymyth.github.io/The-Second-Half/"><em>The Second Half</em></a>. He writes about how to define valuable problems for AI and evaluate them. I am concerned with how medical AI follows and generates evidence. We share a metaphor, but the arguments are independent.</p>
+<h2 id="references">References and limits of the evidence</h2>
+<ol class="article-references">
+<li id="ref-1">Singhal K, et al. <em>Large language models encode clinical knowledge</em>. Nature, 2023. <a href="https://doi.org/10.1038/s41586-023-06291-2">DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10396962/">PMC Full text</a></li>
+<li id="ref-2"><em>HealthBench: Evaluating Large Language Models Towards Improved Human Health</em>. OpenAI, 2025. <a href="https://openai.com/index/healthbench/">Project page</a> · <a href="https://arxiv.org/abs/2505.08775">arXiv</a></li>
+<li id="ref-3">Goh E, et al. <em>Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial</em>. JAMA Network Open, 2024. <a href="https://doi.org/10.1001/jamanetworkopen.2024.40969">DOI</a></li>
+<li id="ref-4">Sackett DL, et al. <em>Evidence based medicine: what it is and what it isn&#39;t</em>. BMJ, 1996. <a href="https://doi.org/10.1136/bmj.312.7023.71">DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2349778/">PMC Full text</a></li>
+<li id="ref-5">Guyatt GH, et al. <em>GRADE: an emerging consensus on rating quality of evidence and strength of recommendations</em>. BMJ, 2008. <a href="https://doi.org/10.1136/bmj.39489.470347.ad">DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2335261/">PMC Full text</a></li>
+<li id="ref-6">Wasserstein RL, Lazar NA. <em>The ASA Statement on p-Values: Context, Process, and Purpose</em>. The American Statistician, 2016. <a href="https://doi.org/10.1080/00031305.2016.1154108">DOI</a> · <a href="https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf">ASA Statement PDF</a></li>
+<li id="ref-7">Weber JS, et al. <em>Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942): a randomised, phase 2b study</em>. The Lancet, 2024. <a href="https://doi.org/10.1016/S0140-6736(23)02268-7">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38246194/">PubMed</a></li>
+<li id="ref-8">INTerpath-001 / V940-001 phase III trial · <a href="https://clinicaltrials.gov/study/NCT05933577">ClinicalTrials.gov NCT05933577</a> · <a href="https://www.merck.com/news/merck-and-moderna-announce-phase-3-interpath-001-trial-of-intismeran-autogene-plus-keytruda-met-endpoints-of-recurrence-free-survival-rfs-and-distant-metastasis-free-survival-dmfs-in-patient/">Merck/Moderna 2026-08-19 top-line announcement</a> · <a href="https://www.businesswire.com/news/home/20260819675697/en/Merck-and-Moderna-Announce-Phase-3-INTerpath-001-Trial-of-Intismeran-Autogene-Plus-KEYTRUDA-Met-Endpoints-of-Recurrence-Free-Survival-RFS-and-Distant-Metastasis-Free-Survival-DMFS-in-Patients-With-Completely-Resected-Stage-IIB-IV-Melanoma">Business Wire release</a>. The companies reported that the prespecified interim analysis met the RFS and DMFS endpoints. The release did not provide full hazard ratios, absolute benefits or subgroup estimates. At the time of writing, the announcement alone did not establish regulatory approval or routine clinical use.</li>
+<li id="ref-9">Shmatko A, et al. <em>Learning the natural history of human disease with generative transformers</em>. Nature, 2025. <a href="https://doi.org/10.1038/s41586-025-09529-3">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40963019/">PubMed</a></li>
+<li id="ref-10">Swanson K, et al. <em>The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies</em>. Nature, 2025. <a href="https://doi.org/10.1038/s41586-025-09442-9">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40730228/">PubMed</a></li>
+<li id="ref-11">Xu Z, et al. <em>A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial</em>. Nature Medicine, 2025. <a href="https://doi.org/10.1038/s41591-025-03743-2">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40461817/">PubMed</a></li>
+<li id="ref-12">Hernán MA, Robins JM. <em>Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available</em>. American Journal of Epidemiology, 2016. <a href="https://doi.org/10.1093/aje/kwv254">DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4832051/">PMC Full text</a></li>
+<li id="ref-13">Vasey B, et al. <em>Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI</em>. Nature Medicine, 2022. <a href="https://doi.org/10.1038/s41591-022-01772-9">DOI</a></li>
+<li id="ref-14">Han R, et al. <em>Randomised controlled trials evaluating artificial intelligence in clinical practice: a scoping review</em>. The Lancet Digital Health, 2024. <a href="https://doi.org/10.1016/S2589-7500(24)00047-5">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38670745/">PubMed</a></li>
+<li id="ref-15">OpenEvidence · <a href="https://www.openevidence.com/about">Product and content partners</a> · <a href="https://www.openevidence.com/blog/introducing-evidencegrade-grading-the-strength-of-medical-evidence-in-real-time">EvidenceGrade methods and limitations</a></li>
+<li id="ref-16">Ant Afu · <a href="https://chat.antafu.com/">Product page</a> · <a href="https://www.antgroup.com/news-media/press-releases/1755504000000">Ant Group on evidence and source quality</a></li>
+<li id="ref-17">Bai Xiaoyi · <a href="https://www.baichuan-ai.com/">Baichuan AI</a> · <a href="https://ying.baichuan-ai.com/">Product page</a></li>
+<li id="ref-18">Qinglizi · <a href="https://www.ali-doctor.com/">Product page</a> · <a href="https://www.news.cn/tech/20260720/e5a51a833d624cac9d19147b7e4a5939/c.html">Xinhua report</a></li>
+</ol>
+<p>I use “first half” and “second half” as a way to organize an argument. There is no standard academic classification along these lines. I distinguish peer-reviewed evidence from trial registrations and company announcements. Benchmark scores, retrospective cases, agreement with human readers, natural history predictions and company-reported top-line results each have limits. None on its own establishes patient benefit, a causal effect of an intervention or approval for clinical use.</p>

@@ -1,0 +1,163 @@
+[
+  {
+    "year": 2026,
+    "venue": "Preprint",
+    "role": "Corresponding author",
+    "en": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+    "authors": "Jiashi Lin, Jianghan Shen, Chenyu Wang, Jie Huang, Yiling Zhou, Junzhi Ning, Lu Lu, Mouxiao Bian, Yun Zhong, Shaocong Wei, Min Cen, Jiawei Chen, Ye Du, Sida Song, Huihui Xu, Tianbin Li, Diping Song, Jin Ye, Weiqian Zhao, Wei Li, Cheng Tang, Qiujuan Yan, Jinru Ding, Kangkun Mao, Zheng Yuan, Rongzhao Zhang, Fang Yan, Minghui Zhang, Ming Hu, Junjun He, Na Zou, Jie Xu, Yirong Chen, Ziyan Huang",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.02356",
+      "Code": "https://github.com/uni-medical/Sage-Med-Harness",
+      "Website": "https://uni-medical.github.io/sage-med-harness-homepage/"
+    },
+    "zh": "Sage-Med-Harness：用协同演化的组件生态扩展医学智能体的能力",
+    "featured": {
+      "name": "Sage-Med-Harness",
+      "en": "We put together a library of 10,857 medical components. Each agent gets the tools and rules its task calls for.",
+      "zh": "我们整理了 10,857 个医学组件，按任务选配工具和运行规则，组建医学智能体。"
+    }
+  },
+  {
+    "year": 2026,
+    "venue": "IEEE JBHI",
+    "role": "First author",
+    "en": "MedSegAgent: A Universal and Scalable Multi-Agent System for Instructive Medical Image Segmentation",
+    "authors": "Ziyan Huang, Haoyu Wang, Jin Ye, Yuanfeng Ji, Xiaowei Hu, Lihao Liu, Zhikai Yang, Wei Li, Ming Hu, Yanzhou Su, Tianbin Li, Yun Gu, Shaoting Zhang, Yu Qiao, Lixu Gu, Junjun He",
+    "links": {
+      "Paper": "https://pubmed.ncbi.nlm.nih.gov/41880261/",
+      "Code": "https://github.com/uni-medical/MedSegAgent",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/2023335442427159721"
+    },
+    "zh": "MedSegAgent：面向指令式医学图像分割的通用可扩展多智能体系统",
+    "featured": {
+      "name": "MedSegAgent",
+      "en": "A multi-agent system that translates natural-language requests into model and label selection for medical image segmentation.",
+      "zh": "多智能体协作理解自然语言指令，为医学图像分割任务选择模型和目标结构。"
+    }
+  },
+  {
+    "year": 2026,
+    "venue": "Preprint",
+    "role": "",
+    "en": "Project Imaging-X: A Survey of 1000+ Open-Access Medical Imaging Datasets for Foundation Model Development",
+    "authors": "Zhongying Deng, Cheng Tang, Ziyan Huang, Jiashi Lin, Ying Chen, Junzhi Ning, Chenglong Ma, Jiyao Liu, Wei Li, Yinghao Zhu, et al.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2603.27460",
+      "Code": "https://github.com/uni-medical/Project-Imaging-X",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/2023440446744011926"
+    },
+    "zh": "Project Imaging-X：面向基础模型开发的 1000 多个开放医学影像数据集综述"
+  },
+  {
+    "year": 2026,
+    "venue": "AAAI",
+    "role": "",
+    "en": "GMAI-VL & GMAI-VL-5.5M: A Large Vision-Language Model and a Comprehensive Multimodal Dataset Towards General Medical AI",
+    "authors": "Tianbin Li, Yanzhou Su, Wei Li, Bin Fu, Zhe Chen, Ziyan Huang, Guoan Wang, Chenglong Ma, Ying Chen, Ming Hu, Yanjun Li, Pengcheng Chen, Xiaowei Hu, Zhongying Deng, Yuanfeng Ji, Jin Ye, Yu Qiao, Junjun He",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2411.14522",
+      "Code": "https://github.com/uni-medical/GMAI-VL",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/2027098128516401059"
+    },
+    "zh": "GMAI-VL 与 GMAI-VL-5.5M：面向通用医学 AI 的大型视觉语言模型与多模态数据集"
+  },
+  {
+    "year": 2025,
+    "venue": "Scientific Reports",
+    "role": "First author",
+    "en": "Revisiting Model Scaling with a U-Net Benchmark for 3D Medical Image Segmentation",
+    "authors": "Ziyan Huang, Jin Ye, Haoyu Wang, Zhongying Deng, Zhikai Yang, Yanzhou Su, Jie Liu, Tianbin Li, Yun Gu, Shaoting Zhang, Yu Qiao, Lixu Gu, Junjun He",
+    "links": {
+      "Paper": "https://www.nature.com/articles/s41598-025-15617-1",
+      "Code": "https://github.com/uni-medical/UNet-Benchmark"
+    },
+    "zh": "重新审视三维医学图像分割的模型扩展规律：基于 U-Net 的基准研究"
+  },
+  {
+    "year": 2025,
+    "venue": "Medical Image Analysis",
+    "role": "First author",
+    "en": "A-Eval: A Benchmark for Cross-Dataset and Cross-Modality Evaluation of Abdominal Multi-Organ Segmentation",
+    "authors": "Ziyan Huang, Zhongying Deng, Jin Ye, Haoyu Wang, Yanzhou Su, Tianbin Li, Hui Sun, Junlong Cheng, Jianpin Chen, Junjun He, Yun Gu, Shaoting Zhang, Lixu Gu, Yu Qiao",
+    "links": {
+      "Paper": "https://www.sciencedirect.com/science/article/pii/S1361841525000477",
+      "Code": "https://github.com/uni-medical/A-Eval",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/666176776"
+    },
+    "zh": "A-Eval：腹部多器官分割的跨数据集、跨模态评测基准",
+    "featured": {
+      "name": "A-Eval",
+      "en": "A benchmark for testing abdominal multi-organ segmentation across datasets and imaging modalities.",
+      "zh": "在不同数据集和成像模态上，评估腹部多器官分割模型的泛化能力。"
+    }
+  },
+  {
+    "year": 2025,
+    "venue": "IEEE TNNLS",
+    "role": "",
+    "en": "SAM-Med3D: Towards General-Purpose Segmentation Models for Volumetric Medical Images",
+    "authors": "Haoyu Wang, Sizheng Guo, Jin Ye, Zhongying Deng, Junlong Cheng, Tianbin Li, Jianpin Chen, Yanzhou Su, Ziyan Huang, Yiqing Shen, Bin Fu, Shaoting Zhang, Junjun He, Yu Qiao",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2310.15161",
+      "Code": "https://github.com/uni-medical/SAM-Med3D",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/664040269"
+    },
+    "zh": "SAM-Med3D：面向三维医学影像的通用分割模型"
+  },
+  {
+    "year": 2024,
+    "venue": "NeurIPS",
+    "role": "",
+    "en": "GMAI-MMBench: A Comprehensive Multimodal Evaluation Benchmark Towards General Medical AI",
+    "authors": "Pengcheng Chen, Jin Ye, Guoan Wang, Yanjun Li, Zhongying Deng, Wei Li, Tianbin Li, Haodong Duan, Ziyan Huang, Yanzhou Su, Benyou Wang, Shaoting Zhang, Bin Fu, Jianfei Cai, Bohan Zhuang, Eric J. Seibel, Junjun He, Yu Qiao",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2408.03361",
+      "Code": "https://github.com/uni-medical/GMAI-MMBench",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/3483194341"
+    },
+    "zh": "GMAI-MMBench：面向通用医学 AI 的多模态综合评测基准"
+  },
+  {
+    "year": 2023,
+    "venue": "Preprint",
+    "role": "First author",
+    "en": "STU-Net: Scalable and Transferable Medical Image Segmentation Models Empowered by Large-Scale Supervised Pre-Training",
+    "authors": "Ziyan Huang, Haoyu Wang, Zhongying Deng, Jin Ye, Yanzhou Su, Hui Sun, Junjun He, Yun Gu, Lixu Gu, Shaoting Zhang, Yu Qiao",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2304.06716",
+      "Code": "https://github.com/uni-medical/STU-Net",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/664624663"
+    },
+    "zh": "STU-Net：基于大规模有监督预训练的可扩展、可迁移医学图像分割模型",
+    "featured": {
+      "name": "STU-Net",
+      "en": "Large-scale supervised pre-training for scalable and transferable 3D medical image segmentation.",
+      "zh": "通过大规模有监督预训练，构建可扩展、可迁移的三维医学图像分割模型。"
+    }
+  },
+  {
+    "year": 2023,
+    "venue": "Preprint",
+    "role": "",
+    "en": "SAM-Med2D: Segment Anything in 2D Medical Imaging",
+    "authors": "Junlong Cheng, Jin Ye, Zhongying Deng, Jianpin Chen, Tianbin Li, Haoyu Wang, Yanzhou Su, Ziyan Huang, Jilong Chen, Lei Jiang, Hui Sun, Junjun He, Shaoting Zhang, Min Zhu, Yu Qiao",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2308.16184",
+      "Code": "https://github.com/OpenGVLab/SAM-Med2D",
+      "Zhihu": "https://zhuanlan.zhihu.com/p/663629820"
+    },
+    "zh": "SAM-Med2D：让 Segment Anything 适用于二维医学图像"
+  },
+  {
+    "year": 2022,
+    "venue": "MIDL",
+    "role": "First author",
+    "en": "AdwU-Net: Adaptive Depth and Width U-Net for Medical Image Segmentation by Differentiable Neural Architecture Search",
+    "authors": "Ziyan Huang, Zehua Wang, Zhikai Yang, Lixu Gu",
+    "links": {
+      "Paper": "https://openreview.net/forum?id=kF-d1SKWJpS",
+      "Code": "https://github.com/Ziyan-Huang/AdwU-Net"
+    },
+    "zh": "AdwU-Net：通过可微神经架构搜索自适应调整 U-Net 的深度与宽度，用于三维医学图像分割"
+  }
+]

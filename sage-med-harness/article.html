@@ -1,0 +1,232 @@
+<main id="main" class="sage-article site-shell">
+    <header id="top">
+      <div class="sage-utility">
+        <a class="back" href="/{{lang}}/blog"><span aria-hidden="true">←</span> {{back}}</a>
+        <button type="button" id="theme-toggle" class="needs-js" aria-label="{{theme}}">
+          <span id="theme-icon" aria-hidden="true">◐</span> <span id="theme-label">{{themeDark}}</span>
+        </button>
+      </div>
+      <h1>{{title}}</h1>
+      <p class="byline">{{hero.byline}}</p>
+      <div class="sage-opening">
+        <div>
+          <p>{{hero.p1}}</p>
+          <p>{{hero.p2}}</p>
+          <p>{{hero.p3}}</p>
+          <p>{{hero.p4}}</p>
+        </div>
+        <img width="1344" height="756" src="/sage-med-harness/assets/art/hero-editorial.jpg" alt="">
+      </div>
+      <div class="item-links">
+        <a href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noreferrer">{{hero.ctaPaper}}</a>
+        <a href="https://github.com/uni-medical/Sage-Med-Harness" target="_blank" rel="noreferrer">{{hero.ctaGithub}}</a>
+        <a href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer">{{hero.ctaPrimary}}</a>
+      </div>
+      <nav class="sage-nav" aria-label="{{toc}}">
+        <a href="#overview">{{nav.overview}}</a>
+        <a href="#ecosystem">{{nav.ecosystem}}</a>
+        <a href="#composer">{{nav.composer}}</a>
+        <a href="#cases">{{nav.cases}}</a>
+        <a href="#workbench">{{nav.workbench}}</a>
+        <a href="#paper">{{nav.paper}}</a>
+      </nav>
+      <noscript><p>{{noJS}}</p></noscript>
+    </header>
+    <section class="section" id="overview">
+      <h2 class="section-title">{{overview.title}}</h2>
+      <p class="section-lead">{{overview.lead}}</p>
+      <div class="formula-card">
+        <div class="formula-row" id="formula-row" role="tablist" aria-label="{{overview.formula}}"></div>
+        <noscript><p>{{overview.formula}}</p></noscript>
+        <div class="formula-detail" id="formula-detail" role="tabpanel">{{overview.components}}</div>
+      </div>
+    </section>
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{{ecosystem.title}}</h2>
+          <p class="section-lead">{{ecosystem.lead}}</p>
+        </div>
+        <p class="audit-intro">{{ecosystem.finding}}</p>
+        <details id="sources">
+          <summary>{{ecosystem.breakdown}}</summary>
+        <div class="panel-grid-2">
+          <div class="card">
+            <h3 class="card-title">{{ecosystem.compTitle}}</h3>
+            <p class="card-sub">{{ecosystem.compSub}}</p>
+            <div class="split-bar" aria-hidden="true">
+              <div class="resources-share split-seg"></div>
+              <div class="plugins-share split-seg"></div>
+            </div>
+            <div class="share-labels">
+              <span><strong class="resources-number">10,425</strong> · <span>{{ecosystem.openSourceLabel}}</span></span>
+              <span><strong class="plugins-number">432</strong> · <span>{{ecosystem.paperPluginLabel}}</span></span>
+            </div>
+            <div class="format-label">{{ecosystem.formatTitle}}</div>
+            <div class="stat-bars" id="format-bars"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">{{ecosystem.controlTitle}}</h3>
+            <p class="card-sub">{{ecosystem.controlSub}}</p>
+            <div class="stat-bars" id="control-bars"></div>
+            <div class="pipeline-footer">
+              <span class="pipeline-note">{{ecosystem.pipeline}}</span>
+              <a href="https://uni-medical.github.io/sage-med-harness-homepage/marketplace" target="_blank" rel="noreferrer" class="pipeline-link">
+                <span>{{ctaLive}}</span> ↗
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="card domains-card">
+          <h3 class="card-title">{{ecosystem.domainsTitle}}</h3>
+          <p class="card-sub">{{ecosystem.domainsHint}}</p>
+          <div class="domain-chips" id="domain-chips"></div>
+          <div class="domain-caps-box" id="domain-caps-box"></div>
+        </div>
+        </details>
+        <details id="audit">
+          <summary>{{ecosystem.audit}}</summary>
+        <div class="panel-grid-2 audit-block">
+          <div class="card">
+            <h3 class="card-title">{{ecosystem.auditTitle}}</h3>
+            <p class="card-sub">{{ecosystem.auditLead}}</p>
+            <div class="audit-callout">
+              <h4>{{ecosystem.auditCalloutTitle}}</h4>
+              <p>{{ecosystem.auditCalloutBody}}</p>
+            </div>
+            <div class="verdict-label">{{ecosystem.auditVerdictTitle}}</div>
+            <div class="filter-pills" id="audit-filter-pills"></div>
+            <div class="verdict-stack" id="verdict-stack"></div>
+            <div class="verdict-legend" id="verdict-legend"></div>
+            <div class="audit-mini-stats" id="audit-mini-stats"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">{{ecosystem.cardInspectorTitle}}</h3>
+            <p class="card-sub">{{ecosystem.cardInspectorSub}}</p>
+            <div class="card-selector" id="audit-card-selector"></div>
+            <div class="audit-card-sheet" id="audit-card-sheet"></div>
+          </div>
+        </div>
+        </details>
+        <details id="graph">
+          <summary>{{ecosystem.graph}}</summary>
+        <div class="card graph-card">
+          <div class="graph-heading">
+            <div class="graph-description">
+              <h3 class="card-title">{{ecosystem.graphTitle}}</h3>
+              <p class="flush-bottom card-sub">{{ecosystem.graphLead}}</p>
+            </div>
+            <a class="atlas-link btn btn-secondary" href="https://uni-medical.github.io/sage-med-harness-homepage/graph" target="_blank" rel="noreferrer">
+              <span>{{ecosystem.atlas}}</span> ↗
+            </a>
+          </div>
+          <div class="graph-layout">
+            <div class="graph-svg-wrap" id="relation-graph-svg"></div>
+            <div class="edge-toggles" id="edge-toggles"></div>
+          </div>
+        </div>
+        </details>
+      </div>
+    </section>
+    <section class="section" id="composer">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{{composer.title}}</h2>
+          <p class="section-lead">{{composer.lead}}</p>
+        </div>
+        <noscript>{{fallbackSteps}}</noscript>
+        <div class="composer-stepper">
+          <div aria-label="{{nav.composer}}" class="stage-nav" id="composer-stage-nav" role="tablist"></div>
+          <div class="stage-detail-card" id="composer-stage-detail" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{{cases.title}}</h2>
+          <p class="section-lead">{{cases.lead}}</p>
+        </div>
+        <noscript>{{fallbackCases}}</noscript>
+        <div aria-label="{{nav.cases}}" class="case-tabs" id="case-tabs" role="tablist"></div>
+        <div class="case-stage" id="case-stage" role="tabpanel"></div>
+      </div>
+    </section>
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{{workbench.title}}</h2>
+          <p class="section-lead">{{workbench.lead}}</p>
+        </div>
+        <div class="reveal">
+          <div aria-label="{{nav.workbench}}" class="gallery-tabs" id="gallery-tabs" role="tablist"></div>
+          <div class="window-frame" id="gallery-panel" role="tabpanel">
+            <div class="window-chrome">
+              <div class="window-url" id="gallery-url">uni-medical.github.io/sage-med-harness-homepage</div>
+            </div>
+            <div class="window-body">
+              <img id="gallery-img" width="2240" height="1280" src="/sage-med-harness/assets/product/workbench.{{lang}}.png" alt="{{nav.workbench}}" loading="lazy">
+            </div>
+            <div class="window-caption">
+              <span id="gallery-caption"></span>
+              <a class="gallery-link btn btn-primary" id="gallery-cta" href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer">
+                <span>{{hero.ctaPrimary}}</span> ↗
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="quickstart-box needs-js">
+          <div class="qs-header">
+            <div>
+              <h3 class="card-title">{{workbench.quickstartTitle}}</h3>
+              <p class="flush-bottom card-sub">{{workbench.quickstartSub}}</p>
+            </div>
+            <div aria-label="{{workbench.quickstartTitle}}" class="qs-tabs" id="qs-tabs" role="tablist"></div>
+          </div>
+          <div id="qs-panel" role="tabpanel">
+          <p id="qs-note" class="quickstart-note"></p>
+          <div class="code-shell">
+            <div class="code-shell-bar">
+              <span id="qs-shell-title">bash · sagemed-cli</span>
+              <button type="button" class="copy-btn" id="qs-copy-btn">{{workbench.copyBtn}}</button>
+            </div>
+            <pre><code id="qs-code"></code></pre>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="paper">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{{paper.title}}</h2>
+          <p class="section-lead">{{paper.lead}}</p>
+        </div>
+        <div class="authors-card">
+          <div class="authors-label">{{paper.authorsTitle}}</div>
+          <div class="authors-list" id="authors-list" lang="en">{{authors}}</div>
+          <div class="authors-note">{{paper.authorsNote}}</div>
+          <div class="resource-row">
+            <a class="btn btn-primary" href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noreferrer">arXiv:2612.02356 ↗</a>
+            <a class="btn btn-secondary" href="https://huggingface.co/papers/2612.02356" target="_blank" rel="noreferrer">Hugging Face Papers ↗</a>
+            <a class="btn btn-secondary" href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer">{{catalogLink}}</a>
+            <a class="btn btn-secondary" href="https://github.com/uni-medical/Sage-Med-Harness" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://www.npmjs.com/package/sagemed-cli" target="_blank" rel="noreferrer">npm: sagemed-cli ↗</a>
+          </div>
+        </div>
+        <details id="citation">
+          <summary>{{paper.bibtexTitle}}</summary>
+        <div class="code-shell">
+          <div class="code-shell-bar">
+            <span>BibTeX</span>
+            <button type="button" class="copy-btn" id="bib-copy-btn">{{workbench.copyBtn}}</button>
+          </div>
+          <pre><code id="bibtex-code">{{bibtex}}</code></pre>
+        </div>
+        </details>
+        <p class="credit">{{paper.footerNote}}</p>
+      </div>
+    </section>
+  </main>
+  <script type="application/json" id="sage-data">{{data}}</script>
+  <script src="/sage-med-harness/app.js?v={{version}}"></script>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="$language" data-page="$page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>$title</title>
+    <meta name="description" content="$description">
+    $metadata
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate" type="application/atom+xml" title="$feed_title" href="$feed">
+    <script src="/language.js?v=$version"></script>
+    <link rel="stylesheet" href="/main.css?v=$version">
+    $extra_head
+  </head>
+  <body class="$class_name">
+    <a class="skip-link" href="#$main">$skip</a>
+    <header class="site-header">
+      <div class="site-shell site-header__inner">
+        <a class="site-brand" href="$home" aria-label="$go_home"$current_home>
+          <img src="/favicon.svg" width="32" height="32" alt="">
+          <span>$name</span>
+        </a>
+        <nav class="site-nav" aria-label="$menu">
+          $navigation
+        </nav>
+        <nav class="languages" aria-label="$language_label">
+          $switch
+        </nav>
+      </div>
+    </header>
+    $content
+    <footer class="site-footer">
+      <div class="site-shell site-footer__inner">
+        <span>© 2026 $name</span>
+        <nav aria-label="$footer">
+          <a href="https://scholar.google.com/citations?user=BshL3fUAAAAJ&amp;hl=$scholar_lang" target="_blank" rel="noreferrer">$scholar</a>
+          <a href="https://github.com/Ziyan-Huang" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:huangziyan@pjlab.org.cn">$email</a>
+          <a href="$feed" aria-label="$feed_title">RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

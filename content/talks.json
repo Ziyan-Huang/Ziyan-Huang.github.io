@@ -1,0 +1,25 @@
+[
+  {
+    "year": 2026,
+    "en": ["April · SJTU Institute of Medical Robotics", "Adaptive Methods for 3D Medical Image Segmentation", "Invited by Prof. Guoyan Zheng."],
+    "zh": ["4 月 · 上海交通大学医疗机器人研究院", "三维医学图像分割中的自适应方法", "应郑国焱教授邀请。"]
+  },
+  {
+    "year": 2024,
+    "en": ["OpenDataLab", "STU-Net: Scalable and Transferable Medical Image Segmentation", ""],
+    "zh": ["OpenDataLab", "STU-Net：可扩展、可迁移的医学图像分割", ""],
+    "video": "https://www.bilibili.com/video/BV1xW421R7Vv/"
+  },
+  {
+    "year": 2024,
+    "en": ["AI Journal Club", "STU-Net: Scalable and Transferable Medical Image Segmentation", "Organized by Prof. Hongbo Zhang."],
+    "zh": ["AI Journal Club", "STU-Net：可扩展、可迁移的医学图像分割", "由 Hongbo Zhang 教授组织。"],
+    "video": "https://www.youtube.com/watch?v=fiMRd8nE2SQ"
+  },
+  {
+    "year": 2023,
+    "en": ["Jishi Platform", "STU-Net: Scalable and Transferable Medical Image Segmentation", ""],
+    "zh": ["极市平台", "STU-Net：可扩展、可迁移的医学图像分割", ""],
+    "video": "https://www.bilibili.com/video/BV1Z94y1A7Ly/"
+  }
+]

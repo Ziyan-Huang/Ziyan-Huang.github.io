@@ -1,28 +1,46 @@
-# Ziyan Huang Homepage
+# Ziyan Huang’s homepage
 
-This repository contains the source code for Ziyan Huang's personal academic homepage:
+[English](https://ziyan-huang.github.io/en/) · [中文](https://ziyan-huang.github.io/zh/)
 
-[https://ziyan-huang.github.io/](https://ziyan-huang.github.io/)
+GitHub Pages serves static HTML. Python 3.10 or later builds the site using only
+the standard library. The workflow tests the generated files before deploying
+`_site/` from a push to `main`.
 
-The website is a simple static site built with HTML and CSS and hosted with GitHub Pages.
+## Preview and check
 
-Public links use GitHub Pages' extensionless aliases (for example,
-`/publications` rather than `/publications.html`). Keep internal links,
-canonical URLs, the Atom feed, and the sitemap aligned with those clean URLs.
+```sh
+python3 preview.py --port 8000
+```
 
-## Main Files
+Open [the local preview](http://127.0.0.1:8000/). The preview supports clean
+URLs such as `/zh/publications`. Rebuild in another terminal after edits.
 
-- `index.html`: homepage content
-- `publications.html`: selected publication list
-- `talks.html`: invited talks
-- `blog.html`: note index
-- `main.css`: page styles
-- `assets/`: optimized images and social preview graphics
+```sh
+python3 build.py
+python3 check.py
+```
 
-## Publishing a Note
+Check both languages on a narrow screen and at desktop width before pushing.
+Test the language links from the middle of an article and confirm the same
+paragraph or figure remains in view.
 
-When adding a local note, update the article page, `blog.html`, the latest-writing
-card in `index.html`, `feed.xml`, and `sitemap.xml`. External writing belongs in
-`blog.html` and `feed.xml`, but not in the site-only sitemap. Keep the site
-dependency-free and run the HTML, link, responsive-layout, and image-size checks
-before deployment.
+## Editing content
+
+- Edit the profile in `templates/home.en.html` and `templates/home.zh.html`.
+  Keep the description and structured data in `build.py` aligned.
+- Edit shared navigation and footers in `templates/page.html`, the visual
+  system in `main.css` and language preferences in `language.js`.
+- Keep both languages together in `content/publications.json`,
+  `content/talks.json` and `content/writing.json`. The first two writing
+  entries appear on the homepage. A featured publication also appears there.
+- Articles in `content/essays/` use parallel HTML fragments. Keep section IDs,
+  figure order, citation markers and reference links aligned. Register new
+  local pages in `build.py`. External writing uses its existing URL.
+- The Sage-Med-Harness article lives in `sage-med-harness/`. Its bilingual
+  data and static article template feed `sage.py`. The browser renders the
+  interactive figures. Keep article-specific CSS separate.
+
+The build produces language-specific feeds, the original feed with stable item
+IDs, a sitemap and original permalinks. Explicit language links work without
+JavaScript. When available, browser storage remembers the selected language and
+keeps reading position on a switch. Avoid editing generated files in `_site/`.

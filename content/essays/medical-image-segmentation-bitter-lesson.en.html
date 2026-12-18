@@ -1,0 +1,67 @@
+<p class="article-lead">It is getting harder to justify treating segmentation as the default research problem in medical imaging AI.</p>
+          <p>Once a doctor knows where the boundary lies, a harder question remains. What should we do next? Over the past decade, we have often reduced that complicated clinical question to a proxy that suits machine learning remarkably well. Feed in an image, predict a mask and calculate the Dice score.</p>
+          <p>That is the bitter lesson of medical image segmentation. A valuable task turned out to be almost too convenient to study. We reshaped a central challenge in medical imaging into the kind of problem machine learning handles best, leaving much of the original challenge unsolved.</p>
+
+          <blockquote class="article-callout">Once we know where the boundary lies, what should we do next?</blockquote>
+
+          <h2 id="false-center">Why did segmentation take center stage?</h2>
+          <p>In medicine, the feedback we value most comes from diagnosis, treatment, follow-up and outcomes. It takes time and money to collect. It is noisy and exceptionally hard to standardize. Segmentation, by comparison, offers an almost perfect feedback loop.</p>
+          <p><strong>Feedback scales easily.</strong> An expert draws a mask on an image. A model predicts a mask. A metric compares the two. This image-to-image mapping lends itself to datasets, challenges and leaderboards.</p>
+          <p><strong>It is easy to build a paper around the task.</strong> Clear labels, common metrics and established baselines give researchers a standard recipe for publishing incremental gains. We can keep changing loss functions, network modules, pretraining strategies or postprocessing.</p>
+          <p><strong>Academic incentives amplify the effect.</strong> A 0.5% gain in Dice is easy to compare and reward. Questions with a more direct bearing on patients can get less attention precisely because they are harder to standardize.</p>
+          <p><strong>nnU-Net marked a turning point.</strong> It showed how much a systematic approach to preprocessing, training configuration and postprocessing could achieve, often more than many proposed architectural innovations. If a new method owes its advantage to a particular data split or detail of implementation, how much of our research attention does that gain deserve?</p>
+
+          <h2 id="maskification">What gets lost when we turn a medical question into a mask?</h2>
+          <p>A mask is an intermediate representation that people designed for a purpose.</p>
+          <p>Clinicians draw masks to communicate, plan, annotate or interact with software. Those outlines are useful working documents. A model trained to reproduce a human outline learns to imitate a compressed record of the work. Much of the reasoning behind the clinical decision never makes it into that record.</p>
+
+          <h3>Spatial reasoning and clinical judgment</h3>
+          <p>Segmentation narrows the interpretation of medical images to spatial reasoning. Where is the structure? Where does it end? How large is it? How far is it from the surrounding anatomy?</p>
+          <p>Medicine also asks about time, risk and action. Does this change mean the disease has progressed or the patient has responded to treatment? Should we intervene now or keep watching? Do the images fit the patient’s history, laboratory findings and pathology?</p>
+          <p>The bitter lesson lies in our choice of goal. We came to treat drawing an ever more accurate boundary as the ultimate purpose of medical imaging AI.</p>
+
+          <h2 id="interface">Segmentation as a clinical interface</h2>
+          <p>One way to get past our preoccupation with masks is to ask what role segmentation actually plays in different kinds of clinical work. I see three broad groups.</p>
+
+          <div class="article-table-wrap">
+            <table>
+              <caption class="sr-only">How the role of segmentation varies across medical imaging tasks</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Need for segmentation</th>
+                  <th scope="col">Examples</th>
+                  <th scope="col">Role of the mask</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Essential</td>
+                  <td>Radiotherapy, surgical planning, 3D reconstruction</td>
+                  <td><strong>Infrastructure.</strong> The outline directly determines what happens next.</td>
+                </tr>
+                <tr>
+                  <td>Useful</td>
+                  <td>Assessing tumor burden, counting lesions</td>
+                  <td><strong>Intermediate tool.</strong> Shape and size help us assess disease and make a decision.</td>
+                </tr>
+                <tr>
+                  <td>Optional</td>
+                  <td>Diagnosis, prognosis, risk stratification, decisions about intervention</td>
+                  <td><strong>Subroutine.</strong> The central questions concern clinical meaning and the choice of action. An exact boundary may play little part.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The limits of a unified model</h3>
+          <p>A popular direction today is to build a single model for many segmentation tasks. Replacing a host of small models with one large, reusable model is a real engineering advance. The underlying assumption survives intact, though. We still translate each medical question into “What should I outline?”</p>
+
+          <h2 id="clinical-loop">Following a decision through to its outcome</h2>
+          <p>It is tempting to see multimodal models as the natural next step after segmentation. The shift I care about is in what we ask a system to do. Can we follow a prediction through a clinical decision, observe what happens and feed that information back into the system?</p>
+          <p><strong>More inputs alone get us only so far.</strong> Combine images, clinical histories and laboratory results without feedback from the actions clinicians take, and we have designed another, more elaborate proxy task.</p>
+          <p><strong>Segmentation belongs inside the system.</strong> It can supply volumes, distances and shapes when needed. The system as a whole should help suggest a diagnosis, plan surgery, flag a risk or decide how to follow up.</p>
+
+          <h2 id="conclusion">Where that leaves us</h2>
+          <p>Segmentation gave AI researchers an entry point into medical imaging. We could train a model, compare results and publish them. That history helps explain how an entry point became an end in itself.</p>
+          <p>Before we outline more structures or fold more segmentation tasks into one model, it is worth asking when a medical question really calls for a geometric object. When does it call instead for reasoning about risk and choosing a course of action?</p>
+          <p>I would put segmentation back where it serves us best, as a tool that makes spatial information available to clinical decisions.</p>

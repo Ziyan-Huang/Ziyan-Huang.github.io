@@ -4,9 +4,10 @@
 (function () {
   "use strict";
 
-  const DATA = window.SAGE_DATA;
+  const DATA = JSON.parse(document.getElementById("sage-data").textContent);
+  const zh = document.documentElement.lang.startsWith("zh");
   const state = {
-    lang: "en",
+    lang: zh ? "zh" : "en",
     theme: document.documentElement.getAttribute("data-theme") || "light",
     formulaIdx: 3,
     domainIdx: 3, // Clinical Medicine
@@ -20,23 +21,20 @@
       osmr: "receptor", // receptor | auc
       viro: "ranks",    // ranks | longtail
       viroDecode: "joint",
-      amyloidRound: 2,  // 0..3 (start on Round 3 breakthrough!)
+      amyloidRound: 0,
       pdl1Idx: 2        // index into thresholds (0.05* optimal)
     },
     galleryTab: "workbench",
     qsTab: "cli"
   };
 
-  // Check URL query params (?lang=zh|en, ?theme=dark|light, ?case=b7h3|osmr|viro|amyloid|pdl1)
   try {
-    const params = new URLSearchParams(window.location.search);
-    const qLang = params.get("lang");
-    if (qLang === "zh" || qLang === "en") {
-      state.lang = qLang;
-    } else {
-      const savedLang = localStorage.getItem("zh-homepage-language") || localStorage.getItem("sage_launch_lang");
-      if (savedLang === "zh" || savedLang === "en") state.lang = savedLang;
-    }
+    const savedTheme = localStorage.getItem("sage_launch_theme");
+    if (["dark", "light"].includes(savedTheme)) state.theme = savedTheme;
+  } catch {}
+  document.documentElement.dataset.theme = state.theme;
+  {
+    const params = new URLSearchParams(location.search);
     const qTheme = params.get("theme");
     if (qTheme === "dark" || qTheme === "light") {
       state.theme = qTheme;
@@ -46,7 +44,7 @@
     if (qCase && Object.hasOwn(DATA.caseDetails, qCase)) {
       state.activeCase = qCase;
     }
-  } catch (e) {}
+  }
 
   /* Helpers */
   const $ = (sel) => document.querySelector(sel);
@@ -57,7 +55,7 @@
   }
 
   function t(path) {
-    return getPath(DATA.i18n[state.lang], path);
+    return getPath(DATA.labels, path);
   }
 
   function esc(str) {
@@ -68,43 +66,9 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* ========================================================================
-     1. Static i18n text & Hero Metrics
-     ======================================================================== */
-  function applyI18n() {
-    const zh = state.lang === "zh";
-    document.documentElement.lang = zh ? "zh-CN" : "en";
-    document.title = "Sage-Med-Harness · " + t("hero.title");
-    $("#lang-toggle").setAttribute("aria-label", zh ? "Switch to English" : "切换到中文");
-    $("#theme-toggle").setAttribute("aria-label", zh ? "切换明暗主题" : "Switch color theme");
-    $(".site-nav").setAttribute("aria-label", zh ? "专题目录" : "Project sections");
-    $$(".editorial-figure-img-wrap img").forEach((img, index) => {
-      if (!img.dataset.originalAlt) img.dataset.originalAlt = img.alt;
-      img.alt = zh ? ["医学组件与运行时控制经过验证，组成面向具体任务的智能体", "医学组件目录和组件间的关联", "通过评估与反馈反复改进智能体"][index] : img.dataset.originalAlt;
-    });
-    $$("[data-i18n]").forEach((el) => {
-      const val = t(el.getAttribute("data-i18n"));
-      if (typeof val === "string" && val) el.textContent = val;
-    });
-
-    $("#lang-toggle").textContent = state.lang === "en" ? "中文" : "EN";
+  function render() {
     updateThemeButton();
-
-    // Contextual sub-labels not in data-i18n map
-    $("#control-sub-desc").textContent =
-      state.lang === "en"
-        ? "Extracted via Paper2Plugin from 150 published medical agent studies, each verified by passage-grounded behavioral tests and isolated agent loops."
-        : "通过 Paper2Plugin 从 150 篇已发表医学 Agent 论文中自动提炼，每个插件均须通过原文对齐的行为测试与隔离沙箱端到端运行验证。";
-    $("#control-pipeline-note").textContent =
-      state.lang === "en"
-        ? "3,174 candidate papers → 150 full-text methods → 432 admitted Harness Plugins"
-        : "3,174 篇候选论文 → 150 篇完整方法 → 432 个准入运行时控制插件";
-    $("#open-atlas-label").textContent =
-      state.lang === "en" ? "Open Full Capability Map" : "打开完整能力星图";
-
-    renderHeroMetrics();
     renderFormula();
-    renderCompare();
     renderCompositionBars();
     renderDomains();
     renderAuditSection();
@@ -115,7 +79,7 @@
     renderCaseStage();
     renderGallery();
     renderQuickstart();
-    renderAuthorsAndBib();
+    syncControls();
   }
 
   function updateThemeButton() {
@@ -124,23 +88,6 @@
     $("#theme-icon").textContent = isDark ? "☀" : "☾";
   }
 
-  function renderHeroMetrics() {
-    const metrics = t("hero.metrics");
-    $("#hero-metrics").innerHTML = metrics
-      .map(
-        (m) => `
-      <div class="metric-cell">
-        <div class="metric-val">${esc(m.value)}</div>
-        <div class="metric-label">${esc(m.label)}</div>
-        <div class="metric-note">${esc(m.note)}</div>
-      </div>`
-      )
-      .join("");
-  }
-
-  /* ========================================================================
-     2. Overview: Interactive Equation & Comparison
-     ======================================================================== */
   function renderFormula() {
     const terms = t("overview.formulaTerms");
     const ops = ["=", "+", "+"];
@@ -150,14 +97,12 @@
       const active = idx === state.formulaIdx ? "is-active" : "";
       html += `
         <button type="button" class="formula-pill ${active}" data-fidx="${idx}" role="tab" aria-selected="${idx === state.formulaIdx}">
-          <span class="formula-pill-tag">${esc(item.tag)}</span>
           <span class="formula-pill-title">${esc(item.title)}</span>
-          <span class="formula-pill-short">${esc(item.short)}</span>
         </button>`;
     });
     $("#formula-row").innerHTML = html;
     const cur = terms[state.formulaIdx];
-    $("#formula-detail").innerHTML = `<strong>${esc(cur.title)}:</strong> ${esc(cur.detail)}`;
+    $("#formula-detail").textContent = cur.detail;
 
     $$("#formula-row .formula-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -167,29 +112,12 @@
     });
   }
 
-  function renderCompare() {
-    const rows = t("overview.compareRows");
-    $("#compare-grid").innerHTML = rows
-      .map(
-        (r) => `
-      <article class="compare-card ${r.highlight ? "is-ours" : ""}">
-        <h4>${esc(r.name)}</h4>
-        <div class="compare-examples">${esc(r.examples)}</div>
-        <p>${esc(r.desc)}</p>
-      </article>`
-      )
-      .join("");
-  }
-
-  /* ========================================================================
-     3. Ecosystem Composition, 14 Domains, Audit & Relation Graph
-     ======================================================================== */
   function renderCompositionBars() {
     const formats = [
       { en: "Skills", zh: "声明式 Skills", val: 6109, pct: 100, color: "var(--sage)" },
       { en: "MCP Tools", zh: "MCP 工具", val: 4123, pct: 67.5, color: "var(--slate-blue)" },
-      { en: "Harness Plugins", zh: "Harness 插件", val: 440, pct: 12, color: "var(--terracotta)" },
-      { en: "CLIs", zh: "命令行 CLIs", val: 185, pct: 6, color: "var(--gold)" }
+      { en: "Harness Plugins", zh: "Harness 插件", val: 440, pct: 7.2, color: "var(--terracotta)" },
+      { en: "CLIs", zh: "命令行 CLIs", val: 185, pct: 3.0, color: "var(--gold)" }
     ];
     $("#format-bars").innerHTML = formats
       .map(
@@ -234,7 +162,7 @@
     const prefix = state.lang === "en" ? `${active.en} capabilities:` : `${active.zh} 代表能力：`;
     $("#domain-caps-box").innerHTML = `
       <span class="domain-caps-title">${esc(prefix)}</span>
-      ${active.caps.map((c) => `<span class="cap-tag">${esc(c)}</span>`).join("")}
+      ${(zh ? active.capsZh : active.caps).map((c) => `<span class="cap-tag">${esc(c)}</span>`).join("")}
     `;
 
     $$("#domain-chips .domain-chip").forEach((btn) => {
@@ -335,7 +263,7 @@
       .join("");
 
     return `
-      <svg viewBox="-16 -4 192 172" role="img" aria-label="Quality profile radar">
+      <svg viewBox="-16 -4 192 172" role="img" aria-label="${zh ? "质量评分雷达图" : "Quality profile radar"}">
         ${rings}
         ${axes}
         <polygon points="${polyPts}" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.8"/>
@@ -413,7 +341,7 @@
       {
         id: "contains",
         label: "contains",
-        count: "Package → Tool",
+        count: zh ? "安装包 → 工具" : "Package → Tool",
         desc:
           state.lang === "en"
             ? "Links a multi-tool server or suite to individual atomic functions so agents mount only what the task requires."
@@ -422,7 +350,7 @@
       {
         id: "requires",
         label: "requires",
-        count: "Upstream Dep.",
+        count: zh ? "上游依赖" : "Upstream Dep.",
         desc:
           state.lang === "en"
             ? "Records upstream preprocessing, count-layer preservation, or companion services required before execution."
@@ -431,7 +359,7 @@
       {
         id: "composes_with",
         label: "composes_with",
-        count: "R + C Pairing",
+        count: zh ? "工具与规则组合" : "R + C Pairing",
         desc:
           state.lang === "en"
             ? "Pairs complementary analytical stages or couples a domain resource (R) with a verified runtime control (C) under explicit task conditions."
@@ -440,7 +368,7 @@
       {
         id: "alternative_to",
         label: "alternative_to",
-        count: "Safe Fallback",
+        count: zh ? "备选方案" : "Safe Fallback",
         desc:
           state.lang === "en"
             ? "Identifies audited fallbacks (e.g., GPU ↔ CPU Skill or alternative DB) with explicit species, reference, and privacy conditions."
@@ -463,7 +391,7 @@
     const sw = (type) => (active === type ? 2.8 : 1.7);
 
     $("#relation-graph-svg").innerHTML = `
-      <svg viewBox="0 0 540 310" role="img" aria-label="Component Relation Graph G">
+      <svg viewBox="0 0 540 310" role="img" aria-label="${zh ? "组件关系图" : "Component Relation Graph G"}">
         <defs>
           <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--sage)"/>
@@ -511,44 +439,44 @@
         <!-- Package Node -->
         <g transform="translate(22,42)">
           <rect width="88" height="56" rx="10" fill="var(--bg-elevated)" stroke="var(--gold)" stroke-width="1.5"/>
-          <text x="44" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--gold)">PACKAGE</text>
-          <text x="44" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">Multi-Tool</text>
+          <text x="44" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--gold)">${zh ? "安装包" : "PACKAGE"}</text>
+          <text x="44" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">${zh ? "多工具" : "Multi-Tool"}</text>
         </g>
 
         <!-- Prerequisite Node -->
         <g transform="translate(22,196)">
           <rect width="88" height="56" rx="10" fill="var(--bg-elevated)" stroke="var(--slate-blue)" stroke-width="1.5"/>
-          <text x="44" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--slate-blue)">UPSTREAM R</text>
-          <text x="44" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">Scanpy QC</text>
+          <text x="44" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--slate-blue)">${zh ? "上游资源" : "UPSTREAM R"}</text>
+          <text x="44" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">${zh ? "Scanpy 质控" : "Scanpy QC"}</text>
         </g>
 
         <!-- Central Component Node -->
         <g transform="translate(202,118)">
           <rect width="126" height="68" rx="12" fill="var(--sage)" />
-          <text x="63" y="26" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--on-sage)" opacity="0.82">ANCHOR ENTRY</text>
-          <text x="63" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-sage)">Primary R Skill</text>
-          <text x="63" y="58" text-anchor="middle" font-size="9" fill="var(--on-sage)" opacity="0.85">Audited · Pinned</text>
+          <text x="63" y="26" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--on-sage)" opacity="0.82">${zh ? "当前组件" : "ANCHOR ENTRY"}</text>
+          <text x="63" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-sage)">${zh ? "主要工具" : "Primary R Skill"}</text>
+          <text x="63" y="58" text-anchor="middle" font-size="9" fill="var(--on-sage)" opacity="0.85">${zh ? "已审计并锁定版本" : "Audited · Pinned"}</text>
         </g>
 
         <!-- Runtime Control Node -->
         <g transform="translate(414,56)">
           <rect width="108" height="64" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
-          <text x="54" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--sage)">CONTROL C</text>
-          <text x="54" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">Verify Contract</text>
-          <text x="54" y="54" text-anchor="middle" font-size="8.5" fill="var(--muted)">condition: clinical</text>
+          <text x="54" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--sage)">${zh ? "运行时控制" : "CONTROL C"}</text>
+          <text x="54" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">${zh ? "核验规则" : "Verify Contract"}</text>
+          <text x="54" y="54" text-anchor="middle" font-size="8.5" fill="var(--muted)">${zh ? "临床场景" : "condition: clinical"}</text>
         </g>
 
         <!-- Fallback Node -->
         <g transform="translate(414,192)">
           <rect width="108" height="64" rx="10" fill="var(--terracotta-soft)" stroke="var(--terracotta)" stroke-width="1.5"/>
-          <text x="54" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--terracotta)">FALLBACK R'</text>
-          <text x="54" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">CPU / Local Alt</text>
-          <text x="54" y="54" text-anchor="middle" font-size="8.5" fill="var(--muted)">if GPU absent</text>
+          <text x="54" y="24" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--terracotta)">${zh ? "备用工具" : "FALLBACK R'"}</text>
+          <text x="54" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">${zh ? "CPU 或本地替代" : "CPU / Local Alt"}</text>
+          <text x="54" y="54" text-anchor="middle" font-size="8.5" fill="var(--muted)">${zh ? "缺少 GPU 时" : "if GPU absent"}</text>
         </g>
 
         <!-- Footer Legend -->
         <text x="270" y="294" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">
-          75,182 nodes · 139,016 total edges · 14 domains · 2,811 inter-component links
+          ${zh ? "75,182 个节点 · 139,016 条边 · 14 个领域 · 2,811 条组件间关系" : "75,182 nodes · 139,016 total edges · 14 domains · 2,811 inter-component links"}
         </text>
       </svg>
     `;
@@ -579,7 +507,7 @@
     const cur = stages[state.composerStage];
     $("#composer-stage-detail").innerHTML = `
       <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--sage); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">
-        Stage ${esc(cur.num)} · ${esc(cur.key)}
+        ${zh ? "步骤" : "Stage"} ${esc(cur.num)} · ${esc(cur.key)}
       </div>
       <h3>${esc(cur.title)}</h3>
       <p class="stage-detail-summary">${esc(cur.summary)}</p>
@@ -607,9 +535,9 @@
       .map(
         (tb) => `
       <button type="button" class="case-tab ${tb.id === state.activeCase ? "is-active" : ""}" data-cid="${tb.id}" role="tab" aria-selected="${tb.id === state.activeCase}">
-        <div class="case-tab-num">CASE ${esc(tb.num)}</div>
-        <div class="case-tab-name">${esc(tb.short)}</div>
-        <div class="case-tab-domain">${esc(tb.domain)}</div>
+        <span class="case-tab-num">${zh ? "案例" : "Case"} ${esc(tb.num)}</span>
+        <span class="case-tab-name">${esc(tb.short)}</span>
+        <span class="case-tab-domain">${esc(tb.domain)}</span>
       </button>`
       )
       .join("");
@@ -617,6 +545,10 @@
     $$("#case-tabs .case-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeCase = btn.dataset.cid;
+        const route = new URL(location.href);
+        route.searchParams.set("case", state.activeCase);
+        history.replaceState(history.state, "", route);
+        document.dispatchEvent(new Event("language-route"));
         renderCaseTabs();
         renderCaseStage();
       });
@@ -867,7 +799,7 @@
         <div class="decoding-banner">
           <div>
             <div style="font-weight:650; color:var(--ink); margin-bottom:2px;">
-              ${lang === "en" ? "Iterative Refinement Impact (Validation Split)" : "迭代修订实证收益（验证集）"}
+              ${lang === "en" ? "Iterative Refinement Impact (Validation Split)" : "修改前后对比（验证集）"}
             </div>
             <div style="font-size:0.8rem; color:var(--muted);">
               ${
@@ -932,7 +864,7 @@
 
     return `
       <div class="viz-toolbar">
-        <span class="viz-title">${lang === "en" ? "Interactive 4-Round Sealed Clinical Consultation" : "交互式四轮封存临床推演轨迹"}</span>
+        <span class="viz-title">${lang === "en" ? "Interactive 4-Round Sealed Clinical Consultation" : "四轮病例讨论"}</span>
         <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--sage);">
           ${lang === "en" ? "Click rounds 1 → 4" : "点击切换第 1 → 4 轮"}
         </span>
@@ -967,7 +899,7 @@
         <div class="round-section-label">${lang === "en" ? "Clinical Disclosures (Sealed Input)" : "本轮封存临床信息"}</div>
         <p class="round-text">${esc(cur.observations[lang])}</p>
 
-        <div class="round-section-label">${lang === "en" ? "Agent Reasoning & Action (MedRSI + Biomni Controls)" : "智能体循证推理与下一步建议（MedRSI + Biomni 机制护航）"}</div>
+        <div class="round-section-label">${lang === "en" ? "Agent Reasoning & Action (MedRSI + Biomni Controls)" : "智能体循证推理与下一步建议（MedRSI + Biomni ）"}</div>
         <p class="round-text">${esc(cur.reasoning[lang])}</p>
 
         <div class="round-criterion">✓ ${esc(cur.criterion[lang])}</div>
@@ -1007,7 +939,7 @@
 
     return `
       <div class="viz-toolbar">
-        <span class="viz-title">${lang === "en" ? "Interactive Global Positivity Threshold Sweep (n = 12 WSIs)" : "交互式全局阳性阈值扫描（12 张多癌种全切片）"}</span>
+        <span class="viz-title">${lang === "en" ? "Interactive Global Positivity Threshold Sweep (n = 12 WSIs)" : "全局阳性阈值（12 张多癌种全切片）"}</span>
         <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--sage); font-weight:650;">T = ${esc(cur.t)}</span>
       </div>
 
@@ -1016,14 +948,14 @@
           <span style="font-size:0.8rem; color:var(--muted);">${lang === "en" ? "Drag slider or click curve points to inspect threshold T" : "拖动滑块或点击曲线节点，查看各全局阈值下的病理一致性"}</span>
           <strong style="font-family:var(--font-mono); font-size:0.86rem; color:var(--sage);">ICC(3,k) = ${cur.icc.toFixed(3)}</strong>
         </div>
-        <input type="range" class="slider-input" id="pdl1-slider" min="0" max="${pts.length - 1}" step="1" value="${idx}" aria-label="Global positivity threshold T" />
+        <input type="range" class="slider-input" id="pdl1-slider" min="0" max="${pts.length - 1}" step="1" value="${idx}" aria-valuetext="${esc(cur.t)}" aria-label="${zh ? "全局阳性阈值 T" : "Global positivity threshold T"}" />
         <div class="slider-ticks">
           ${pts.map((p) => `<span>${esc(p.t)}</span>`).join("")}
         </div>
       </div>
 
       <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px;">
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="PD-L1 ICC concordance curve">
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="${zh ? "PD-L1 ICC 一致性曲线" : "PD-L1 ICC concordance curve"}">
           ${[0.0, 0.5, 0.8, 1.0]
             .map(
               (v) => `
@@ -1097,15 +1029,18 @@
       if (slider) {
         slider.addEventListener("input", () => {
           state.caseSubMode.pdl1Idx = Number(slider.value);
-          renderCaseStage();
+          // Retain the native range element throughout a drag or keyboard gesture.
+          const fresh = document.createElement("div");
+          fresh.innerHTML = buildCase5Viz(DATA.caseDetails.pdl1, state.lang);
+          const replacement = fresh.querySelector("input");
+          slider.setAttribute("aria-valuetext", replacement.getAttribute("aria-valuetext"));
+          const viz = slider.closest(".slider-wrap").parentElement;
+          Array.from(viz.children).forEach((old, index) => {
+            if (!old.contains(slider)) old.replaceWith(fresh.children[index].cloneNode(true));
+            else old.querySelector(".slider-top").innerHTML = fresh.querySelector(".slider-top").innerHTML;
+          });
         });
       }
-      $$("[data-pdl1pt]").forEach((g) =>
-        g.addEventListener("click", () => {
-          state.caseSubMode.pdl1Idx = Number(g.dataset.pdl1pt);
-          renderCaseStage();
-        })
-      );
     }
   }
 
@@ -1174,14 +1109,6 @@
     });
   }
 
-  function renderAuthorsAndBib() {
-    $("#authors-list").innerHTML = DATA.authors
-      .map((a) => `<span class="${a.includes("†") ? "author-corresp" : ""}">${esc(a)}</span>`)
-      .join("");
-    $("#bibtex-code").textContent = DATA.bibtex;
-    $("#bib-copy-btn").textContent = t("workbench.copyBtn");
-  }
-
   function wireCopyButton(btnId, codeId) {
     $(btnId).addEventListener("click", async () => {
       const text = $(codeId).textContent;
@@ -1203,28 +1130,17 @@
     });
   }
 
-  /* ========================================================================
-     7. Global Controls, Scroll Progress, Active Nav & Reveal Observer
-     ======================================================================== */
-  $("#lang-toggle").addEventListener("click", () => {
-    state.lang = state.lang === "en" ? "zh" : "en";
-    try {
-      localStorage.setItem("zh-homepage-language", state.lang);
-    } catch (e) {}
-    const next = new URL(location.href);
-    next.searchParams.set("lang", state.lang);
-    history.replaceState(history.state, "", next);
-    const section = Array.from(document.querySelectorAll("main section")).reverse().find(el => el.getBoundingClientRect().top < 120);
-    const offset = section?.getBoundingClientRect().top;
-    applyI18n();
-    if (section) window.scrollBy({ top: section.getBoundingClientRect().top - offset, behavior: "instant" });
-  });
-
   $("#theme-toggle").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
     try {
       localStorage.setItem("sage_launch_theme", state.theme);
+      const route = new URL(location.href);
+      if (route.searchParams.has("theme")) {
+        route.searchParams.set("theme", state.theme);
+        history.replaceState(history.state, "", route);
+        document.dispatchEvent(new Event("language-route"));
+      }
     } catch (e) {}
     updateThemeButton();
   });
@@ -1232,74 +1148,83 @@
   wireCopyButton("#qs-copy-btn", "#qs-code");
   wireCopyButton("#bib-copy-btn", "#bibtex-code");
 
-  // Scroll Progress + Active Nav Highlight
-  const sections = $$("main section[id]");
-  const navLinks = $$(".site-nav a");
-  const progressBar = $("#reading-progress");
+  const panels = {
+    "formula-row": "formula-detail",
+    "composer-stage-nav": "composer-stage-detail",
+    "case-tabs": "case-stage",
+    "gallery-tabs": "gallery-panel",
+    "qs-tabs": "qs-panel"
+  };
 
-  function onScroll() {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-    progressBar.style.width = pct.toFixed(2) + "%";
-
-    let current = "";
-    sections.forEach((sec) => {
-      if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
-    });
-    navLinks.forEach((a) => {
-      a.classList.toggle("is-active", a.dataset.nav === current);
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  // Progressive Reveal Observer (never obscures visible or deep-linked content)
-  function revealInView() {
-    const vh = window.innerHeight || 900;
-    $$(".reveal.reveal-pending").forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh + 120) {
-        el.classList.remove("reveal-pending");
-        el.classList.add("is-visible");
-      }
-    });
-  }
-
-  if ("IntersectionObserver" in window && !window.location.hash) {
-    const vh = window.innerHeight || 900;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("reveal-pending");
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: "140px 0px" }
-    );
-    $$(".reveal").forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > vh + 40) {
-        el.classList.add("reveal-pending");
-        io.observe(el);
-      } else {
-        el.classList.add("is-visible");
-      }
-    });
-    window.addEventListener("scroll", revealInView, { passive: true });
-    window.addEventListener("hashchange", () => {
-      $$(".reveal.reveal-pending").forEach((el) => {
-        el.classList.remove("reveal-pending");
-        el.classList.add("is-visible");
+  function syncControls() {
+    for (const [id, panel] of Object.entries(panels)) {
+      const region = document.getElementById(panel);
+      document.getElementById(id).querySelectorAll("button").forEach((tab, idx) => {
+        const active = tab.classList.contains("is-active");
+        tab.id = id + "-" + idx;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute("aria-selected", active);
+        tab.setAttribute("aria-controls", panel);
+        if (active) region.setAttribute("aria-labelledby", tab.id);
       });
+    }
+    $$("main button:not([role=tab])").forEach(btn => {
+      if (Object.keys(btn.dataset).length) btn.setAttribute("aria-pressed", btn.classList.contains("is-active"));
     });
-  } else {
-    $$(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Initial Render
-  applyI18n();
-  onScroll();
+  const main = $("#main");
+  main.addEventListener("click", event => {
+    const point = event.target.closest("[data-pdl1pt]");
+    if (point) {
+      state.caseSubMode.pdl1Idx = Number(point.dataset.pdl1pt);
+      renderCaseStage();
+    }
+    const tab = event.target.closest("button");
+    if (!tab || !Object.keys(tab.dataset).length) return;
+    syncControls();
+    const key = Object.keys(tab.dataset)[0];
+    const selected = $$("main button").find(btn => btn.dataset[key] === tab.dataset[key]);
+    if (selected && !tab.isConnected) selected.focus({preventScroll: true});
+  });
+  main.addEventListener("keydown", event => {
+    const tab = event.target.closest("[role=tab]");
+    if (!tab) return;
+    const tabs = Array.from(tab.parentElement.querySelectorAll("button"));
+    const pos = tabs.indexOf(tab);
+    const next = {
+      ArrowLeft: pos - 1, ArrowUp: pos - 1, ArrowRight: pos + 1, ArrowDown: pos + 1,
+      Home: 0, End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[(tabs.length + next) % tabs.length].click();
+    document.activeElement.scrollIntoView({block: "nearest"});
+  });
+
+  // Only accept selections offered by the current version of the article.
+  document.addEventListener("language-save", event => {
+    event.detail.project = {
+      controls: $$("main button.is-active").map(button => Object.entries(button.dataset)[0]).filter(Boolean),
+      open: $$("main details[open]").map(el => el.id),
+      threshold: state.caseSubMode.pdl1Idx
+    };
+  });
+  document.addEventListener("language-restore", event => {
+    const {controls, open, threshold} = event.detail;
+    if (!Array.isArray(controls) || !Array.isArray(open)) return;
+    $$("main details").forEach(el => el.open = open.includes(el.id));
+    if (Number.isInteger(threshold) && DATA.caseDetails.pdl1.thresholds[threshold]) {
+      state.caseSubMode.pdl1Idx = threshold;
+    }
+    controls.forEach(pair => {
+      if (!Array.isArray(pair)) return;
+      const [key, value] = pair;
+      const btn = $$("main button").find(el => Object.hasOwn(el.dataset, key) && el.dataset[key] === value);
+      if (btn && !btn.classList.contains("is-active")) btn.click();
+    });
+    if (state.activeCase === "pdl1") renderCaseStage();
+    syncControls();
+  });
+  render();
 })();
