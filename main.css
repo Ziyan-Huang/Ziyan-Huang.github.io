@@ -77,6 +77,10 @@ h3 {
   text-wrap: balance;
 }
 
+article[id] {
+  scroll-margin-top: 5rem;
+}
+
 .site-shell {
   width: min(calc(100% - (2 * var(--gutter))), var(--site-max));
   margin-inline: auto;
@@ -332,7 +336,7 @@ h3 {
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -340,7 +344,7 @@ h3 {
   display: flex;
   min-height: 19rem;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.5rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -1029,6 +1033,16 @@ h3 {
   justify-content: center;
 }
 
+@media (max-width: 73rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .work-card {
+    min-height: 16rem;
+  }
+}
+
 @media (max-width: 56.25rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr) 10rem;
@@ -1038,16 +1052,6 @@ h3 {
   .hero__portrait {
     width: 10rem;
   }
-
-  .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .work-card:last-child {
-    grid-column: 1 / -1;
-    min-height: 15rem;
-  }
-
 }
 
 @media (min-width: 60rem) {
@@ -1127,9 +1131,7 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .work-card,
-  .work-card:last-child {
-    grid-column: auto;
+  .work-card {
     min-height: 0;
   }
 
