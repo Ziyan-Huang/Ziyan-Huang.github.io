@@ -5,11 +5,19 @@
   <link href="https://ziyan-huang.github.io/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://ziyan-huang.github.io/blog" rel="alternate" type="text/html" />
   <id>https://ziyan-huang.github.io/</id>
-  <updated>2026-12-17T22:20:00+08:00</updated>
+  <updated>2026-12-18T22:30:00+08:00</updated>
   <author>
     <name>Ziyan Huang</name>
     <uri>https://ziyan-huang.github.io/</uri>
   </author>
+  <entry>
+    <title>书生·青囊（Sage-Med-Harness）：如何按需构建医学智能体</title>
+    <link href="https://ziyan-huang.github.io/sage-med-harness/?lang=zh" />
+    <id>https://ziyan-huang.github.io/sage-med-harness/</id>
+    <published>2026-12-18T22:30:00+08:00</published>
+    <updated>2026-12-18T22:30:00+08:00</updated>
+    <summary>从组件检索、审计到智能体组装，通过五个交互案例了解医学智能体如何完成具体任务。</summary>
+  </entry>
   <entry>
     <title>改变医学的 100 项突破（1996—2026）</title>
     <link href="https://ziyan-huang.github.io/medical-breakthroughs" />

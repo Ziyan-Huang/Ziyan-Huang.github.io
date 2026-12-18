@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://ziyan-huang.github.io/sage-med-harness/">
+  <meta property="og:url" content="https://ziyan-huang.github.io/sage-med-harness/">
+  <meta property="og:site_name" content="Ziyan Huang">
+  <title>Sage-Med-Harness | Medical AI agents</title>
+  <meta name="description" content="Sage-Med-Harness (书生·青囊) is an open framework from Shanghai AI Laboratory pairing 10,857 audited medical components with a co-evolving harness composer to build verifiable, task-specific medical agents on demand.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem">
+  <meta property="og:description" content="10,857 audited medical components, a 75,182-node relation graph, and a co-evolving harness composer explored in five clinical and biomedical case studies.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ziyan-huang.github.io/sage-med-harness/assets/art/hero-editorial.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sage-Med-Harness — Co-Evolving Component Ecosystem for Medical Agents">
+  <meta name="twitter:description" content="Open framework from Shanghai AI Laboratory building auditable, task-specific medical agents on demand.">
+  <meta name="twitter:image" content="https://ziyan-huang.github.io/sage-med-harness/assets/art/hero-editorial.jpg">
+
+  <link rel="icon" type="image/png" href="./assets/product/logo.png">
+  <link rel="apple-touch-icon" href="./assets/product/logo.png">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sage_launch_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-sage" href="#top" data-i18n="skip">Skip to content</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="#top" aria-label="Sage-Med-Harness">
+          <img class="brand-logo" width="36" height="36" src="./assets/product/logo.png" alt="Sage-Med-Harness logo">
+          <span class="brand-text">
+            <span class="brand-title" data-i18n="brandName">Sage-Med-Harness</span>
+            <span class="brand-sub" data-i18n="brandSub">Shanghai AI Lab</span>
+          </span>
+        </a>
+        <a class="personal-crumb" href="/">
+          ← <span data-i18n="backPersonal">ziyan-huang.github.io</span>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Section navigation">
+        <a href="#overview" data-nav="overview" data-i18n="nav.overview">Overview</a>
+        <a href="#ecosystem" data-nav="ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
+        <a href="#composer" data-nav="composer" data-i18n="nav.composer">Composer</a>
+        <a href="#cases" data-nav="cases" data-i18n="nav.cases">Case Studies</a>
+        <a href="#workbench" data-nav="workbench" data-i18n="nav.workbench">Workbench</a>
+        <a href="#paper" data-nav="paper" data-i18n="nav.paper">Paper</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch language">中文</button>
+        <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <a class="header-cta" href="https://uni-medical.github.io/sage-med-harness-homepage/marketplace" target="_blank" rel="noreferrer">
+          <span data-i18n="ctaLive">Explore Catalog</span> ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Research Release · Shanghai AI Laboratory · arXiv:2612.02356</span>
+          </span>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Scaling Medical Agents with a Co-Evolving Component Ecosystem
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            An open framework that builds verifiable, task-specific medical agents on demand—pairing 10,857 audited biomedical resources and runtime controls with a co-evolving harness composer.
+          </p>
+
+          <div class="hero-meta">
+            <span data-i18n="hero.date">December 2026</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero.authorsShort">Jiashi Lin*, Jianghan Shen*, ..., Ziyan Huang† · Shanghai Artificial Intelligence Laboratory</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer">
+              <span data-i18n="hero.ctaPrimary">Explore Live Ecosystem</span> ↗
+            </a>
+            <a class="btn btn-secondary" href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noreferrer">
+              <span data-i18n="hero.ctaPaper">Read Paper (arXiv)</span> ↗
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/uni-medical/Sage-Med-Harness" target="_blank" rel="noreferrer">
+              <span data-i18n="hero.ctaGithub">GitHub Repository</span> ↗
+            </a>
+            <a class="btn btn-secondary" href="#cases">
+              <span data-i18n="hero.ctaAction">See It In Action</span> ↓
+            </a>
+          </div>
+        </div>
+
+        <figure class="editorial-figure reveal">
+          <div class="editorial-figure-img-wrap">
+            <img width="1344" height="756" src="./assets/art/hero-editorial.jpg" alt="Sculptural glass prisms, ceramic rings, and golden connecting filaments illustrating modular medical agent assembly">
+          </div>
+          <div class="hero-metrics" id="hero-metrics"></div>
+          <figcaption class="editorial-caption">
+            <span data-i18n="hero.artCaption">Editorial concept illustration · Standardized medical resources and runtime controls converging through verification into task-specific agents.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: OVERVIEW & DECOMPOSITION
+         ==================================================================== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="overview.eyebrow">01 · The Shift in Medical AI</div>
+          <h2 class="section-title" data-i18n="overview.title">Reliable medical agents require more than a stronger model</h2>
+          <p class="section-lead" data-i18n="overview.lead"></p>
+        </div>
+
+        <div class="prose-grid reveal">
+          <p data-i18n="overview.p1"></p>
+          <p data-i18n="overview.p2"></p>
+        </div>
+
+        <!-- Interactive Architecture Formula -->
+        <div class="formula-card reveal">
+          <div class="formula-eyebrow" data-i18n="overview.formulaLabel">Core Decomposition · Click any layer to inspect</div>
+          <div class="formula-row" id="formula-row" role="tablist"></div>
+          <div class="formula-detail" id="formula-detail" role="tabpanel"></div>
+        </div>
+
+        <!-- Paradigm Comparison -->
+        <div class="compare-grid reveal" id="compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: UNIFIED MEDICAL COMPONENT ECOSYSTEM
+         ==================================================================== -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="ecosystem.eyebrow">02 · Unified Medical Component Ecosystem</div>
+          <h2 class="section-title" data-i18n="ecosystem.title">10,857 medical components—standardized, audited, and mapped</h2>
+          <p class="section-lead" data-i18n="ecosystem.lead"></p>
+        </div>
+
+        <figure class="editorial-figure chapter-art reveal">
+          <div class="editorial-figure-img-wrap">
+            <img width="1344" height="756" src="./assets/art/ecosystem-atlas.jpg" alt="Architectural still life of emerald microscopy glass slides, porcelain trays, brass inspection loupe, and golden connecting lines" loading="lazy">
+          </div>
+          <figcaption class="editorial-caption">
+            <span data-i18n="ecosystem.artCaption"></span>
+          </figcaption>
+        </figure>
+
+        <!-- Ecosystem Composition Panels -->
+        <div class="panel-grid-2 reveal">
+          <div class="card">
+            <h3 class="card-title" data-i18n="ecosystem.compTitle">Ecosystem Composition</h3>
+            <p class="card-sub" data-i18n="ecosystem.compSub"></p>
+            <div class="split-bar" aria-hidden="true">
+              <div class="resources-share split-seg" title="10,425 Open-source domain resources (96.0%)"></div>
+              <div class="plugins-share split-seg" title="432 Paper2Plugin runtime controls (4.0%)"></div>
+            </div>
+            <div class="share-labels">
+              <span><strong class="resources-number">10,425</strong> · <span data-i18n="ecosystem.openSourceLabel"></span></span>
+              <span><strong class="plugins-number">432</strong> · <span data-i18n="ecosystem.paperPluginLabel"></span></span>
+            </div>
+            <div class="format-label" data-i18n="ecosystem.formatTitle"></div>
+            <div class="stat-bars" id="format-bars"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i18n="ecosystem.controlTitle">432 Paper-Derived Runtime Controls</h3>
+            <p class="card-sub" id="control-sub-desc">Extracted via Paper2Plugin from 150 published medical agent studies, each verified by passage-grounded behavioral tests and isolated agent loops.</p>
+            <div class="stat-bars" id="control-bars"></div>
+            <div class="pipeline-footer">
+              <span class="pipeline-note" id="control-pipeline-note">3,174 candidate papers → 150 full-text methods → 432 admitted Harness Plugins</span>
+              <a href="https://uni-medical.github.io/sage-med-harness-homepage/marketplace" target="_blank" rel="noreferrer" class="pipeline-link">
+                <span data-i18n="ctaLive">Explore Catalog</span> ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14 Clinical & Biomedical Domains Explorer -->
+        <div class="card domains-card reveal">
+          <h3 class="card-title" data-i18n="ecosystem.domainsTitle">Coverage Across 14 Clinical &amp; Biomedical Domains</h3>
+          <p class="card-sub" data-i18n="ecosystem.domainsHint"></p>
+          <div class="domain-chips" id="domain-chips"></div>
+          <div class="domain-caps-box" id="domain-caps-box"></div>
+        </div>
+
+        <!-- Safety Auditing + Interactive Audit Card Inspector -->
+        <div class="panel-grid-2 audit-block reveal">
+          <div class="card">
+            <h3 class="card-title" data-i18n="ecosystem.auditTitle">Safety Auditing &amp; Quality Assessment</h3>
+            <p class="card-sub" data-i18n="ecosystem.auditLead"></p>
+
+            <div class="audit-callout">
+              <h4 data-i18n="ecosystem.auditCalloutTitle">Component audit findings</h4>
+              <p data-i18n="ecosystem.auditCalloutBody"></p>
+            </div>
+
+            <div class="verdict-label" data-i18n="ecosystem.auditVerdictTitle"></div>
+            <div class="filter-pills" id="audit-filter-pills"></div>
+            <div class="verdict-stack" id="verdict-stack"></div>
+            <div class="verdict-legend" id="verdict-legend"></div>
+            <div class="audit-mini-stats" id="audit-mini-stats"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i18n="ecosystem.cardInspectorTitle">Interactive Audit Card Inspector</h3>
+            <p class="card-sub" data-i18n="ecosystem.cardInspectorSub"></p>
+            <div class="card-selector" id="audit-card-selector"></div>
+            <div class="audit-card-sheet" id="audit-card-sheet"></div>
+          </div>
+        </div>
+
+        <!-- Component Relation Graph Interactive Explorer -->
+        <div class="card graph-card reveal">
+          <div class="graph-heading">
+            <div class="graph-description">
+              <h3 class="card-title" data-i18n="ecosystem.graphTitle">Component Relation Graph (G)</h3>
+              <p class="flush-bottom card-sub" data-i18n="ecosystem.graphLead"></p>
+            </div>
+            <a class="atlas-link btn btn-secondary" href="https://uni-medical.github.io/sage-med-harness-homepage/graph" target="_blank" rel="noreferrer">
+              <span id="open-atlas-label">Open Full Capability Map</span> ↗
+            </a>
+          </div>
+          <div class="graph-layout">
+            <div class="graph-svg-wrap" id="relation-graph-svg"></div>
+            <div class="edge-toggles" id="edge-toggles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: CO-EVOLVING HARNESS COMPOSER
+         ==================================================================== -->
+    <section class="section" id="composer">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="composer.eyebrow">03 · Co-Evolving Harness Composer</div>
+          <h2 class="section-title" data-i18n="composer.title">Just-in-time assembly, independent verification, and continuous reuse</h2>
+          <p class="section-lead" data-i18n="composer.lead"></p>
+        </div>
+
+        <figure class="editorial-figure chapter-art reveal">
+          <div class="editorial-figure-img-wrap">
+            <img width="1344" height="756" src="./assets/art/composer-evolution.jpg" alt="Sculptural iterative orbital loop with raw ceramic modules passing through a brass optical verification ring into precision sage-emerald glass modules" loading="lazy">
+          </div>
+          <figcaption class="editorial-caption">
+            <span data-i18n="composer.artCaption"></span>
+          </figcaption>
+        </figure>
+
+        <div class="composer-stepper reveal">
+          <div class="stage-nav" id="composer-stage-nav" role="tablist"></div>
+          <div class="stage-detail-card" id="composer-stage-detail" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: FIVE END-TO-END CASE STUDIES
+         ==================================================================== -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="cases.eyebrow">04 · Applications Across Healthcare &amp; Discovery</div>
+          <h2 class="section-title" data-i18n="cases.title">Five end-to-end biomedical and clinical case studies</h2>
+          <p class="section-lead" data-i18n="cases.lead"></p>
+        </div>
+
+        <div class="case-tabs reveal" id="case-tabs" role="tablist"></div>
+        <div class="case-stage reveal" id="case-stage" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: AGENT WORKBENCH & QUICK START
+         ==================================================================== -->
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="workbench.eyebrow">05 · See It In Action &amp; Ready to Build</div>
+          <h2 class="section-title" data-i18n="workbench.title">Explore the live ecosystem, workbench, and open-source CLI</h2>
+          <p class="section-lead" data-i18n="workbench.lead"></p>
+        </div>
+
+        <div class="reveal">
+          <div class="gallery-tabs" id="gallery-tabs" role="tablist"></div>
+          <div class="window-frame">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="window-url" id="gallery-url">uni-medical.github.io/sage-med-harness-homepage</div>
+              <div class="window-spacer"></div>
+            </div>
+            <div class="window-body">
+              <img id="gallery-img" width="2240" height="1280" src="./assets/product/workbench.en.png" alt="Sage Med-Harness product interface" loading="lazy">
+            </div>
+            <div class="window-caption">
+              <span id="gallery-caption"></span>
+              <a class="gallery-link btn btn-primary" id="gallery-cta" href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer">
+                <span data-i18n="hero.ctaPrimary">Explore Live Ecosystem</span> ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready to build quickstart -->
+        <div class="quickstart-box reveal">
+          <div class="qs-header">
+            <div>
+              <h3 class="card-title" data-i18n="workbench.quickstartTitle">Ready to build?</h3>
+              <p class="flush-bottom card-sub" data-i18n="workbench.quickstartSub"></p>
+            </div>
+            <div class="qs-tabs" id="qs-tabs" role="tablist"></div>
+          </div>
+          <p id="qs-note" class="quickstart-note"></p>
+          <div class="code-shell">
+            <div class="code-shell-bar">
+              <span id="qs-shell-title">bash · sagemed-cli</span>
+              <button type="button" class="copy-btn" id="qs-copy-btn">Copy</button>
+            </div>
+            <pre><code id="qs-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: PAPER, AUTHORS & CITATION
+         ==================================================================== -->
+    <section class="section" id="paper">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="paper.eyebrow">06 · Technical Report &amp; Citation</div>
+          <h2 class="section-title" data-i18n="paper.title">Open science for generalist medical AI</h2>
+          <p class="section-lead" data-i18n="paper.lead"></p>
+        </div>
+
+        <div class="authors-card reveal">
+          <div class="authors-label" data-i18n="paper.authorsTitle"></div>
+          <div class="authors-list" id="authors-list"></div>
+          <div class="authors-note" data-i18n="paper.authorsNote"></div>
+
+          <div class="resource-row">
+            <a class="btn btn-primary" href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noreferrer">arXiv:2612.02356 ↗</a>
+            <a class="btn btn-secondary" href="https://huggingface.co/papers/2612.02356" target="_blank" rel="noreferrer">Hugging Face Papers ↗</a>
+            <a class="btn btn-secondary" href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer" data-i18n="catalogLink">Official Catalog Homepage ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/uni-medical/Sage-Med-Harness" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://www.npmjs.com/package/sagemed-cli" target="_blank" rel="noreferrer">npm: sagemed-cli ↗</a>
+          </div>
+        </div>
+
+        <div class="code-shell reveal">
+          <div class="code-shell-bar">
+            <span data-i18n="paper.bibtexTitle">BibTeX Citation</span>
+            <button type="button" class="copy-btn" id="bib-copy-btn">Copy</button>
+          </div>
+          <pre><code id="bibtex-code"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="paper.footerNote"></div>
+      <div class="footer-links">
+        <a href="/" data-i18n="backPersonal">Ziyan Huang</a>
+        <a href="https://uni-medical.github.io/sage-med-harness-homepage/" target="_blank" rel="noreferrer" data-i18n="catalogLink">Catalog ↗</a>
+        <a href="https://github.com/uni-medical/Sage-Med-Harness" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noreferrer">arXiv</a>
+        <a href="mailto:huangziyan@pjlab.org.cn" data-i18n="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
