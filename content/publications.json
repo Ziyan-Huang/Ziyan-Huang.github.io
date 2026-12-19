@@ -87,6 +87,7 @@
     "zh": "A-Eval：腹部多器官分割的跨数据集、跨模态评测基准",
     "featured": {
       "name": "A-Eval",
+      "hidden": true,
       "en": "A benchmark for testing abdominal multi-organ segmentation across datasets and imaging modalities.",
       "zh": "在不同数据集和成像模态上，评估腹部多器官分割模型的泛化能力。"
     }
@@ -131,6 +132,7 @@
     "zh": "STU-Net：基于大规模有监督预训练的可扩展、可迁移医学图像分割模型",
     "featured": {
       "name": "STU-Net",
+      "hidden": true,
       "en": "Large-scale supervised pre-training for scalable and transferable 3D medical image segmentation.",
       "zh": "通过大规模有监督预训练，构建可扩展、可迁移的三维医学图像分割模型。"
     }

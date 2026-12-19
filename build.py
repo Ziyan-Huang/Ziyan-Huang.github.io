@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / '_site'
 CONTENT = ROOT / 'content'
 BASE = 'https://ziyan-huang.github.io'
-UPDATED = '2026-12-18'
+LAST_MODIFIED = {'': '2026-12-19'}
 LOCALES = {'en': 'en', 'zh': 'zh-CN'}
 NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
@@ -146,7 +146,8 @@ def writing(note, lang):
 
 def home(lang):
     zh = lang == 'zh'
-    work = '\n        '.join(project(p, lang) for p in PAPERS if p.get('featured'))
+    work = '\n        '.join(project(p, lang) for p in PAPERS
+                             if p.get('featured') and not p['featured'].get('hidden'))
     articles = '\n        '.join(writing(n, lang) for n in WRITING[:2])
     sections = f"""<section class="home-section" aria-labelledby="work-title">
         <header class="section-heading">
@@ -321,8 +322,8 @@ def page_html(page, lang, version):
 
     if not page:
         title = name + tr(' | Medical AI Researcher', ' | 医学 AI 研究者')
-        description = tr('Ziyan Huang builds medical AI agents at Shanghai AI Laboratory to help clinicians and researchers find evidence and test ideas.',
-                         '黄子炎在上海人工智能实验室研究医学智能体，探索如何用 AI 帮助医生和研究者查证据、提出问题、验证想法。')
+        description = tr('Ziyan Huang is a researcher on the General Medical AI team at Shanghai AI Laboratory.',
+                         '黄子炎，上海人工智能实验室通用医学 AI（GMAI）研究组成员。')
         content = home(lang)
     elif page in NAV:
         intro = {
@@ -430,9 +431,10 @@ def sitemap():
         alternates = [f'    <xhtml:link rel="alternate" hreflang="{code}" href="{BASE + url(loc, page)}" />'
                       for loc, code in LOCALES.items()]
         alternates.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{page}" />')
+        updated = LAST_MODIFIED.get(page, '2026-12-18')
         for loc in LOCALES:
             lines.extend(['  <url>', f'    <loc>{BASE + url(loc, page)}</loc>',
-                          f'    <lastmod>{UPDATED}</lastmod>', *alternates, '  </url>'])
+                          f'    <lastmod>{updated}</lastmod>', *alternates, '  </url>'])
     return '\n'.join(lines + ['</urlset>'])
 
 

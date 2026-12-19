@@ -32,7 +32,8 @@ paragraph or figure remains in view.
   system in `main.css` and language preferences in `language.js`.
 - Keep both languages together in `content/publications.json`,
   `content/talks.json` and `content/writing.json`. The first two writing
-  entries appear on the homepage. A featured publication also appears there.
+  entries appear on the homepage. Set `hidden` to `true` inside a paper’s
+  `featured` object to temporarily hide its homepage card and keep the paper listed.
 - Articles in `content/essays/` use parallel HTML fragments. Keep section IDs,
   figure order, citation markers and reference links aligned. Register new
   local pages in `build.py`. External writing uses its existing URL.
