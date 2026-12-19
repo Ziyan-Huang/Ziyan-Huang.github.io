@@ -67,7 +67,7 @@ def search_text(other):
     }
 
 
-def continuous(data, lang):
+def continuous(data, lang, title):
     """Keep the top 100, sources and awards readable with scripts disabled."""
     def tr(en, zh):
         return en if lang == 'en' else zh
@@ -91,7 +91,6 @@ def continuous(data, lang):
 
     tiers = TIERS[lang]
     items = {x['i']: x for x in data['records']}
-    title = tr('100 breakthroughs that changed medicine', '改变医学的 100 项突破')
     period = tr('17 December 1996 – 17 December 2026', '1996 年 12 月 17 日至 2026 年 12 月 17 日')
     lead = tr('100 advances selected from 442 candidates worldwide, balancing scientific progress with '
               'benefits for patients. Entries are grouped into four tiers. Ties are ordered for consistency.',
@@ -109,7 +108,7 @@ def continuous(data, lang):
         '临床项目按患者获益、科研项目按已经实现的能力评价实际改变。奖项只作参考。主榜也有 40 项同时入选患者优先和'
         '科学优先两份名单。AI 辅助整理，未经过独立专家评审，不能代替诊疗建议。')
     parts = ['<div id="fallback"><div class="plain" id="read" tabindex="-1">',
-             f'<p class="kicker">{period}</p><h1>{title}</h1><p>{lead}</p><p class="plainHint">{hint}</p>',
+             f'<p class="kicker">{period}</p><h1>{escape(title)}</h1><p>{lead}</p><p class="plainHint">{hint}</p>',
              '<nav aria-label="' + tr('Breakthroughs by tier', '按分档阅读') + '">']
     for k, name in tiers.items():
         parts.append(f'<a class="grade{k}" href="#read{k}"><b>{tr("Tier "+k, k+" 档")}</b>{name}</a>')
@@ -141,15 +140,15 @@ def embedded(node_id, value):
     return f'<script type="application/json" id="{node_id}">{text}</script>'
 
 
-def render_guide(lang, version):
+def render_guide(lang, title, version):
     zh = load('data')
     en = english(zh)
     data, other = (en, zh) if lang == 'en' else (zh, en)
     return '\n'.join([
         read('icons.html').strip(),
         '<main class="guide-body">',
-        continuous(data, lang),
-        read(f'view.{lang}.html').strip(),
+        continuous(data, lang, title),
+        read(f'view.{lang}.html').strip().replace('{{title}}', escape(title)),
         '</main>',
         embedded('recordData', data),
         embedded('searchData', search_text(other)),

@@ -335,12 +335,6 @@ select {
   margin: 6px 0 10px;
   line-height: 1.25;
 }
-.lead h1 span {
-  font-family: inherit;
-  letter-spacing: -0.045em;
-  font-weight: 700;
-  font-size: 1em;
-}
 .lead p,
 .miniLead p,
 .comparison > p {
@@ -3086,6 +3080,11 @@ dialog small {
 }
 .lead h1 {
   font-size: var(--heading);
+  text-wrap: balance;
+}
+.lead h1:lang(zh),
+.plain h1:lang(zh) {
+  word-break: keep-all;
   text-wrap: balance;
 }
 .heroBody {

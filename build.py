@@ -20,8 +20,8 @@ BASE = 'https://ziyan-huang.github.io'
 LOCALES = {'en': 'en', 'zh': 'zh-CN'}
 NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
-LAST_MODIFIED = {'': '2026-12-19', 'blog': '2026-12-19', SAGE: '2026-12-19'}
 GUIDE = 'medical-breakthroughs'
+LAST_MODIFIED = {'': '2026-12-19', 'blog': '2026-12-19', SAGE: '2026-12-19', GUIDE: '2026-12-19'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.
@@ -339,7 +339,7 @@ def page_html(page, lang, version):
         title = NOTES[page][lang]['title'] + ' | ' + name
         description = NOTES[page][lang]['summary']
         if page == GUIDE:
-            content = render_guide(lang, version)
+            content = render_guide(lang, NOTES[page][lang]['title'], version)
         elif page == SAGE:
             content = render_sage(lang, NOTES[page][lang]['title'], version)
         else:
