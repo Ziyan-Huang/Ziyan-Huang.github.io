@@ -272,8 +272,7 @@
         "lead": "We hope work on clinical tasks and research questions can inform each other. The examples here are research studies. Audit cards describe component checks. Clinical use would require prospective validation and physician oversight.",
         "authorsTitle": "Authors",
         "authorsNote": "* Equal contribution · † Corresponding author (huangziyan@pjlab.org.cn)",
-        "bibtexTitle": "Cite this paper",
-        "footerNote": "This guide to the preprint was made with help from Gemini. For research use only."
+        "bibtexTitle": "Cite this paper"
       },
       "back": "Writing",
       "theme": "Change color theme",
@@ -540,8 +539,7 @@
         "lead": "我们希望青囊能让临床和科研中积累的经验彼此借鉴。这里展示的是研究案例，审计卡只描述组件的检查结果。用于临床前，还需要前瞻性验证和医生把关。",
         "authorsTitle": "作者",
         "authorsNote": "* 共同第一作者 · † 通讯作者（huangziyan@pjlab.org.cn）",
-        "bibtexTitle": "引用这篇论文",
-        "footerNote": "这篇预印本解读由 Gemini 辅助制作，仅供研究交流。"
+        "bibtexTitle": "引用这篇论文"
       },
       "back": "文章",
       "theme": "切换深浅色",

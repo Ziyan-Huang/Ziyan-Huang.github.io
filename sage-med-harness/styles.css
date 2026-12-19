@@ -66,7 +66,6 @@
 .sage-article summary { color: var(--link); font-weight: 560; padding: .8rem 0; }
 .sage-article summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sage-article details[open] { padding-bottom: 18px; }
-.credit { margin-top: 18px; font-size: .89rem; color: var(--secondary); }
 .resource-row .btn { padding-right: 9px; font-size: .91rem; font-weight: 550; }
 .sage-article .formula-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 11px; margin: 14px 0; }
 .sage-article .formula-pill {
