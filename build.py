@@ -191,8 +191,6 @@ def listing(page, lang, title, intro):
     if page == 'publications':
         label = '在谷歌学术查看完整列表' if zh else 'Full list on Google Scholar'
         action = f'<a class="more" href="https://scholar.google.com/citations?user=BshL3fUAAAAJ&amp;hl={LOCALES[lang]}" target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a>'
-    if page == 'blog':
-        action = f'<a class="more" href="/{lang}/feed.xml">{"订阅文章" if zh else "Subscribe"} <span>RSS</span></a>'
     return f"""<main id="main" class="site-shell page-main">
       <header class="page-header">
         <h1 id="{page}-title">{title}</h1>
@@ -376,7 +374,6 @@ def page_html(page, lang, version):
         extra = f'<link rel="stylesheet" href="/{SAGE}styles.css?v={version}">\n    <noscript><style>.needs-js {{display:none}}</style></noscript>'
     return template('page.html', language=LOCALES[lang], page=page or 'home', title=escape(title),
                     description=escape(description), metadata=metadata(page, lang, title, description),
-                    feed_title=tr('Ziyan Huang’s Notes', '黄子炎的研究随笔'), feed=url(lang, 'feed.xml'),
                     version=version, class_name={GUIDE: 'guide-page', SAGE: 'sage-page'}.get(page, 'site-page'),
                     extra_head=extra, main='read' if page == GUIDE else 'main',
                     skip=tr('Skip to content', '跳到正文'), home=url(lang),
@@ -385,41 +382,6 @@ def page_html(page, lang, version):
                     language_label=tr('Language', '语言'), switch='\n          '.join(switch),
                     content=content, footer=tr('Footer links', '页脚链接'), scholar_lang=LOCALES[lang],
                     scholar=tr('Scholar', '谷歌学术'), email=tr('Email', '邮箱'))
-
-
-
-def atom(lang, legacy=False):
-    zh = lang == 'zh'
-    base = BASE + ('/' if legacy else url(lang))
-    title = '黄子炎的研究随笔' if zh else 'Ziyan Huang’s Notes'
-    subtitle = '关于医学 AI、智能体与多模态系统的个人思考和研究解读。' if zh else 'Research notes on medical AI, agents and multimodal systems.'
-    entries = []
-    for n in WRITING:
-        external_post = n['url'].startswith('https://')
-        href = n['url'] if external_post else base + n['url']
-        item_id = n['id'] if legacy or external_post else href
-        summary = n[lang]['summary']
-        if external_post and not zh:
-            summary += ' (In Chinese on Zhihu.)'
-        entry_lang = 'zh-CN' if external_post else LOCALES[lang]
-        entries.append(f"""  <entry>
-    <title>{escape(n[lang]['title'])}</title>
-    <link href="{escape(href)}" hreflang="{entry_lang}" />
-    <id>{escape(item_id)}</id>
-    <published>{n['published']}</published>
-    <updated>{n['updated']}</updated>
-    <summary>{escape(summary)}</summary>
-  </entry>""")
-    return f"""<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{LOCALES[lang]}">
-  <title>{title}</title>
-  <subtitle>{subtitle}</subtitle>
-  <link href="{base}feed.xml" rel="self" type="application/atom+xml" />
-  <link href="{base}blog" rel="alternate" type="text/html" />
-  <id>{base}</id>
-  <updated>{max(n['updated'] for n in WRITING)}</updated>
-  <author><name>{NAME[lang]}</name><uri>{base}</uri></author>
-""" + '\n'.join(entries) + '\n</feed>'
 
 
 def sitemap():
@@ -457,16 +419,14 @@ def build():
             output(f'{lang}/{filename}', html)
             if original == lang:
                 output(filename, html)
-        output(f'{lang}/feed.xml', atom(lang))
     error_en = (OUT / 'en/404.html').read_text(encoding='utf-8')
     error_zh = (OUT / 'zh/404.html').read_text(encoding='utf-8')
     body = error_zh.split('<body class="site-page">')[1].split('</body>')[0]
     fragment = json.dumps(body, ensure_ascii=False).replace('<', r'\u003c')
     alternate = f'<script type="application/json" id="zh-404" data-title="找不到这个页面 | 黄子炎">{fragment}</script>'
     output('404.html', error_en.replace('</body>', alternate + '</body>'))
-    output('feed.xml', atom('zh', legacy=True))
     output('sitemap.xml', sitemap())
-    print(f'Built {len(ORIGINAL)} pages in {len(LOCALES)} languages, original URLs and feeds in {OUT.name}/')
+    print(f'Built {len(ORIGINAL)} pages in {len(LOCALES)} languages, original URLs and sitemap in {OUT.name}/')
 
 
 if __name__ == '__main__':

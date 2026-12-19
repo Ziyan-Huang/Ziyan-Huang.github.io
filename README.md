@@ -50,7 +50,7 @@ paragraph or figure remains in view.
   the top 100. When releasing a new edition, update the counts in both views
   and the reference totals in `check.py` together.
 
-The build produces language-specific feeds, the original feed with stable item
-IDs, a sitemap and original permalinks. Explicit language links work without
-JavaScript. When available, browser storage remembers the selected language and
-keeps reading position on a switch. Avoid editing generated files in `_site/`.
+The build preserves original permalinks and generates a bilingual sitemap.
+Explicit language links work without JavaScript. When available, browser storage
+remembers the selected language and keeps reading position on a switch.
+Avoid editing generated files in `_site/`.

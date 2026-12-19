@@ -1,4 +1,4 @@
-"""Check generated documents, local links, feeds and language pairs before deployment."""
+"""Check generated documents, local links, sitemap and language pairs before deployment."""
 
 import json
 import re
@@ -119,6 +119,11 @@ def validate():
             translations.append(doc)
             assert doc.lang == code and len(re.findall(r'class="languages"', doc.source)) == 1, address
             assert len(re.findall(r'<main\b', doc.source)) == 1, address
+            if name == 'blog':
+                assert doc.source.count('class="writing-item"') == len(WRITING)
+                for note in WRITING:
+                    target = note['url'] if note['url'].startswith('https://') else url(lang, note['url'])
+                    assert target in doc.links, (address, 'missing article', target)
             other = 'en' if lang == 'zh' else 'zh'
             assert url(other, name) in doc.links, (address, 'missing language switch')
             if name != '404':
@@ -148,22 +153,16 @@ def validate():
             if dest in docs and anchor:
                 assert anchor in docs[dest].ids, (file, 'unknown anchor', link)
 
-    for file in OUT.rglob('*.xml'):
-        root = ElementTree.parse(file).getroot()
-        if file.name == 'feed.xml':
-            ids = [entry.findtext('{*}id') for entry in root.findall('{*}entry')]
-            assert len(ids) == len(set(ids)) == len(WRITING)
-            if file.parent == OUT:
-                assert ids == [note['id'] for note in WRITING]
-        for link in root.iter():
-            if 'href' in link.attrib:
-                local(link.attrib['href'])
-            elif link.tag.endswith('}loc'):
-                local(link.text)
+    sitemap = ElementTree.parse(OUT / 'sitemap.xml')
+    for link in sitemap.iter():
+        if 'href' in link.attrib:
+            local(link.attrib['href'])
+        elif link.tag.endswith('}loc'):
+            local(link.text)
     for file in OUT.rglob('*.css'):
         css = file.read_text(encoding='utf-8')
         assert css.count('{') == css.count('}'), file
-    print(f'Checked {len(docs)} HTML files, local links, language pairs, feeds and sitemap.')
+    print(f'Checked {len(docs)} HTML files, local links, language pairs, article lists and sitemap.')
 
 
 if __name__ == '__main__':

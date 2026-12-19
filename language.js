@@ -89,7 +89,6 @@
         root.lang = 'zh-CN';
         document.body.innerHTML = JSON.parse(copy.textContent);
         document.querySelector('meta[name="description"]').content = document.querySelector('.page-header p:last-of-type').textContent;
-        document.querySelector('link[type="application/atom+xml"]').href = '/zh/feed.xml';
       }
     }
     const link = document.querySelector('.languages a');
