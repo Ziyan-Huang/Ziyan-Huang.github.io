@@ -3,10 +3,10 @@
     "url": "sage-med-harness/",
     "id": "https://ziyan-huang.github.io/sage-med-harness/",
     "published": "2026-12-18T22:30:00+08:00",
-    "updated": "2026-12-18T22:30:00+08:00",
+    "updated": "2026-12-19T09:39:00+08:00",
     "zh": {
       "title": "青囊是怎么按需组建医学智能体的？",
-      "summary": "换一个医学任务，流程就得重写吗？社区开源的工具，哪些可以放心用？这是我们做 Sage-Med-Harness 时最头疼的两个问题。"
+      "summary": "换一个医学任务，流程就得重写吗？社区开源的工具，哪些可以放心用？解决这两个问题，正是我们做 Sage-Med-Harness 的初衷。"
     },
     "en": {
       "title": "How we build medical agents with Sage-Med-Harness",

@@ -30,10 +30,10 @@
         "ctaPrimary": "Project site",
         "ctaGithub": "GitHub",
         "ctaPaper": "Paper",
-        "p1": "Two problems kept coming up as we built medical agents.",
-        "p2": "The rules change with the task. For a pathology slide, we want to know how closely a score agrees with a pathologist’s. When discussing a difficult case, we have to control which test results the agent can see at each step. Do we have to rewrite the workflow every time?",
-        "p3": "Then there’s the question of trust. Will an open-source tool install? Will it send data to an outside server? The README often doesn’t tell us.",
-        "p4": "Those questions led our team at Shanghai AI Laboratory to build Sage-Med-Harness."
+        "p1": "Why did we build Sage-Med-Harness?",
+        "p2": "Do we have to rewrite the workflow for every medical task? When scoring a pathology slide, we compare the agent’s score with a pathologist’s. In a case discussion, we need to control which test results the agent can see at each step.",
+        "p3": "How do we know which open-source tools to trust? A README often won’t tell us whether a tool will install on our system or send data to an outside server.",
+        "p4": "At Shanghai AI Laboratory, we wanted to make it easier to reuse tools and rules across tasks. We also wanted people to see how a tool performed in tests and what an audit found before deciding to use it."
       },
       "overview": {
         "title": "What goes into a medical agent?",
@@ -298,10 +298,10 @@
         "ctaPrimary": "项目主页",
         "ctaGithub": "GitHub",
         "ctaPaper": "论文",
-        "p1": "做医学 Agent，有两件事让我挺头疼。",
-        "p2": "一是任务变了，做事的规矩也跟着变。比如分析一张病理切片，要把 Agent 的评分和病理医生的评分对一对。换成疑难病例讨论，就得限制 Agent 每一轮能看到的检查结果。每换一个场景，都要从头写一套流程吗？",
-        "p3": "二是开源工具很多，接进来之前心里没底。一个工具能不能装上？会不会把数据发到外面？光看 README，往往看不出来。",
-        "p4": "这就是我们在上海人工智能实验室做书生·青囊（Sage-Med-Harness）的起点。"
+        "p1": "我们为什么要做青囊？",
+        "p2": "换一个医学任务，流程就得重写吗？比如分析一张病理切片，要把 Agent 的评分和病理医生的评分对一对。换成疑难病例讨论，就得限制 Agent 每一轮能看到的检查结果。",
+        "p3": "社区开源的工具，哪些可以放心用？一个工具能不能装上、会不会把数据发到外面，光看 README 往往看不出来。",
+        "p4": "我们希望换任务时能复用已有的工具和规则，选工具时能查到测试和审计结果。这就是我们在上海人工智能实验室做书生·青囊（Sage-Med-Harness）的初衷。"
       },
       "overview": {
         "title": "先把医学 Agent 拆开看",
