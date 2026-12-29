@@ -22,7 +22,7 @@ NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
 CLINICAL = 'clinical-conjectures/'
 GUIDE = 'medical-breakthroughs'
-LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-29', 'talks': '2026-12-29',
+LAST_MODIFIED = {'': '2026-12-29', 'publications': '2026-12-29', 'blog': '2026-12-29', 'talks': '2026-12-29',
                  SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
@@ -184,9 +184,8 @@ def home(lang):
     return template(f'home.{lang}.html', sections=sections)
 
 
-def listing(page, lang, title, intro):
+def listing(page, lang, title):
     zh = lang == 'zh'
-    description = f'<p>{intro}</p>' if intro else ''
     if page == 'blog':
         rows = '\n        '.join(writing(n, lang) for n in WRITING)
         body = f'<div id="writing-title" class="writing-list">{rows}</div>'
@@ -209,7 +208,6 @@ def listing(page, lang, title, intro):
     return f"""<main id="main" class="site-shell page-main">
       <header class="page-header">
         <h1 id="{page}-title">{title}</h1>
-        {description}
         {action}
       </header>
       {body}
@@ -334,12 +332,12 @@ def page_html(page, lang, version):
         return chinese if zh else english
 
     if not page:
-        title = name + tr(' | Medical AI Researcher', ' | 医学 AI 研究者')
+        title = name
         description = tr('Ziyan Huang is a researcher on the General Medical AI team at Shanghai AI Laboratory.',
                          '黄子炎，上海人工智能实验室通用医学 AI（GMAI）研究组成员。')
         content = home(lang)
     elif page in NAV:
-        intro = {
+        descriptions = {
             'publications': ('Selected work on medical AI agents, medical imaging, multimodal models and evaluation.',
                              '这里收录我参与的部分研究，涵盖医学智能体、医学影像、多模态模型与评测。'),
             'blog': ('Essays on medical AI, interactive guides and notes on research I’ve worked on.',
@@ -347,9 +345,10 @@ def page_html(page, lang, version):
             'talks': ('Ziyan Huang’s talks on medical AI agents and 3D medical image segmentation.',
                       '黄子炎关于医学智能体和三维医学图像分割的报告。'),
         }
-        title = tr(*NAV[page]) + ' | ' + name
-        description = tr(*intro[page])
-        content = listing(page, lang, tr(*NAV[page]), '' if page == 'talks' else description)
+        heading = tr(*NAV[page])
+        title = heading + ' | ' + name
+        description = tr(*descriptions[page])
+        content = listing(page, lang, heading)
     elif page in NOTES:
         title = NOTES[page][lang]['title'] + ' | ' + name
         description = NOTES[page][lang]['summary']
