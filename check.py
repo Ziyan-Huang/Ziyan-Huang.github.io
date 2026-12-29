@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
-from build import BASE, GUIDE, LOCALES, ORIGINAL, OUT, WRITING, url
+from build import BASE, CLINICAL, GUIDE, LOCALES, ORIGINAL, OUT, WRITING, url
 from guide import load
 
 
@@ -110,6 +110,13 @@ def guide_checks(docs):
 
 def validate():
     docs = {p: Document(p) for p in OUT.rglob('*.html')}
+    reader = docs[OUT / CLINICAL / 'index.html']
+    assert list((OUT / CLINICAL).iterdir()) == [reader.file]
+    for lang, suffix in [('en', ''), ('zh', '-zh')]:
+        entry = f'/{CLINICAL}' + ('#index-zh' if suffix else '')
+        assert entry in docs[OUT / lang / 'index.html'].links
+        for page in ('index', 'catalog', 'about', 'smad', 'gata3', 'lung'):
+            assert page + suffix in reader.ids, (lang, page)
     candidates = guide_checks(docs)
     for name, default in ORIGINAL.items():
         translations = []

@@ -20,8 +20,9 @@ BASE = 'https://ziyan-huang.github.io'
 LOCALES = {'en': 'en', 'zh': 'zh-CN'}
 NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
+CLINICAL = 'clinical-conjectures/'
 GUIDE = 'medical-breakthroughs'
-LAST_MODIFIED = {'': '2026-12-19', 'blog': '2026-12-19', SAGE: '2026-12-19', GUIDE: '2026-12-19'}
+LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-19', SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.
@@ -397,11 +398,17 @@ def sitemap():
         for loc in LOCALES:
             lines.extend(['  <url>', f'    <loc>{BASE + url(loc, page)}</loc>',
                           f'    <lastmod>{updated}</lastmod>', *alternates, '  </url>'])
+    # Both languages of the standalone reader share one URL and use fragments.
+    lines.extend(['  <url>', f'    <loc>{BASE}/{CLINICAL}</loc>',
+                  f'    <lastmod>{LAST_MODIFIED[CLINICAL]}</lastmod>', '  </url>'])
     return '\n'.join(lines + ['</urlset>'])
 
 
 def build():
     OUT.mkdir(exist_ok=True)
+    # Publish only the self-contained edition, never an entire research directory.
+    (OUT / CLINICAL).mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / CLINICAL / 'index.html', OUT / CLINICAL / 'index.html')
     shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
     shutil.copytree(ROOT / SAGE / 'assets', OUT / SAGE / 'assets', dirs_exist_ok=True)
     for filename in (SAGE + 'app.js', SAGE + 'styles.css', *STATIC):
