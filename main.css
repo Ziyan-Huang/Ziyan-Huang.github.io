@@ -146,6 +146,11 @@ button, summary { cursor: pointer; }
 .entry-authors { color: var(--secondary); }
 .entry-authors strong { color: var(--title); font-weight: 670; }
 .year-group .item-links { margin-top: 10px; }
+.talk-entry { display: flex; justify-content: space-between; align-items: center; gap: 12px 28px; }
+.talk-entry > div { min-width: 0; }
+.talk-poster { flex: none; }
+.talk-poster img { width: auto; height: 128px; border: 1px solid var(--line); }
+.talk-poster:hover img { border-color: var(--link); }
 
 
 /* Essays */
@@ -206,6 +211,8 @@ button, summary { cursor: pointer; }
   .year-group h2 { padding-block: 22px 0; }
   .year-group article { padding-block: 20px; }
   .year-group article:first-child { padding-top: 13px; }
+  .talk-entry { gap: 14px; }
+  .talk-poster img { height: 94px; }
   .work-grid { grid-template-columns: 1fr; gap: 0; }
   .work-grid .work-card { padding-block: 19px; }
   .work-card + .work-card { border-top: 1px solid var(--line); }

@@ -1,25 +1,42 @@
 [
   {
     "year": 2026,
-    "en": ["April · SJTU Institute of Medical Robotics", "Adaptive Methods for 3D Medical Image Segmentation", "Invited by Prof. Guoyan Zheng."],
-    "zh": ["4 月 · 上海交通大学医疗机器人研究院", "三维医学图像分割中的自适应方法", "应郑国焱教授邀请。"]
+    "en": ["December 28 · Xinghe Talk", "Building Medical Agents on Demand at Scale with Sage-Med-Harness", ""],
+    "zh": ["12 月 28 日 · 星河 Talk", "按需规模化构建医学智能体：Sage-Med-Harness 设计背后的思考", ""],
+    "links": {
+      "Full recording": "https://www.bilibili.com/video/BV1ga2KzBEiZ/",
+      "Slides (PDF)": "/assets/talks/xinghe-2026-slides.pdf",
+      "Poster": "/assets/talks/xinghe-2026-poster.webp"
+    },
+    "thumbnail": "/assets/talks/xinghe-2026-thumb.webp"
+  },
+  {
+    "year": 2026,
+    "en": ["April 11 · SJTU Institute of Medical Robotics", "Adaptive Deep Learning Methods for 3D Medical Image Segmentation", "Invited by Prof. Guoyan Zheng."],
+    "zh": ["4 月 11 日 · 上海交通大学医疗机器人研究院", "基于深度学习的三维医学图像分割自适应方法研究", "应郑国焱教授邀请。"],
+    "links": {"Poster": "/assets/talks/sjtu-2026-poster.pdf"},
+    "thumbnail": "/assets/talks/sjtu-2026-thumb.webp"
   },
   {
     "year": 2024,
     "en": ["OpenDataLab", "STU-Net: Scalable and Transferable Medical Image Segmentation", ""],
     "zh": ["OpenDataLab", "STU-Net：可扩展、可迁移的医学图像分割", ""],
-    "video": "https://www.bilibili.com/video/BV1xW421R7Vv/"
+    "links": {"Watch video": "https://www.bilibili.com/video/BV1xW421R7Vv/"}
   },
   {
     "year": 2024,
     "en": ["AI Journal Club", "STU-Net: Scalable and Transferable Medical Image Segmentation", "Organized by Prof. Hongbo Zhang."],
     "zh": ["AI Journal Club", "STU-Net：可扩展、可迁移的医学图像分割", "由 Hongbo Zhang 教授组织。"],
-    "video": "https://www.youtube.com/watch?v=fiMRd8nE2SQ"
+    "links": {"Watch video": "https://www.youtube.com/watch?v=fiMRd8nE2SQ"}
   },
   {
     "year": 2023,
-    "en": ["Jishi Platform", "STU-Net: Scalable and Transferable Medical Image Segmentation", ""],
-    "zh": ["极市平台", "STU-Net：可扩展、可迁移的医学图像分割", ""],
-    "video": "https://www.bilibili.com/video/BV1Z94y1A7Ly/"
+    "en": ["December 13 · Jishi Live, Episode 126", "STU-Net in the MICCAI 2023 3D Medical Image Segmentation Challenges", ""],
+    "zh": ["12 月 13 日 · 极市直播第 126 期", "MICCAI 2023 三维医学影像分割挑战赛方案分享：14 亿参数的 STU-Net 实战", ""],
+    "links": {
+      "Full recording": "https://www.bilibili.com/video/BV1Z94y1A7Ly/",
+      "Poster": "/assets/talks/jishi-2023-poster.webp"
+    },
+    "thumbnail": "/assets/talks/jishi-2023-thumb.webp"
   }
 ]

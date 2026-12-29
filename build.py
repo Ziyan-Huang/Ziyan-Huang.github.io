@@ -22,7 +22,8 @@ NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
 CLINICAL = 'clinical-conjectures/'
 GUIDE = 'medical-breakthroughs'
-LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-29', SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
+LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-29', 'talks': '2026-12-29',
+                 SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.
@@ -38,7 +39,8 @@ TALKS = read_json('talks.json')
 WRITING = read_json('writing.json')
 NOTES = {n['url']: n for n in WRITING if not n['url'].startswith('https://')}
 NAV = {'publications': ('Publications', '论文'), 'blog': ('Writing', '文章'), 'talks': ('Talks', '报告')}
-LINKS = {'Paper': '论文', 'Code': '代码', 'Zhihu': '知乎解读', 'Website': '项目主页', 'Watch video': '观看录像'}
+LINKS = {'Paper': '论文', 'Code': '代码', 'Zhihu': '知乎解读', 'Website': '项目主页',
+         'Watch video': '观看录像', 'Full recording': '整场回放', 'Slides (PDF)': '讲稿（PDF）', 'Poster': '海报'}
 PAPER_LABELS = {'First author': '第一作者', 'Corresponding author': '通讯作者', 'Preprint': '预印本'}
 STATIC = ['favicon.ico', 'favicon.svg', 'photo.jpg', '.nojekyll', 'robots.txt', 'main.css', 'language.js']
 GUIDE_ASSETS = {'reader.css': 'guide.css', 'script.js': 'guide.js'}
@@ -116,12 +118,21 @@ def publication(p, lang):
 def talk(item, lang):
     venue, title, note = item[lang]
     text = f'<p class="entry-description">{escape(note)}</p>' if note else ''
-    video = links({'Watch video': item['video']}, lang) if item.get('video') else ''
+    resources = item.get('links', {})
+    poster = ''
+    if item.get('thumbnail'):
+        alt = f'《{title}》海报' if lang == 'zh' else f'Poster for {title}'
+        poster = f"""<a class="talk-poster" href="{escape(resources['Poster'])}" target="_blank" rel="noreferrer" tabindex="-1">
+            <img src="{escape(item['thumbnail'])}" alt="{escape(alt)}" width="96" height="128" loading="lazy">
+          </a>"""
     return f"""<article class="talk-entry">
-          <p class="meta">{escape(venue)}</p>
-          <h3>{escape(title)}</h3>
-          {text}
-          {video}
+          <div>
+            <p class="meta">{escape(venue)}</p>
+            <h3>{escape(title)}</h3>
+            {text}
+            {links(resources, lang) if resources else ''}
+          </div>
+          {poster}
         </article>"""
 
 
@@ -332,8 +343,8 @@ def page_html(page, lang, version):
                              '这里收录我参与的部分研究，涵盖医学智能体、医学影像、多模态模型与评测。'),
             'blog': ('Essays on medical AI, interactive guides and notes on research I’ve worked on.',
                      '我对医学 AI 的思考、交互专题，以及对参与研究的解读。'),
-            'talks': ('Invited talks on adaptive methods, model scaling and transfer learning for medical image segmentation.',
-                      '我受邀分享的研究，主题包括医学图像分割的自适应方法、模型扩展与迁移学习。'),
+            'talks': ('Invited talks on medical AI agents and 3D medical image segmentation.',
+                      '我受邀做的报告，主题包括医学智能体和三维医学图像分割。'),
         }
         title = tr(*NAV[page]) + ' | ' + name
         description = tr(*intro[page])
