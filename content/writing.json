@@ -2,14 +2,14 @@
   {
     "url": "clinical-conjectures/",
     "published": "2026-12-29T11:43:18+08:00",
-    "updated": "2026-12-29T11:43:18+08:00",
+    "updated": "2026-12-29T14:24:55+08:00",
     "zh": {
       "title": "Clinical Conjectures（临床猜想）",
-      "summary": "重新分析肿瘤测序和血液检查数据后，我们提出了三个猜想，分别涉及结直肠癌、乳腺癌和肺癌。"
+      "summary": "重新分析肿瘤测序、血液检查和组织代谢物数据后，我们提出了四个猜想，分别涉及结直肠癌、乳腺癌、肺癌和胶质母细胞瘤。"
     },
     "en": {
       "title": "Clinical Conjectures",
-      "summary": "A fresh look at tumor sequencing and blood test results led us to three conjectures about colorectal, breast and lung cancer."
+      "summary": "A fresh look at tumor sequencing, blood tests and tissue metabolites led us to four conjectures about colorectal cancer, breast cancer, lung cancer and glioblastoma."
     }
   },
   {
