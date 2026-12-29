@@ -186,6 +186,7 @@ def home(lang):
 
 def listing(page, lang, title, intro):
     zh = lang == 'zh'
+    description = f'<p>{intro}</p>' if intro else ''
     if page == 'blog':
         rows = '\n        '.join(writing(n, lang) for n in WRITING)
         body = f'<div id="writing-title" class="writing-list">{rows}</div>'
@@ -208,7 +209,7 @@ def listing(page, lang, title, intro):
     return f"""<main id="main" class="site-shell page-main">
       <header class="page-header">
         <h1 id="{page}-title">{title}</h1>
-        <p>{intro}</p>
+        {description}
         {action}
       </header>
       {body}
@@ -343,12 +344,12 @@ def page_html(page, lang, version):
                              '这里收录我参与的部分研究，涵盖医学智能体、医学影像、多模态模型与评测。'),
             'blog': ('Essays on medical AI, interactive guides and notes on research I’ve worked on.',
                      '我对医学 AI 的思考、交互专题，以及对参与研究的解读。'),
-            'talks': ('Invited talks on medical AI agents and 3D medical image segmentation.',
-                      '我受邀做的报告，主题包括医学智能体和三维医学图像分割。'),
+            'talks': ('Ziyan Huang’s talks on medical AI agents and 3D medical image segmentation.',
+                      '黄子炎关于医学智能体和三维医学图像分割的报告。'),
         }
         title = tr(*NAV[page]) + ' | ' + name
         description = tr(*intro[page])
-        content = listing(page, lang, tr(*NAV[page]), description)
+        content = listing(page, lang, tr(*NAV[page]), '' if page == 'talks' else description)
     elif page in NOTES:
         title = NOTES[page][lang]['title'] + ' | ' + name
         description = NOTES[page][lang]['summary']
