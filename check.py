@@ -114,7 +114,11 @@ def validate():
     assert list((OUT / CLINICAL).iterdir()) == [reader.file]
     for lang, suffix in [('en', ''), ('zh', '-zh')]:
         entry = f'/{CLINICAL}' + ('#index-zh' if suffix else '')
-        assert entry in docs[OUT / lang / 'index.html'].links
+        home = docs[OUT / lang / 'index.html']
+        assert entry not in home.source.split('id="latest-writing-title"')[0]
+        assert docs[OUT / lang / 'blog.html'].links.count(entry) == 1
+        if any(note['url'] == CLINICAL for note in WRITING[:2]):
+            assert home.links.count(entry) == 1
         for page in ('index', 'catalog', 'about', 'smad', 'gata3', 'lung'):
             assert page + suffix in reader.ids, (lang, page)
     candidates = guide_checks(docs)

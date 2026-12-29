@@ -1,5 +1,18 @@
 [
   {
+    "url": "clinical-conjectures/",
+    "published": "2026-12-29T11:43:18+08:00",
+    "updated": "2026-12-29T11:43:18+08:00",
+    "zh": {
+      "title": "Clinical Conjectures（临床猜想）",
+      "summary": "重新分析肿瘤测序和血液检查数据后，我们提出了三个猜想，分别涉及结直肠癌、乳腺癌和肺癌。"
+    },
+    "en": {
+      "title": "Clinical Conjectures",
+      "summary": "A fresh look at tumor sequencing and blood test results led us to three conjectures about colorectal, breast and lung cancer."
+    }
+  },
+  {
     "url": "sage-med-harness/",
     "published": "2026-12-18T22:30:00+08:00",
     "updated": "2026-12-19T09:39:00+08:00",

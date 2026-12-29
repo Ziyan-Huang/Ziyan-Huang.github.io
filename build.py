@@ -22,7 +22,7 @@ NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
 CLINICAL = 'clinical-conjectures/'
 GUIDE = 'medical-breakthroughs'
-LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-19', SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
+LAST_MODIFIED = {'': '2026-12-29', 'blog': '2026-12-29', SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.
@@ -55,6 +55,8 @@ def template(filename, **values):
 
 
 def url(lang, page=''):
+    if page == CLINICAL:
+        return f'/{CLINICAL}' + ('#index-zh' if lang == 'zh' else '')
     return f'/{lang}/{page}'
 
 
@@ -126,7 +128,7 @@ def talk(item, lang):
 def writing(note, lang):
     outside = note['url'].startswith('https://')
     source = ('知乎 · GMAI 团队成果' if lang == 'zh' else 'Zhihu · GMAI · Chinese') if outside else (
-        ('交互专题' if lang == 'zh' else 'Interactive guide') if note['url'] in (GUIDE, SAGE)
+        ('交互专题' if lang == 'zh' else 'Interactive guide') if note['url'] in (GUIDE, SAGE, CLINICAL)
         else ('研究随笔' if lang == 'zh' else 'Essay'))
     link = note['url'] if outside else url(lang, note['url'])
     attr = ' target="_blank" rel="noreferrer" hreflang="zh-CN"' if outside else ''
