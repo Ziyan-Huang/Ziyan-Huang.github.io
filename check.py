@@ -119,7 +119,7 @@ def validate():
         assert docs[OUT / lang / 'blog.html'].links.count(entry) == 1
         if any(note['url'] == CLINICAL for note in WRITING[:2]):
             assert home.links.count(entry) == 1
-        for page in ('index', 'catalog', 'about', 'smad', 'gata3', 'lung', 'gbm'):
+        for page in ('index', 'catalog', 'about', 'smad', 'gata3', 'lung', 'gbm', 'gastric'):
             assert page + suffix in reader.ids, (lang, page)
     candidates = guide_checks(docs)
     for name, default in ORIGINAL.items():

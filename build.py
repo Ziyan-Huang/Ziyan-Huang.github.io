@@ -22,8 +22,8 @@ NAME = {'en': 'Ziyan Huang', 'zh': '黄子炎'}
 SAGE = 'sage-med-harness/'
 CLINICAL = 'clinical-conjectures/'
 GUIDE = 'medical-breakthroughs'
-LAST_MODIFIED = {'': '2026-12-29', 'publications': '2026-12-29', 'blog': '2026-12-29', 'talks': '2026-12-29',
-                 SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-29'}
+LAST_MODIFIED = {'': '2026-12-30', 'publications': '2026-12-29', 'blog': '2026-12-30', 'talks': '2026-12-29',
+                 SAGE: '2026-12-19', GUIDE: '2026-12-19', CLINICAL: '2026-12-30'}
 EVIDENCE = 'medical-ai-second-half'
 SEGMENTATION = 'medical-image-segmentation-bitter-lesson'
 # Each pre-existing permalink still contains its original language without JS.

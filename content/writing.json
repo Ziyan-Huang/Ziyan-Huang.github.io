@@ -2,14 +2,14 @@
   {
     "url": "clinical-conjectures/",
     "published": "2026-12-29T11:43:18+08:00",
-    "updated": "2026-12-29T14:24:55+08:00",
+    "updated": "2026-12-30T12:29:46+08:00",
     "zh": {
       "title": "Clinical Conjectures（临床猜想）",
-      "summary": "重新分析肿瘤测序、血液检查和组织代谢物数据后，我们提出了四个猜想，分别涉及结直肠癌、乳腺癌、肺癌和胶质母细胞瘤。"
+      "summary": "第一辑收录五个猜想，涉及结直肠癌、乳腺癌、肺癌、胶质母细胞瘤和胃癌。第五篇追问，胃黏膜肠化时的 DNA 标记，能否预示胃癌中哪些位置更容易突变？"
     },
     "en": {
       "title": "Clinical Conjectures",
-      "summary": "A fresh look at tumor sequencing, blood tests and tissue metabolites led us to four conjectures about colorectal cancer, breast cancer, lung cancer and glioblastoma."
+      "summary": "Five conjectures about colorectal cancer, breast cancer, lung cancer, glioblastoma and gastric cancer. Can DNA marks in the stomach lining help predict where mutations occur in gastric tumors?"
     }
   },
   {
